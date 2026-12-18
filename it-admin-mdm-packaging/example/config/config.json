@@ -1,0 +1,5 @@
+{
+  "updateCheck": false,
+  "server": "https://viewer.example.com",
+  "telemetry": "off"
+}

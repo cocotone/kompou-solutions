@@ -1,0 +1,4 @@
+{
+  "proxy": "http://proxy.example.com:8080",
+  "noProxy": ["localhost", "*.example.com"]
+}

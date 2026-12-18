@@ -1,0 +1,3 @@
+#!/bin/sh
+# エージェントが書いたログを消す。ジョブの停止と、入れたファイルの削除は kompou のアンインストーラが行う
+rm -f /var/log/example-agent.log

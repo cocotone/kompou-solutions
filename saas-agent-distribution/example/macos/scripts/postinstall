@@ -1,0 +1,8 @@
+#!/bin/sh
+# エージェントを、再起動を待たずに動かす。アップグレードのときは古いものを止めてから起動する
+job=com.example.agent
+plist=/Library/LaunchDaemons/$job.plist
+chmod 600 "/Library/Application Support/Example Agent/agent.json"
+launchctl bootout "system/$job" 2>/dev/null
+while launchctl print "system/$job" >/dev/null 2>&1; do sleep 0.5; done
+launchctl bootstrap system "$plist"

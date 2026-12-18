@@ -1,0 +1,8 @@
+#!/bin/sh
+# 社内共通の設定が入っているかを確かめる
+base="${IT_CHECK_BASE:-/Library/Application Support/Example Corp}"
+status=0
+for f in vpn/example-vpn.ovpn vpn/proxy.json certs/example-root-ca.crt; do
+  if [ -f "$base/$f" ]; then echo "OK       $base/$f"; else echo "missing  $base/$f"; status=1; fi
+done
+exit $status

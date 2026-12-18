@@ -1,0 +1,8 @@
+{
+  "$comment": "pkg / dmg 用。rcodesign は Windows、macOS、Linux で動き、公証もできる",
+  "signer": "rcodesign",
+  "rcodesign": { "path": "../tools/rcodesign/rcodesign" },
+  "developerIdApplication": { "type": "pkcs12", "file": "../.secrets/developer-id-application.p12", "passwordEnv": "MACOS_APP_P12_PASSWORD" },
+  "developerIdInstaller": { "type": "pkcs12", "file": "../.secrets/developer-id-installer.p12", "passwordEnv": "MACOS_INSTALLER_P12_PASSWORD" },
+  "notarization": { "issuer": "00000000-0000-0000-0000-000000000000", "keyId": "ABCDE12345", "keyFile": "../.secrets/AuthKey_ABCDE12345.p8" }
+}
