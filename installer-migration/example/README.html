@@ -121,6 +121,11 @@ section{position:relative;padding:84px 0;overflow:hidden}
 .body ol{counter-reset:n}
 .body ol>li{counter-increment:n;padding-left:44px;position:relative}
 .body ol>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--tech);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--blue)}
+.body .label{font-weight:700;color:var(--blue);letter-spacing:.1em;font-size:15px}
+.body .label+*{margin-top:8px}
+.body li>ul,.body li>ol{margin-top:12px}
+.body ul>li.task{padding-left:30px}
+.body ul>li.task::before{width:15px;height:15px;top:.5em;background:var(--card);border:1.5px solid var(--blue)}
 .todo{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.08em;color:var(--no);background:var(--no-wash);padding:1px 8px;margin-right:8px;white-space:nowrap}
 .todo.in{margin-right:4px}
 .notice{position:relative;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:26px 30px;color:var(--sub);font-size:15px}
@@ -141,6 +146,7 @@ th.hi{background:var(--blue)}
 td.hi{background:#f6f8fe;color:var(--text)}
 .r{text-align:right}
 td code{white-space:normal}
+code.nb{white-space:nowrap}
 
 /* 列の多い表は、字を小さくして横にスクロールさせる */
 .wide table{font-size:12.5px;line-height:1.7;letter-spacing:0}
@@ -296,7 +302,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>01</b>Overview</div><h2><span>このサンプルで確かめられること</span></h2></div>
 <div class="body">
-<ul><li>既存の MSI を、編集できる定義（<code>installer.ts</code>）に変換できること</li><li>その定義から作り直した MSI を、元の MSI と比べられること</li><li>次の版が、元の版からアップグレードできる組み合わせになっていること</li></ul>
+<ul><li>既存の MSI を、編集できる定義（<code class="nb">installer.ts</code>）に変換できること</li><li>その定義から作り直した MSI を、元の MSI と比べられること</li><li>次の版が、元の版からアップグレードできる組み合わせになっていること</li></ul>
 <figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：サンプルの中で起きること">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 271" width="1000" height="271" role="img" aria-label="サンプルの中で起きること">
 <title>サンプルの中で起きること</title>
@@ -340,7 +346,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>02</b>Requirements</div><h2><span>必要なもの</span></h2></div>
 <div class="body">
-<ul><li>macOS、Linux、Windows（Git Bash）のどれか（実行して確かめたのは macOS だけ）</li><li>kompou、<code>jq</code>（<a href="../../docs/setup.md">共通の準備</a>）</li></ul>
+<ul><li>macOS、Linux、Windows（Git Bash）のどれか（実行して確かめたのは macOS だけ）</li><li>kompou、<code class="nb">jq</code>（<a href="../../docs/setup.html">共通の準備</a>）</li></ul>
 </div>
 </div>
 </section>
@@ -350,11 +356,11 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="body">
 <p>自分の MSI で試す：</p>
 <pre class="term" tabindex="0"><code>KOMPOU=/path/to/kompou ./migrate.sh いまの製品.msi 出力先</code></pre>
-<p>出力先に、定義（<code>installer.ts</code>）、作り直した MSI（<code>rebuilt.msi</code>）、元との違い（<code>diff.txt</code>）ができます。</p>
+<p>出力先に、定義（<code class="nb">installer.ts</code>）、作り直した MSI（<code class="nb">rebuilt.msi</code>）、元との違い（<code class="nb">diff.txt</code>）ができます。</p>
 <p>サンプルを動かす：</p>
 <pre class="term" tabindex="0"><code>./build.sh</code></pre>
 <ol><li>「既存の MSI」の代わりに 3.2.0 を作る</li><li>定義に変換して作り直し、元と違いがないことを確かめる</li><li>版を 3.3.0 に上げ、3.2.0 からのアップグレードの検査を通す</li></ol>
-<p>次の版を作るときは、変換した定義の <code>version</code> を上げ、<strong><code>productCode</code> の行を消します</strong>。版ごとに新しい番号が必要なためです。<code>upgradeCode</code> は変えません。</p>
+<p>次の版を作るときは、変換した定義の <code class="nb">version</code> を上げ、<strong><code class="nb">productCode</code> の行を消します</strong>。版ごとに新しい番号が必要なためです。<code class="nb">upgradeCode</code> は変えません。</p>
 </div>
 </div>
 </section>
@@ -362,8 +368,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>04</b>Result</div><h2><span>実際に公開されている MSI での結果</span></h2></div>
 <div class="body">
-<p>WiX 3.14 で作られた GitHub CLI の MSI でも試しました。変換と作り直しに成功し、違いとして出たのは、作成者の情報、フォルダの作成と削除の順番などでした。kompou の文書が、動作に影響しないとしている種類のものです。一方で、<code>KOMPOU1223</code> の警告が 42 件出ました。</p>
-<p>移行するときは、警告と <code>diff.txt</code> を 1 件ずつ確かめてください。</p>
+<p>WiX 3.14 で作られた GitHub CLI の MSI でも試しました。変換と作り直しに成功し、違いとして出たのは、作成者の情報、フォルダの作成と削除の順番などでした。kompou の文書が、動作に影響しないとしている種類のものです。一方で、<code class="nb">KOMPOU1223</code> の警告が 42 件出ました。</p>
+<p>移行するときは、警告と <code class="nb">diff.txt</code> を 1 件ずつ確かめてください。</p>
 </div>
 </div>
 </section>
@@ -372,8 +378,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="head2"><div class="num"><b>05</b>Check</div><h2><span>確認方法</span></h2></div>
 <div class="body">
 <p>この Mac で確かめたこと：</p>
-<ul><li>作り直した MSI が、元の MSI と <code>no differences</code>（違いなし）になる</li><li>3.3.0 が、3.2.0 を基準にしたアップグレードの検査に合格する</li></ul>
-<p><strong>未検証：</strong> WiX 以外の道具で作った MSI の変換と、実機でのアップグレード。実機では、<strong>いま配っている本物の版</strong>を入れた端末に新しい MSI を入れ、設定が残ることと、製品が二重に登録されないことを確かめます。手順は <a href="../../docs/setup.md#実機での確認">実機での確認</a> のとおりです。</p>
+<ul><li>作り直した MSI が、元の MSI と <code class="nb">no differences</code>（違いなし）になる</li><li>3.3.0 が、3.2.0 を基準にしたアップグレードの検査に合格する</li></ul>
+<p><strong>未検証：</strong> WiX 以外の道具で作った MSI の変換と、実機でのアップグレード。実機では、<strong>いま配っている本物の版</strong>を入れた端末に新しい MSI を入れ、設定が残ることと、製品が二重に登録されないことを確かめます。手順は <a href="../../docs/setup.html#実機での確認">実機での確認</a> のとおりです。</p>
 </div>
 </div>
 </section>

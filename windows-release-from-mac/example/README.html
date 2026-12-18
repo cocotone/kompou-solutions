@@ -121,6 +121,11 @@ section{position:relative;padding:84px 0;overflow:hidden}
 .body ol{counter-reset:n}
 .body ol>li{counter-increment:n;padding-left:44px;position:relative}
 .body ol>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--tech);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--blue)}
+.body .label{font-weight:700;color:var(--blue);letter-spacing:.1em;font-size:15px}
+.body .label+*{margin-top:8px}
+.body li>ul,.body li>ol{margin-top:12px}
+.body ul>li.task{padding-left:30px}
+.body ul>li.task::before{width:15px;height:15px;top:.5em;background:var(--card);border:1.5px solid var(--blue)}
 .todo{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.08em;color:var(--no);background:var(--no-wash);padding:1px 8px;margin-right:8px;white-space:nowrap}
 .todo.in{margin-right:4px}
 .notice{position:relative;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:26px 30px;color:var(--sub);font-size:15px}
@@ -141,6 +146,7 @@ th.hi{background:var(--blue)}
 td.hi{background:#f6f8fe;color:var(--text)}
 .r{text-align:right}
 td code{white-space:normal}
+code.nb{white-space:nowrap}
 
 /* 列の多い表は、字を小さくして横にスクロールさせる */
 .wide table{font-size:12.5px;line-height:1.7;letter-spacing:0}
@@ -296,7 +302,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>01</b>Overview</div><h2><span>このサンプルで確かめられること</span></h2></div>
 <div class="body">
-<ul><li>Mac で <code>cargo-xwin</code> を使い、<code>x86_64-pc-windows-msvc</code> 向けにビルドできること</li><li>そのバイナリを、Mac 上の kompou で MSI にできること</li><li>前の版からアップグレードできる組み合わせかを、MSI を作るときに検査できること</li><li>インストーラの画面を、インストールせずに画像（SVG）で確かめられること</li></ul>
+<ul><li>Mac で <code class="nb">cargo-xwin</code> を使い、<code class="nb">x86_64-pc-windows-msvc</code> 向けにビルドできること</li><li>そのバイナリを、Mac 上の kompou で MSI にできること</li><li>前の版からアップグレードできる組み合わせかを、MSI を作るときに検査できること</li><li>インストーラの画面を、インストールせずに画像（SVG）で確かめられること</li></ul>
 <figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：サンプルの中で起きること">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 503" width="1000" height="503" role="img" aria-label="サンプルの中で起きること">
 <title>サンプルの中で起きること</title>
@@ -366,10 +372,10 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>02</b>Requirements</div><h2><span>必要なもの</span></h2></div>
 <div class="body">
-<ul><li>macOS または Linux（実行して確かめたのは macOS だけ）</li><li>kompou、<code>jq</code>（<a href="../../docs/setup.md">共通の準備</a>）</li><li>Rust と <code>cargo-xwin</code></li></ul>
+<ul><li>macOS または Linux（実行して確かめたのは macOS だけ）</li><li>kompou、<code class="nb">jq</code>（<a href="../../docs/setup.html">共通の準備</a>）</li><li>Rust と <code class="nb">cargo-xwin</code></li></ul>
 <pre class="term" tabindex="0"><code>rustup target add x86_64-pc-windows-msvc
 cargo install cargo-xwin --locked</code></pre>
-<p><code>cargo-xwin</code> は、最初のビルドで Microsoft の CRT と Windows SDK をダウンロードします。Microsoft のライセンスが適用されるので、業務で使う前に条件を確認してください。</p>
+<p><code class="nb">cargo-xwin</code> は、最初のビルドで Microsoft の CRT と Windows SDK をダウンロードします。Microsoft のライセンスが適用されるので、業務で使う前に条件を確認してください。</p>
 </div>
 </div>
 </section>
@@ -378,9 +384,9 @@ cargo install cargo-xwin --locked</code></pre>
 <div class="head2"><div class="num"><b>03</b>Steps</div><h2><span>手順</span></h2></div>
 <div class="body">
 <pre class="term" tabindex="0"><code>./build.sh</code></pre>
-<p><code>build.sh</code> が行うことは、次の 3 つです。</p>
-<ol><li><code>cargo xwin build</code> で <code>greet.exe</code> を作る</li><li>kompou で <code>out/greet-1.0.0-x64.msi</code> を作る</li><li>版番号を 1.1.0 にした MSI を、<code>--baseline</code> で 1.0.0 と比べながら作る</li></ol>
-<p>インストーラの中身は <a href="./installer.ts">installer.ts</a> に書いてあります。<code>greet.exe</code> を <code>C:\Program Files\Greet CLI</code> に置き、そのフォルダを PATH に追加します。</p>
+<p><code class="nb">build.sh</code> が行うことは、次の 3 つです。</p>
+<ol><li><code class="nb">cargo xwin build</code> で <code class="nb">greet.exe</code> を作る</li><li>kompou で <code class="nb">out/greet-1.0.0-x64.msi</code> を作る</li><li>版番号を 1.1.0 にした MSI を、<code class="nb">--baseline</code> で 1.0.0 と比べながら作る</li></ol>
+<p>インストーラの中身は <a href="./installer.ts">installer.ts</a> に書いてあります。<code class="nb">greet.exe</code> を <code>C:\Program Files\Greet CLI</code> に置き、そのフォルダを PATH に追加します。</p>
 <figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：前の版から更新できるかを、作るときに確かめる">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 428" width="1000" height="428" role="img" aria-label="前の版から更新できるかを、作るときに確かめる">
 <title>前の版から更新できるかを、作るときに確かめる</title>
@@ -422,14 +428,14 @@ cargo install cargo-xwin --locked</code></pre>
 <div class="head2"><div class="num"><b>04</b>Check</div><h2><span>確認方法</span></h2></div>
 <div class="body">
 <p>この Mac で確かめたこと：</p>
-<ul><li><code>out/greet-1.0.0-x64.msi</code> に、<code>C:\Program Files\Greet CLI\greet.exe</code> が入っている</li><li><code>out/greet-1.1.0-x64.msi</code> が、1.0.0 からのアップグレードの検査に合格する</li><li><code>out/preview/</code> の SVG を開くと、ライセンス表示やフォルダ選択の画面が見られる</li></ul>
+<ul><li><code class="nb">out/greet-1.0.0-x64.msi</code> に、<code>C:\Program Files\Greet CLI\greet.exe</code> が入っている</li><li><code class="nb">out/greet-1.1.0-x64.msi</code> が、1.0.0 からのアップグレードの検査に合格する</li><li><code class="nb">out/preview/</code> の SVG を開くと、ライセンス表示やフォルダ選択の画面が見られる</li></ul>
 <p><strong>未検証：</strong> Windows の実機での動作と ICE 検証。管理者のコマンドプロンプトで、次の順に確かめます。</p>
 <pre class="term" tabindex="0"><code>kompou build installer.ts --validate
 msiexec /i greet-1.0.0-x64.msi /qn /l*v install.log
 greet
 msiexec /i greet-1.1.0-x64.msi /qn /l*v upgrade.log
 msiexec /x greet-1.1.0-x64.msi /qn /l*v uninstall.log</code></pre>
-<ul><li>1 行目は、環境変数 <code>APP_EXE</code> と <code>APP_VERSION</code> を設定してから実行する</li><li><code>greet</code> は、新しいコマンドプロンプトを開いて実行する（PATH の変更は、開いている画面には反映されない）</li><li>アップグレード後、「インストールされているアプリ」の Greet CLI が 1 つだけで、版が 1.1.0 になっている</li><li>アンインストール後、<code>C:\Program Files\Greet CLI</code> と PATH の追加分が消えている</li></ul>
+<ul><li>1 行目は、環境変数 <code class="nb">APP_EXE</code> と <code class="nb">APP_VERSION</code> を設定してから実行する</li><li><code class="nb">greet</code> は、新しいコマンドプロンプトを開いて実行する（PATH の変更は、開いている画面には反映されない）</li><li>アップグレード後、「インストールされているアプリ」の Greet CLI が 1 つだけで、版が 1.1.0 になっている</li><li>アンインストール後、<code>C:\Program Files\Greet CLI</code> と PATH の追加分が消えている</li></ul>
 </div>
 </div>
 </section>

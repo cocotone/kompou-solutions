@@ -121,6 +121,11 @@ section{position:relative;padding:84px 0;overflow:hidden}
 .body ol{counter-reset:n}
 .body ol>li{counter-increment:n;padding-left:44px;position:relative}
 .body ol>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--tech);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--blue)}
+.body .label{font-weight:700;color:var(--blue);letter-spacing:.1em;font-size:15px}
+.body .label+*{margin-top:8px}
+.body li>ul,.body li>ol{margin-top:12px}
+.body ul>li.task{padding-left:30px}
+.body ul>li.task::before{width:15px;height:15px;top:.5em;background:var(--card);border:1.5px solid var(--blue)}
 .todo{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.08em;color:var(--no);background:var(--no-wash);padding:1px 8px;margin-right:8px;white-space:nowrap}
 .todo.in{margin-right:4px}
 .notice{position:relative;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:26px 30px;color:var(--sub);font-size:15px}
@@ -141,6 +146,7 @@ th.hi{background:var(--blue)}
 td.hi{background:#f6f8fe;color:var(--text)}
 .r{text-align:right}
 td code{white-space:normal}
+code.nb{white-space:nowrap}
 
 /* 列の多い表は、字を小さくして横にスクロールさせる */
 .wide table{font-size:12.5px;line-height:1.7;letter-spacing:0}
@@ -296,7 +302,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>01</b>Overview</div><h2><span>このサンプルで確かめられること</span></h2></div>
 <div class="body">
-<ul><li><code>deno compile</code> で、1 台の Mac から Windows 用と macOS 用の実行ファイルを作れること</li><li>それを MSI / pkg / dmg にし、Node.js や Deno が入っていない PC にも配れる形にすること</li></ul>
+<ul><li><code class="nb">deno compile</code> で、1 台の Mac から Windows 用と macOS 用の実行ファイルを作れること</li><li>それを MSI / pkg / dmg にし、Node.js や Deno が入っていない PC にも配れる形にすること</li></ul>
 <figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：サンプルの中で起きること">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 446" width="1000" height="446" role="img" aria-label="サンプルの中で起きること">
 <title>サンプルの中で起きること</title>
@@ -362,7 +368,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>02</b>Requirements</div><h2><span>必要なもの</span></h2></div>
 <div class="body">
-<ul><li>macOS、Linux、Windows（Git Bash）のどれか（実行して確かめたのは macOS だけ）</li><li>kompou、<code>jq</code>（<a href="../../docs/setup.md">共通の準備</a>）</li><li><a href="https://docs.deno.com/runtime/">Deno</a></li></ul>
+<ul><li>macOS、Linux、Windows（Git Bash）のどれか（実行して確かめたのは macOS だけ）</li><li>kompou、<code class="nb">jq</code>（<a href="../../docs/setup.html">共通の準備</a>）</li><li><a href="https://docs.deno.com/runtime/">Deno</a></li></ul>
 </div>
 </div>
 </section>
@@ -371,7 +377,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="head2"><div class="num"><b>03</b>Steps</div><h2><span>手順</span></h2></div>
 <div class="body">
 <pre class="term" tabindex="0"><code>./build.sh</code></pre>
-<ol><li>単体テストを通す</li><li><code>deno compile --target</code> で、CSV を集計する <code>csvstat</code> を OS ごとに作る</li><li>kompou で MSI / pkg / dmg にする</li></ol>
+<ol><li>単体テストを通す</li><li><code class="nb">deno compile --target</code> で、CSV を集計する <code class="nb">csvstat</code> を OS ごとに作る</li><li>kompou で MSI / pkg / dmg にする</li></ol>
 <p>実行ファイルには Deno の本体が入るので、小さなツールでも 1 つ数十 MB 以上になります。実際のサイズは <a href="../../docs/build-report.html">ビルド検証の記録</a> にあります。</p>
 <p>macOS 版は Apple シリコン用だけです。Intel の Mac にも配るときは、<code>--target x86_64-apple-darwin</code> で別に作ります。</p>
 </div>
@@ -382,8 +388,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="head2"><div class="num"><b>04</b>Check</div><h2><span>確認方法</span></h2></div>
 <div class="body">
 <p>この Mac で確かめたこと：</p>
-<ul><li>実行ファイルが、MSI と pkg の決めた場所に入っている</li><li>pkg から取り出した <code>csvstat</code> が、CSV を集計する（インストールはしていない）</li></ul>
-<p><strong>未検証：</strong> Windows の実機での動作。手順は <a href="../../docs/setup.md#実機での確認">実機での確認</a> のとおりで、新しいターミナルで <code>csvstat &lt;CSV ファイル&gt;</code> を実行します。Bun の <code>bun build --compile</code> も未検証です。</p>
+<ul><li>実行ファイルが、MSI と pkg の決めた場所に入っている</li><li>pkg から取り出した <code class="nb">csvstat</code> が、CSV を集計する（インストールはしていない）</li></ul>
+<p><strong>未検証：</strong> Windows の実機での動作。手順は <a href="../../docs/setup.html#実機での確認">実機での確認</a> のとおりで、新しいターミナルで <code class="nb">csvstat &lt;CSV ファイル&gt;</code> を実行します。Bun の <code class="nb">bun build --compile</code> も未検証です。</p>
 </div>
 </div>
 </section>

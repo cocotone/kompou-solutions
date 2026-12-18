@@ -47,7 +47,7 @@ kompou は、**どの OS からでも Windows（MSI）と macOS（pkg）のネ�
 
 ## 読み方
 
-- **導入を検討している方（営業・調達・管理職）**：各ユースケースの `README.md` だけ読めば、課題・効果・コストの違いが分かります。お客様向けの資料は `sales/` にあります。ブラウザで読むときは、`README.md` や営業資料の隣にある、同じ名前の HTML を開いてください（内容は同じです）。
+- **導入を検討している方（営業・調達・管理職）**：各ユースケースの `README.md` だけ読めば、課題・効果・コストの違いが分かります。お客様向けの資料は `sales/` にあります。ブラウザで読むときは、各 Markdown の隣にある、同じ名前の HTML を開いてください（内容は同じです）。
 - **技術的に検証したい方（エンジニア）**：各ユースケースの `example/` に、実際にビルドできるサンプルがあります。先に [docs/setup.md](./docs/setup.md) を読んでください。
 
 | 文書 | 内容 |
@@ -83,4 +83,4 @@ kompou-solutions/
 6. `scripts/docs/cases.mjs` に図の内容を書き、`README.md` に `![説明](./images/who.svg)` の形で入れます。
 7. `node scripts/docs/build.mjs` で、図と HTML を作ります。
 
-図と HTML は自動で作るファイルなので、直接編集しません。`README.md`、営業資料、`docs/build-report.md`、`cases.mjs` を直したら、7 をやり直します。
+図と HTML は自動で作るファイルなので、直接編集しません。`README.md`、営業資料、`docs/` の文書、`cases.mjs` を直したら、7 をやり直します。

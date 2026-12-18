@@ -121,6 +121,11 @@ section{position:relative;padding:84px 0;overflow:hidden}
 .body ol{counter-reset:n}
 .body ol>li{counter-increment:n;padding-left:44px;position:relative}
 .body ol>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--tech);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--blue)}
+.body .label{font-weight:700;color:var(--blue);letter-spacing:.1em;font-size:15px}
+.body .label+*{margin-top:8px}
+.body li>ul,.body li>ol{margin-top:12px}
+.body ul>li.task{padding-left:30px}
+.body ul>li.task::before{width:15px;height:15px;top:.5em;background:var(--card);border:1.5px solid var(--blue)}
 .todo{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.08em;color:var(--no);background:var(--no-wash);padding:1px 8px;margin-right:8px;white-space:nowrap}
 .todo.in{margin-right:4px}
 .notice{position:relative;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:26px 30px;color:var(--sub);font-size:15px}
@@ -141,6 +146,7 @@ th.hi{background:var(--blue)}
 td.hi{background:#f6f8fe;color:var(--text)}
 .r{text-align:right}
 td code{white-space:normal}
+code.nb{white-space:nowrap}
 
 /* 列の多い表は、字を小さくして横にスクロールさせる */
 .wide table{font-size:12.5px;line-height:1.7;letter-spacing:0}

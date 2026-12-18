@@ -121,6 +121,11 @@ section{position:relative;padding:84px 0;overflow:hidden}
 .body ol{counter-reset:n}
 .body ol>li{counter-increment:n;padding-left:44px;position:relative}
 .body ol>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--tech);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--blue)}
+.body .label{font-weight:700;color:var(--blue);letter-spacing:.1em;font-size:15px}
+.body .label+*{margin-top:8px}
+.body li>ul,.body li>ol{margin-top:12px}
+.body ul>li.task{padding-left:30px}
+.body ul>li.task::before{width:15px;height:15px;top:.5em;background:var(--card);border:1.5px solid var(--blue)}
 .todo{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.08em;color:var(--no);background:var(--no-wash);padding:1px 8px;margin-right:8px;white-space:nowrap}
 .todo.in{margin-right:4px}
 .notice{position:relative;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:26px 30px;color:var(--sub);font-size:15px}
@@ -141,6 +146,7 @@ th.hi{background:var(--blue)}
 td.hi{background:#f6f8fe;color:var(--text)}
 .r{text-align:right}
 td code{white-space:normal}
+code.nb{white-space:nowrap}
 
 /* 列の多い表は、字を小さくして横にスクロールさせる */
 .wide table{font-size:12.5px;line-height:1.7;letter-spacing:0}
@@ -362,7 +368,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>02</b>Requirements</div><h2><span>必要なもの</span></h2></div>
 <div class="body">
-<ul><li>macOS、Windows（Git Bash）、Linux のどれか（実行して確かめたのは macOS だけ）</li><li>kompou、<code>jq</code>（<a href="../../docs/setup.md">共通の準備</a>）</li><li>Go（ダミーのアプリを作るときだけ）</li></ul>
+<ul><li>macOS、Windows（Git Bash）、Linux のどれか（実行して確かめたのは macOS だけ）</li><li>kompou、<code class="nb">jq</code>（<a href="../../docs/setup.html">共通の準備</a>）</li><li>Go（ダミーのアプリを作るときだけ）</li></ul>
 </div>
 </div>
 </section>
@@ -371,9 +377,9 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="head2"><div class="num"><b>03</b>Steps</div><h2><span>手順</span></h2></div>
 <div class="body">
 <pre class="term" tabindex="0"><code>./build.sh</code></pre>
-<ol><li>ダミーのアプリを <code>vendor/</code> に作る</li><li>アプリと <code>config/config.json</code> を、MSI / pkg / dmg に包む</li><li>MDM に登録する値を <code>out/mdm-info.md</code> に書き出す</li></ol>
+<ol><li>ダミーのアプリを <code class="nb">vendor/</code> に作る</li><li>アプリと <code class="nb">config/config.json</code> を、MSI / pkg / dmg に包む</li><li>MDM に登録する値を <code class="nb">out/mdm-info.md</code> に書き出す</li></ol>
 <p>実際のアプリを包むときは、次のようにします。</p>
-<ol><li><code>vendor/</code> があれば消し、新しく作った <code>vendor/windows/</code> にプログラム一式を、<code>vendor/macos/</code> に <code>.app</code> を置く（自分で作った <code>vendor/</code> は、<code>build.sh</code> が上書きしない）</li><li><a href="./installer.ts">installer.ts</a> のアプリ名、会社名、<code>identifier</code>、<code>upgradeCode</code>（<code>kompou guid</code> で新しく作る）を変える</li><li><code>PACKAGE_VERSION=&lt;アプリの版&gt; ./build.sh</code> を実行する</li></ol>
+<ol><li><code class="nb">vendor/</code> があれば消し、新しく作った <code class="nb">vendor/windows/</code> にプログラム一式を、<code class="nb">vendor/macos/</code> に <code class="nb">.app</code> を置く（自分で作った <code class="nb">vendor/</code> は、<code class="nb">build.sh</code> が上書きしない）</li><li><a href="./installer.ts">installer.ts</a> のアプリ名、会社名、<code class="nb">identifier</code>、<code class="nb">upgradeCode</code>（<code class="nb">kompou guid</code> で新しく作る）を変える</li><li><code>PACKAGE_VERSION=&lt;アプリの版&gt; ./build.sh</code> を実行する</li></ol>
 <p>アプリの使用許諾で、再パッケージと社内配布が認められているかを先に確認してください。</p>
 </div>
 </div>
@@ -383,15 +389,15 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="head2"><div class="num"><b>04</b>Check</div><h2><span>確認方法</span></h2></div>
 <div class="body">
 <p>この Mac で確かめたこと：</p>
-<ul><li>アプリと設定が、MSI と pkg のそれぞれで決めた場所に入っている</li><li>pkg から取り出したアプリが、同梱した設定を読んで起動する（インストールはしていない）</li><li><code>out/mdm-info.md</code> に、製品コードとコマンドが出ている</li></ul>
+<ul><li>アプリと設定が、MSI と pkg のそれぞれで決めた場所に入っている</li><li>pkg から取り出したアプリが、同梱した設定を読んで起動する（インストールはしていない）</li><li><code class="nb">out/mdm-info.md</code> に、製品コードとコマンドが出ている</li></ul>
 <p><strong>未検証：</strong> Windows 上で pkg を作ること、実機へのインストール、MDM からの配布。MDM での確認は、テスト用の端末グループで次のように行います。</p>
 <div class="tbl scroll" tabindex="0"><table>
 <thead><tr><th scope="col">配布先</th><th scope="col">登録のしかた</th><th scope="col">注意</th></tr></thead>
 <tbody>
-<tr><td>Intune（Windows）</td><td data-l="登録のしかた">「基幹業務アプリ」に <code>.msi</code> を登録し、テスト端末に割り当てる</td><td data-l="注意">追加できるコマンドライン引数は 1 つだけ</td></tr>
-<tr><td>Intune（macOS、アンマネージド PKG）</td><td data-l="登録のしかた">「macOS アプリ（PKG）」に <code>.pkg</code> を登録し、<code>mdm-info.md</code> のバンドル ID を検出に使う</td><td data-l="注意">未署名でも登録できる。「アンインストール」の割り当てはない</td></tr>
+<tr><td>Intune（Windows）</td><td data-l="登録のしかた">「基幹業務アプリ」に <code class="nb">.msi</code> を登録し、テスト端末に割り当てる</td><td data-l="注意">追加できるコマンドライン引数は 1 つだけ</td></tr>
+<tr><td>Intune（macOS、アンマネージド PKG）</td><td data-l="登録のしかた">「macOS アプリ（PKG）」に <code class="nb">.pkg</code> を登録し、<code class="nb">mdm-info.md</code> のバンドル ID を検出に使う</td><td data-l="注意">未署名でも登録できる。「アンインストール」の割り当てはない</td></tr>
 <tr><td>Intune（macOS、基幹業務アプリ）</td><td data-l="登録のしかた">Developer ID Installer 証明書で署名してから登録する</td><td data-l="注意">「管理対象」の条件（単一のアプリ、入れ子のパッケージなし）に合うかは要確認</td></tr>
-<tr><td>Configuration Manager</td><td data-l="登録のしかた"><code>.msi</code> からアプリケーションを作る</td><td data-l="注意">Windows だけ</td></tr>
+<tr><td>Configuration Manager</td><td data-l="登録のしかた"><code class="nb">.msi</code> からアプリケーションを作る</td><td data-l="注意">Windows だけ</td></tr>
 <tr><td>Jamf Pro</td><td data-l="登録のしかた">パッケージとして登録し、ポリシーで配る</td><td data-l="注意">形式と署名の条件は、公式文書で確認できていない</td></tr>
 </tbody></table></div>
 <p>どの配布先でも、新規インストール、新しい版へのアップグレード、アンインストールの 3 つを確かめます。</p>

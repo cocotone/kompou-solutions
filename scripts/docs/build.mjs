@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 図（SVG）と、Markdown の隣に置く HTML を作る。
-// 対象は、各 README.md、営業資料（sales/one-pager.md）、検証の記録（docs/build-report.md）。
+// 対象は、各 README.md、営業資料（sales/one-pager.md）、docs/ の 4 文書。
 //
 //   node scripts/docs/build.mjs           作り直す
 //   node scripts/docs/build.mjs --check   作り直しが必要なファイルと、抜けている図を調べる（書き換えない）
@@ -33,7 +33,7 @@ for (const [dir, figs] of [['', rootFigures], ...Object.entries(cases)]) {
 }
 
 // HTML を作る Markdown。[ファイル, 種類, ユースケース]
-const PAGES = [['README.md', 'root'], ['docs/build-report.md', 'report'],
+const PAGES = [['README.md', 'root'], ['docs/build-report.md', 'report'], ['docs/findings.md', 'findings'], ['docs/proposals.md', 'proposals'], ['docs/setup.md', 'setup'],
   ...Object.keys(cases).flatMap((d) => [[`${d}/README.md`, 'case', d], [`${d}/example/README.md`, 'example', d], [`${d}/sales/one-pager.md`, 'sales', d]])];
 const hasPage = new Set(PAGES.map(([f]) => f));
 const toHtml = (f) => f.replace(/\.md$/, '.html');
@@ -60,7 +60,7 @@ const TODO = '<span class="todo">要確認</span>';
 function inline(s, dir) {
   const keep = [];
   const hold = (html) => `\u0000${keep.push(html) - 1}\u0000`;
-  s = s.replace(/`([^`]+)`/g, (_, c) => hold(c === 'TODO（要確認）' ? TODO.replace('todo', 'todo in') : `<code>${esc(c)}</code>`));
+  s = s.replace(/`([^`]+)`/g, (_, c) => hold(c === 'TODO（要確認）' ? TODO.replace('todo', 'todo in') : `<code${c.length <= 24 ? ' class="nb"' : ''}>${esc(c)}</code>`)); // 短いコードは途中で改行しない
   s = esc(s)
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, href) => {
       const to = link(href, dir);
@@ -83,7 +83,7 @@ function figure(src, alt, dir) {
 const used = new Set();
 
 function table(rows, dir) {
-  const cells = (r) => r.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+  const cells = (r) => r.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|'));
   const head = cells(rows[0]);
   const right = cells(rows[1]).map((c) => /^-+:$/.test(c));
   const cls = head.map((h, i) => [/^(kompou )?導入後$/.test(h) && 'hi', right[i] && 'r'].filter(Boolean).join(' '));
@@ -93,6 +93,21 @@ function table(rows, dir) {
 <tbody>
 ${rows.slice(2).map((r) => `<tr>${cells(r).map((c, i) => `<td${at(i)}${i && head[i] ? ` data-l="${esc(head[i])}"` : ''}>${inline(c, dir)}</td>`).join('')}</tr>`).join('\n')}
 </tbody></table></div>`;
+}
+
+// リスト。字下げした行は、直前の項目の中身として扱う
+function listOf(lines, tag, mark, dir) {
+  const items = [];
+  for (const l of lines) {
+    if (mark.test(l)) items.push({ text: l.replace(mark, ''), inner: [] });
+    else items.at(-1).inner.push(l);
+  }
+  const li = ({ text, inner }) => {
+    const task = text.startsWith('[ ] ');
+    const pad = inner.length ? inner[0].match(/^\s*/)[0].length : 0;
+    return `<li${task ? ' class="task"' : ''}>${inline(task ? text.slice(4) : text, dir)}${inner.length ? blocks(inner.map((l) => l.slice(pad)), dir) : ''}</li>`;
+  };
+  return `<${tag}>${items.map(li).join('')}</${tag}>`;
 }
 
 function blocks(lines, dir) {
@@ -117,9 +132,11 @@ function blocks(lines, dir) {
     } else if (l.startsWith('>')) {
       out.push(`<div class="notice">${blocks(take(/^>/).map((q) => q.replace(/^> ?/, '')), dir)}</div>`);
     } else if (l.startsWith('- ')) {
-      out.push(`<ul>${take(/^- /).map((v) => `<li>${inline(v.slice(2), dir)}</li>`).join('')}</ul>`);
+      out.push(listOf(take(/^(- |\s+\S)/), 'ul', /^- /, dir));
     } else if (/^\d+\. /.test(l)) {
-      out.push(`<ol>${take(/^\d+\. /).map((v) => `<li>${inline(v.replace(/^\d+\. /, ''), dir)}</li>`).join('')}</ol>`);
+      out.push(listOf(take(/^(\d+\. |\s+\S)/), 'ol', /^\d+\. /, dir));
+    } else if (/^\*\*[^*]+\*\*$/.test(l)) {
+      out.push(`<p class="label">${inline(l.slice(2, -2), dir)}</p>`); i++; // 太字だけの行は小見出し
     } else if (/^(\s|<|#|\* )/.test(l)) {
       throw new Error(`${current}：対応していない書き方「${l}」`);
     } else {
@@ -143,6 +160,15 @@ const EN = {
   期待できる効果: 'Benefit', 検証の状況: 'Evidence', 次のステップ: 'Next Step',
   結論: 'Summary', 環境: 'Environment', 結果: 'Result', 追加で確かめたこと: 'More Checks',
   失敗の原因と切り分け: 'Failures', 未検証の項目: 'Not Yet', 表を更新するには: 'Update',
+  確かめ方: 'Method', 'kompou の実際の仕様': 'Specs', '企画書・スライドとの食い違いと修正案': 'Differences',
+  ユースケースごとの判断: 'Decisions', 作業計画: 'Plan', 実装して分かったこと: 'Learned', 出典: 'Sources',
+  提案の一覧: 'Overview', 'v1.3.0 を公開する': 'Release', 'pkg / dmg の正式対応の条件を決める': 'Support',
+  '`cargo kompou` を提供する': 'Cargo', '公式の GitHub Action を提供する': 'CI', 'MDM 向けのプリセットと登録情報の出力': 'MDM',
+  '`inspect` と `diff` で、危険な設定の中身まで表示する': 'Inspection', 証明書ストアへの登録を宣言で書けるようにする: 'Certificate',
+  '`.app` の組み立てとユニバーサル化を支援する': 'App Bundle', '1 つの定義から複数のパッケージをまとめて作る': 'Batch',
+  'macOS / Linux でも ICE に相当する検査をする': 'Validation', ランタイムが必要なアプリの起動方法を用意する: 'Launcher',
+  配布物に入っている文書のリンク切れを直す: 'Documents', '`--baseline` の警告で、ビルドを失敗にできるようにする': 'Baseline',
+  共通の準備: 'Setup', 全部をまとめてビルドする: 'Build All', 実機での確認: 'On Devices',
 };
 
 const css = fs.readFileSync(path.join(HERE, 'page.css'), 'utf8');
@@ -153,7 +179,7 @@ const kompouBody = kompouLogo.replace(/^[\s\S]*?<\/defs>/, '').replace(/<\/svg>\
 const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@500;700;900&family=Orbitron:wght@500;600;700&display=swap';
 
 // 長い題名は、読点や助詞の後でだけ改行する
-const phrases = (s) => s.split(/(?<=、)|(?<=[^、]{6}[をに])(?=[^、]{4})/).map((p) => `<span>${p}</span>`).join('');
+const phrases = (s) => s.split(/(?<=[、：])|(?<=[^、]{6}[をに])(?=[^、]{4})/).map((p) => `<span>${p}</span>`).join('');
 
 // ルートの README の一覧から、ユースケースの題名と一言を取る
 const list = [...read('README.md').matchAll(/^\| \[([^\]]+)\]\(\.\/([a-z0-9-]+)\/\)[^|]*\| ([^|]+) \|$/gm)].map(([, title, dir, gain]) => ({ dir, title, gain }));
@@ -192,6 +218,29 @@ function recordFor(dir, kind) {
       ['実機への導入', '未検証<small>Windows と Mac で、これから確かめる</small>', 'yet'],
     ]);
   }
+  if (kind === 'findings') {
+    const n = read('docs/findings.md').match(/^\| \d+ \| /gm).length;
+    return card('Research', '調査の記録', '', [
+      ['対象', 'kompou 1.3.0<small>macOS 版の配布物（公開前）</small>'],
+      ['修正案', `${n} 件<small>企画書とスライドの記述について</small>`],
+      ['ユースケース', '成り立たないものはなし<small>営業資料に書く前に直す前提は複数ある</small>'],
+      ['MDM での配布', '未検証<small>公式文書の条件だけを確認</small>', 'yet'],
+    ]);
+  }
+  if (kind === 'proposals') {
+    const rank = [...read('docs/proposals.md').matchAll(/^\| \d+ \| .* \| (高|中|低) \| /gm)].map((m) => m[1]);
+    return card('Proposals', '提案の件数', '', [
+      ...['高', '中', '低'].map((r) => [`優先度 ${r}`, `${rank.filter((v) => v === r).length} 件`]),
+      ['Issue の起票', 'まだしていない', 'yet'],
+    ]);
+  }
+  if (kind === 'setup') {
+    return card('Requirements', '使うもの', '', [
+      ['kompou', '1.3.0 以降<small>まだ公開されていない</small>', 'yet'],
+      ['そのほか', 'jq、bash<small>サンプルごとの追加は、各サンプルの手順に記載</small>'],
+      ['全部をビルド', `<code>scripts/build-all</code><small>Apple M4 の Mac で ${report.match(/全体で (.+?)かかりました/)[1]}</small>`],
+    ]);
+  }
   const rows = packages.filter((p) => p.dir === dir);
   if (!rows.length) problems.push(`docs/build-report.md：${dir} の記録がない`);
   if (kind === 'example') {
@@ -227,7 +276,10 @@ function page(file, kind, caseDir) {
   let fence = false;
   for (const l of lines.slice(firstH2)) {
     if (l.startsWith('```')) fence = !fence;
-    if (!fence && l.startsWith('## ')) sections.push({ title: l.slice(3), lines: [] });
+    if (!fence && l.startsWith('## ')) {
+      const [, n, name] = l.slice(3).match(/^(?:(\d+)\. )?(.+)$/); // 「1. 題名」の番号は、章の番号として使う
+      sections.push({ id: slug(l.slice(3)), n, title: name, lines: [] });
+    }
     else sections.at(-1).lines.push(l);
   }
   for (const s of sections) if (!EN[s.title]) problems.push(`${file}：見出し「${s.title}」の英字がない（build.mjs の EN に足す）`);
@@ -243,12 +295,16 @@ function page(file, kind, caseDir) {
   const who = src.match(/^- \*\*誰が\*\*：(.+)$/m);
   const kicker = {
     root: () => 'どの OS からでも、Windows と Mac のインストーラを', report: () => '何を確かめ、何がまだか',
+    findings: () => '企画書の前提は、実際に成り立つか', proposals: () => '足りない機能と、その直し方', setup: () => 'サンプルを動かすエンジニアの方へ',
     case: () => `対象：${esc(who[1])}`, example: () => `サンプルと手順 ／ ${esc(item.title)}`, sales: () => `営業資料 ／ ${esc(item.title)}`,
   }[kind]();
   const title = h1.replace(/^サンプル：/, '');
   const btn = (href, label, primary) => `<a class="btn${primary ? ' primary' : ''}" href="${href}">${label}</a>`;
   const btns = kind === 'root' ? [btn('#ユースケース一覧', 'ユースケースを見る', 1), btn('https://cocotone.github.io/kompou/', 'kompou の公式サイト')]
     : kind === 'report' ? [btn('#結果', '結果を見る', 1), btn('#未検証の項目', '未検証の項目')]
+    : kind === 'findings' ? [btn('#結論', '結論を見る', 1), btn('#2-企画書スライドとの食い違いと修正案', '食い違いと修正案')]
+    : kind === 'proposals' ? [btn('#提案の一覧', '提案の一覧を見る', 1), btn('./findings.html', '調査結果')]
+    : kind === 'setup' ? [btn('#共通の準備', '準備を始める', 1), btn('#実機での確認', '実機での確認')]
     : kind === 'sales' ? [btn('#kompou-で解決', '解決のしかたを見る', 1), btn('../README.html', 'ユースケースの概要')]
     : kind === 'example' ? [btn('#手順', '手順を見る', 1), btn('../README.html', 'ユースケースの概要')]
       : [btn('#kompou-での方法', '解決のしかたを見る', 1), btn('./example/README.html', 'サンプルと手順')];
@@ -257,12 +313,14 @@ function page(file, kind, caseDir) {
   if (item) {
     const base = kind === 'case' ? '.' : '..';
     nav.push([`${base}/README.html`, '概要', kind === 'case'], [`${base}/example/README.html`, 'サンプル', kind === 'example'], [`${base}/sales/one-pager.html`, '営業資料', kind === 'sales']);
-  } else nav.push([`${up}/docs/build-report.html`, '検証の記録', kind === 'report'], [`${up}/docs/findings.md`, '調査結果'], [`${up}/docs/setup.md`, '準備']);
+  } else nav.push([`${up}/docs/build-report.html`, '検証の記録', kind === 'report'], [`${up}/docs/findings.html`, '調査結果', kind === 'findings'], [`${up}/docs/proposals.html`, '提案', kind === 'proposals'], [`${up}/docs/setup.html`, '準備', kind === 'setup']);
 
-  const no = (i) => String(i + 1).padStart(2, '0');
-  const body = sections.map((s, i) => `<section id="${slug(s.title)}"${i % 2 ? '' : ' class="band"'}>
+  // 見出しに番号がある文書ではその番号を、ない文書では上からの順番を付ける
+  const numbered = sections.some((s) => s.n);
+  const no = (i) => { const n = numbered ? sections[i].n : i + 1; return n ? `<b>${String(n).padStart(2, '0')}</b>` : ''; };
+  const body = sections.map((s, i) => `<section id="${s.id}"${i % 2 ? '' : ' class="band"'}>
 <div class="wrap">
-<div class="head2"><div class="num"><b>${no(i)}</b>${EN[s.title] ?? ''}</div><h2>${phrases(inline(s.title, dir))}</h2></div>
+<div class="head2"><div class="num">${no(i)}${EN[s.title] ?? ''}</div><h2>${phrases(inline(s.title, dir))}</h2></div>
 <div class="body">
 ${i === 0 && notice ? `${notice}\n` : ''}${blocks(s.lines, dir)}
 </div>
@@ -280,10 +338,13 @@ ${i === 0 && notice ? `${notice}\n` : ''}${blocks(s.lines, dir)}
 <div class="more">${near.map((c, i) => `<a href="${up}/${c.dir}/${tail}"><div class="k">${i ? 'NEXT' : 'PREV'}</div><b>${esc(c.title)}</b><span>${esc(c.gain)}</span></a>`).join('')}<a href="${up}/README.html"><div class="k">ALL</div><b>すべてのユースケース</b><span>${list.length} 件の一覧に戻る</span></a></div>
 </div></section>`;
   }
-  const label = { root: 'ソリューション集', case: 'ユースケース', example: 'サンプル', sales: '営業資料', report: '検証の記録' }[kind];
+  const label = { root: 'ソリューション集', case: 'ユースケース', example: 'サンプル', sales: '営業資料', report: '検証の記録', findings: '調査結果', proposals: '提案', setup: '準備' }[kind];
   const desc = esc((one ? intro.find((l) => l.startsWith('> ')).slice(2) : {
     root: 'kompou で解決できる課題を、ユースケースごとに図と動くサンプルでまとめた資料です。',
     report: 'kompou のサンプルで、何を確かめ、何が未検証かの記録です。',
+    findings: 'kompou の実際の仕様と、企画書との食い違い、その修正案です。',
+    proposals: 'サンプルを作って分かった、kompou 本体への改善の提案です。',
+    setup: 'サンプルを動かす準備と、実機での確認の手順です。',
     example: `${item?.title}：サンプルの手順と確認方法`, sales: `${item?.title}：${item?.gain}`,
   }[kind]).replace(/[`*]/g, ''));
 
@@ -321,7 +382,7 @@ ${introHtml}
 </div>
 ${recordFor(caseDir, kind)}
 </div>
-<nav class="chips" aria-label="この資料の内容">${sections.map((s, i) => `<a href="#${slug(s.title)}"><b>${no(i)}</b>${inline(s.title, dir)}</a>`).join('')}</nav>
+<nav class="chips" aria-label="この資料の内容">${sections.map((s, i) => `<a href="#${s.id}">${no(i)}${inline(s.title, dir)}</a>`).join('')}</nav>
 </div>
 </div>
 ${body}

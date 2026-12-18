@@ -121,6 +121,11 @@ section{position:relative;padding:84px 0;overflow:hidden}
 .body ol{counter-reset:n}
 .body ol>li{counter-increment:n;padding-left:44px;position:relative}
 .body ol>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--tech);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--blue)}
+.body .label{font-weight:700;color:var(--blue);letter-spacing:.1em;font-size:15px}
+.body .label+*{margin-top:8px}
+.body li>ul,.body li>ol{margin-top:12px}
+.body ul>li.task{padding-left:30px}
+.body ul>li.task::before{width:15px;height:15px;top:.5em;background:var(--card);border:1.5px solid var(--blue)}
 .todo{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.08em;color:var(--no);background:var(--no-wash);padding:1px 8px;margin-right:8px;white-space:nowrap}
 .todo.in{margin-right:4px}
 .notice{position:relative;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:26px 30px;color:var(--sub);font-size:15px}
@@ -141,6 +146,7 @@ th.hi{background:var(--blue)}
 td.hi{background:#f6f8fe;color:var(--text)}
 .r{text-align:right}
 td code{white-space:normal}
+code.nb{white-space:nowrap}
 
 /* 列の多い表は、字を小さくして横にスクロールさせる */
 .wide table{font-size:12.5px;line-height:1.7;letter-spacing:0}
@@ -370,7 +376,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>02</b>Requirements</div><h2><span>必要なもの</span></h2></div>
 <div class="body">
-<ul><li>macOS、Linux、Windows（Git Bash）のどれか（実行して確かめたのは macOS だけ）</li><li>kompou、<code>jq</code>（<a href="../../docs/setup.md">共通の準備</a>）</li><li>Go</li></ul>
+<ul><li>macOS、Linux、Windows（Git Bash）のどれか（実行して確かめたのは macOS だけ）</li><li>kompou、<code class="nb">jq</code>（<a href="../../docs/setup.html">共通の準備</a>）</li><li>Go</li></ul>
 </div>
 </div>
 </section>
@@ -379,7 +385,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="head2"><div class="num"><b>03</b>Steps</div><h2><span>手順</span></h2></div>
 <div class="body">
 <pre class="term" tabindex="0"><code>./build.sh</code></pre>
-<ol><li>エージェントをビルドし、単体テストを通す</li><li><a href="./customers/customers.json">customers/customers.json</a> の 3 社分の MSI と pkg を <code>out/&lt;顧客 ID&gt;/</code> に作る</li><li>出来上がったパッケージから設定を取り出し、その顧客の ID と一致するかを確かめる</li></ol>
+<ol><li>エージェントをビルドし、単体テストを通す</li><li><a href="./customers/customers.json">customers/customers.json</a> の 3 社分の MSI と pkg を <code class="nb">out/&lt;顧客 ID&gt;/</code> に作る</li><li>出来上がったパッケージから設定を取り出し、その顧客の ID と一致するかを確かめる</li></ol>
 <p>エージェントのビルドが済んでいれば、一覧を渡すだけで作れます。</p>
 <pre class="term" tabindex="0"><code>KOMPOU=/path/to/kompou ./generate.sh &lt;顧客の一覧.json&gt; &lt;同時に作る数&gt;</code></pre>
 <p>一覧に ID の重複や値の欠けがあると、何も作らずに止まります。</p>
@@ -390,7 +396,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>04</b>Notes</div><h2><span>組み込むときの注意</span></h2></div>
 <div class="body">
-<ul><li><strong><code>upgradeCode</code> は全顧客で共通にします。</strong> 同じ製品の新しい版として、共通の手順でアップグレードするためです。</li><li><strong>設定に秘密の値を入れないでください。</strong> MSI や pkg の中身は、受け取った人が誰でも取り出せます。このサンプルの検査も、同じ方法で設定を取り出しています。入れるのはテナント ID や接続先までにし、認証情報は初回の起動時に発行します。</li><li><strong>署名は顧客ごとに必要です。</strong> 中の設定が違えばパッケージも別物になるためです。件数が多い場合は、署名サービスの料金と回数の上限を先に確かめます。</li></ul>
+<ul><li><strong><code class="nb">upgradeCode</code> は全顧客で共通にします。</strong> 同じ製品の新しい版として、共通の手順でアップグレードするためです。</li><li><strong>設定に秘密の値を入れないでください。</strong> MSI や pkg の中身は、受け取った人が誰でも取り出せます。このサンプルの検査も、同じ方法で設定を取り出しています。入れるのはテナント ID や接続先までにし、認証情報は初回の起動時に発行します。</li><li><strong>署名は顧客ごとに必要です。</strong> 中の設定が違えばパッケージも別物になるためです。件数が多い場合は、署名サービスの料金と回数の上限を先に確かめます。</li></ul>
 </div>
 </div>
 </section>
@@ -400,7 +406,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="body">
 <p>この Mac で確かめたこと：</p>
 <ul><li>3 社それぞれの MSI と pkg に、その顧客の設定だけが入っている</li><li>pkg から取り出したエージェントが、その設定を読む（インストールはしていない）</li><li>MSI に、自動起動のサービスが、権限の小さい LocalService アカウントで登録されている</li></ul>
-<p><strong>未検証：</strong> 実機での常駐の動作と、顧客の MDM からの配布。手順は <a href="../../docs/setup.md#実機での確認">実機での確認</a> のとおりで、あわせて次を見ます。</p>
+<p><strong>未検証：</strong> 実機での常駐の動作と、顧客の MDM からの配布。手順は <a href="../../docs/setup.html#実機での確認">実機での確認</a> のとおりで、あわせて次を見ます。</p>
 <pre class="term" tabindex="0"><code># Windows
 Get-Service ExampleAgent</code></pre>
 <pre class="term" tabindex="0"><code># macOS

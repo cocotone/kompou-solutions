@@ -121,6 +121,11 @@ section{position:relative;padding:84px 0;overflow:hidden}
 .body ol{counter-reset:n}
 .body ol>li{counter-increment:n;padding-left:44px;position:relative}
 .body ol>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--tech);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--blue)}
+.body .label{font-weight:700;color:var(--blue);letter-spacing:.1em;font-size:15px}
+.body .label+*{margin-top:8px}
+.body li>ul,.body li>ol{margin-top:12px}
+.body ul>li.task{padding-left:30px}
+.body ul>li.task::before{width:15px;height:15px;top:.5em;background:var(--card);border:1.5px solid var(--blue)}
 .todo{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.08em;color:var(--no);background:var(--no-wash);padding:1px 8px;margin-right:8px;white-space:nowrap}
 .todo.in{margin-right:4px}
 .notice{position:relative;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:26px 30px;color:var(--sub);font-size:15px}
@@ -141,6 +146,7 @@ th.hi{background:var(--blue)}
 td.hi{background:#f6f8fe;color:var(--text)}
 .r{text-align:right}
 td code{white-space:normal}
+code.nb{white-space:nowrap}
 
 /* 列の多い表は、字を小さくして横にスクロールさせる */
 .wide table{font-size:12.5px;line-height:1.7;letter-spacing:0}
@@ -371,8 +377,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <tbody>
 <tr><td>VPN の設定</td><td data-l="Windows での置き場所"><code>C:\ProgramData\Example Corp\vpn</code></td><td data-l="macOS での置き場所"><code>/Library/Application Support/Example Corp/vpn</code></td></tr>
 <tr><td>ルート証明書</td><td data-l="Windows での置き場所"><code>C:\ProgramData\Example Corp\certs</code></td><td data-l="macOS での置き場所"><code>/Library/Application Support/Example Corp/certs</code></td></tr>
-<tr><td>フォント</td><td data-l="Windows での置き場所"><code>C:\Windows\Fonts</code></td><td data-l="macOS での置き場所"><code>/Library/Fonts</code></td></tr>
-<tr><td>社内ツール <code>it-check</code></td><td data-l="Windows での置き場所"><code>C:\Program Files\Example Corp Tools</code></td><td data-l="macOS での置き場所"><code>/usr/local/bin</code></td></tr>
+<tr><td>フォント</td><td data-l="Windows での置き場所"><code class="nb">C:\Windows\Fonts</code></td><td data-l="macOS での置き場所"><code class="nb">/Library/Fonts</code></td></tr>
+<tr><td>社内ツール <code class="nb">it-check</code></td><td data-l="Windows での置き場所"><code>C:\Program Files\Example Corp Tools</code></td><td data-l="macOS での置き場所"><code class="nb">/usr/local/bin</code></td></tr>
 </tbody></table></div>
 <figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：同じ中身が、OS ごとの決まった場所に入る">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 375" width="1000" height="375" role="img" aria-label="同じ中身が、OS ごとの決まった場所に入る">
@@ -415,7 +421,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>03</b>Requirements</div><h2><span>必要なもの</span></h2></div>
 <div class="body">
-<ul><li>macOS、Windows（Git Bash）、Linux のどれか（実行して確かめたのは macOS だけ）</li><li>kompou、<code>jq</code>（<a href="../../docs/setup.md">共通の準備</a>）</li></ul>
+<ul><li>macOS、Windows（Git Bash）、Linux のどれか（実行して確かめたのは macOS だけ）</li><li>kompou、<code class="nb">jq</code>（<a href="../../docs/setup.html">共通の準備</a>）</li></ul>
 </div>
 </div>
 </section>
@@ -424,8 +430,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="head2"><div class="num"><b>04</b>Steps</div><h2><span>手順</span></h2></div>
 <div class="body">
 <pre class="term" tabindex="0"><code>./build.sh</code></pre>
-<p><code>out/</code> に <code>it-settings-1.0.0</code> の <code>.msi</code>、<code>.pkg</code>、<code>.dmg</code> ができます。版を変えるときは <code>SETTINGS_VERSION=1.1.0 ./build.sh</code> とします。</p>
-<p>自社の設定に置き換えるときは、<code>payload/</code> のファイルを差し替え、<a href="./installer.ts">installer.ts</a> の会社名、<code>identifier</code>、<code>upgradeCode</code>（<code>kompou guid</code> で新しく作る）を変えます。</p>
+<p><code class="nb">out/</code> に <code class="nb">it-settings-1.0.0</code> の <code class="nb">.msi</code>、<code class="nb">.pkg</code>、<code class="nb">.dmg</code> ができます。版を変えるときは <code>SETTINGS_VERSION=1.1.0 ./build.sh</code> とします。</p>
+<p>自社の設定に置き換えるときは、<code class="nb">payload/</code> のファイルを差し替え、<a href="./installer.ts">installer.ts</a> の会社名、<code class="nb">identifier</code>、<code class="nb">upgradeCode</code>（<code class="nb">kompou guid</code> で新しく作る）を変えます。</p>
 </div>
 </div>
 </section>
@@ -435,7 +441,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="body">
 <p>このサンプルは、証明書の<strong>ファイルを置くだけ</strong>です。OS に「信頼させる」処理は含みません。</p>
 <ul><li>Windows：グループポリシーか MDM の証明書プロファイルで配る</li><li>macOS：MDM の証明書プロファイルで配る。スクリプトから無人で信頼させる方法は、Apple がサポートしていない</li></ul>
-<p>同梱の <code>example-root-ca.crt</code> は、このサンプル専用に作った自己署名の証明書です。秘密鍵は作成時に破棄しました。<strong>信頼済みとして登録しないでください。</strong></p>
+<p>同梱の <code class="nb">example-root-ca.crt</code> は、このサンプル専用に作った自己署名の証明書です。秘密鍵は作成時に破棄しました。<strong>信頼済みとして登録しないでください。</strong></p>
 </div>
 </div>
 </section>
@@ -443,9 +449,9 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>06</b>Check</div><h2><span>確認方法</span></h2></div>
 <div class="body">
-<p>この Mac で確かめたこと：4 種類の中身が、MSI と pkg のそれぞれで上の表の場所に入っている（<code>build.sh</code> が検査し、違えば止まる）。</p>
-<p><strong>未検証：</strong> 実機へのインストール。手順は <a href="../../docs/setup.md#実機での確認">実機での確認</a> のとおりで、あわせて次を見ます。</p>
-<ul><li>新しいターミナルで <code>it-check</code> を実行すると、配った設定が見つかる</li><li>フォントの一覧に、サンプルのフォントが出る</li><li>アンインストールすると、上の表のファイルが消える</li></ul>
+<p>この Mac で確かめたこと：4 種類の中身が、MSI と pkg のそれぞれで上の表の場所に入っている（<code class="nb">build.sh</code> が検査し、違えば止まる）。</p>
+<p><strong>未検証：</strong> 実機へのインストール。手順は <a href="../../docs/setup.html#実機での確認">実機での確認</a> のとおりで、あわせて次を見ます。</p>
+<ul><li>新しいターミナルで <code class="nb">it-check</code> を実行すると、配った設定が見つかる</li><li>フォントの一覧に、サンプルのフォントが出る</li><li>アンインストールすると、上の表のファイルが消える</li></ul>
 </div>
 </div>
 </section>

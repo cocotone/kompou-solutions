@@ -121,6 +121,11 @@ section{position:relative;padding:84px 0;overflow:hidden}
 .body ol{counter-reset:n}
 .body ol>li{counter-increment:n;padding-left:44px;position:relative}
 .body ol>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--tech);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--blue)}
+.body .label{font-weight:700;color:var(--blue);letter-spacing:.1em;font-size:15px}
+.body .label+*{margin-top:8px}
+.body li>ul,.body li>ol{margin-top:12px}
+.body ul>li.task{padding-left:30px}
+.body ul>li.task::before{width:15px;height:15px;top:.5em;background:var(--card);border:1.5px solid var(--blue)}
 .todo{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.08em;color:var(--no);background:var(--no-wash);padding:1px 8px;margin-right:8px;white-space:nowrap}
 .todo.in{margin-right:4px}
 .notice{position:relative;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:26px 30px;color:var(--sub);font-size:15px}
@@ -141,6 +146,7 @@ th.hi{background:var(--blue)}
 td.hi{background:#f6f8fe;color:var(--text)}
 .r{text-align:right}
 td code{white-space:normal}
+code.nb{white-space:nowrap}
 
 /* 列の多い表は、字を小さくして横にスクロールさせる */
 .wide table{font-size:12.5px;line-height:1.7;letter-spacing:0}
@@ -365,8 +371,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="tbl scroll" tabindex="0"><table>
 <thead><tr><th scope="col">ファイル</th><th scope="col">内容</th></tr></thead>
 <tbody>
-<tr><td><a href="./app/">app/</a></td><td data-l="内容">Go で作った小さな CLI（<code>relay</code>）</td></tr>
-<tr><td><a href="./makefat.go">makefat.go</a></td><td data-l="内容">Intel 用と Apple シリコン用を 1 つにまとめる。<code>lipo</code> と違い、macOS 以外でも動く</td></tr>
+<tr><td><a href="./app/">app/</a></td><td data-l="内容">Go で作った小さな CLI（<code class="nb">relay</code>）</td></tr>
+<tr><td><a href="./makefat.go">makefat.go</a></td><td data-l="内容">Intel 用と Apple シリコン用を 1 つにまとめる。<code class="nb">lipo</code> と違い、macOS 以外でも動く</td></tr>
 <tr><td><a href="./workflows/release.yml">workflows/release.yml</a></td><td data-l="内容">Ubuntu の 1 ジョブで、ビルドからインストーラ作成まで行う</td></tr>
 <tr><td><a href="./workflows/verify-install.yml">workflows/verify-install.yml</a></td><td data-l="内容">Windows と macOS の runner で、インストールとアンインストールを確かめる</td></tr>
 </tbody></table></div>
@@ -377,7 +383,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>03</b>Requirements</div><h2><span>必要なもの</span></h2></div>
 <div class="body">
-<ul><li>macOS、Linux、Windows（Git Bash）のどれか（実行して確かめたのは macOS だけ）</li><li>kompou、<code>jq</code>（<a href="../../docs/setup.md">共通の準備</a>）</li><li>Go</li></ul>
+<ul><li>macOS、Linux、Windows（Git Bash）のどれか（実行して確かめたのは macOS だけ）</li><li>kompou、<code class="nb">jq</code>（<a href="../../docs/setup.html">共通の準備</a>）</li><li>Go</li></ul>
 </div>
 </div>
 </section>
@@ -388,7 +394,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <p>手元で、CI と同じ作業をする：</p>
 <pre class="term" tabindex="0"><code>./build.sh</code></pre>
 <p>GitHub Actions で使う：</p>
-<ol><li>このフォルダの中身を、自分のリポジトリのルートに置く</li><li><code>workflows/</code> の 2 つのファイルを <code>.github/workflows/</code> に移す</li><li><code>v1.0.0</code> のようなタグを打つ</li></ol>
+<ol><li>このフォルダの中身を、自分のリポジトリのルートに置く</li><li><code class="nb">workflows/</code> の 2 つのファイルを <code class="nb">.github/workflows/</code> に移す</li><li><code class="nb">v1.0.0</code> のようなタグを打つ</li></ol>
 <p>ワークフローは、公開済みの kompou をダウンロードします。<strong>v1.3.0 が公開されるまで、このワークフローは動きません</strong>（2026-12-19 時点の最新版は 1.2.0）。</p>
 </div>
 </div>
@@ -417,8 +423,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="head2"><div class="num"><b>06</b>Check</div><h2><span>確認方法</span></h2></div>
 <div class="body">
 <p>この Mac で確かめたこと：</p>
-<ul><li>MSI と pkg に、プログラムが決めた場所で入っている</li><li>pkg から取り出した <code>relay</code> が起動する（インストールはしていない）</li><li>2 つのワークフローが、構文検査ツール <code>actionlint</code> の指摘なしで通る</li></ul>
-<p><strong>未検証：</strong> GitHub Actions 上での実行、Ubuntu 上での作成、実機へのインストール。<code>verify-install.yml</code> は、次の項目を自動で確かめるように書いてあります。</p>
+<ul><li>MSI と pkg に、プログラムが決めた場所で入っている</li><li>pkg から取り出した <code class="nb">relay</code> が起動する（インストールはしていない）</li><li>2 つのワークフローが、構文検査ツール <code class="nb">actionlint</code> の指摘なしで通る</li></ul>
+<p><strong>未検証：</strong> GitHub Actions 上での実行、Ubuntu 上での作成、実機へのインストール。<code class="nb">verify-install.yml</code> は、次の項目を自動で確かめるように書いてあります。</p>
 <ul><li>Windows：ICE 検証、インストール、コマンドの実行、アンインストール</li><li>macOS：インストール、コマンドの実行、アンインストール</li></ul>
 <p>このサンプルの Mac 用プログラムは、Apple シリコン側だけに簡易署名が付きます。配布するときは、Developer ID で全体に署名し、公証を受けてください。</p>
 </div>

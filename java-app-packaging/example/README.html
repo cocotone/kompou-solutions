@@ -121,6 +121,11 @@ section{position:relative;padding:84px 0;overflow:hidden}
 .body ol{counter-reset:n}
 .body ol>li{counter-increment:n;padding-left:44px;position:relative}
 .body ol>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--tech);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--blue)}
+.body .label{font-weight:700;color:var(--blue);letter-spacing:.1em;font-size:15px}
+.body .label+*{margin-top:8px}
+.body li>ul,.body li>ol{margin-top:12px}
+.body ul>li.task{padding-left:30px}
+.body ul>li.task::before{width:15px;height:15px;top:.5em;background:var(--card);border:1.5px solid var(--blue)}
 .todo{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.08em;color:var(--no);background:var(--no-wash);padding:1px 8px;margin-right:8px;white-space:nowrap}
 .todo.in{margin-right:4px}
 .notice{position:relative;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:26px 30px;color:var(--sub);font-size:15px}
@@ -141,6 +146,7 @@ th.hi{background:var(--blue)}
 td.hi{background:#f6f8fe;color:var(--text)}
 .r{text-align:right}
 td code{white-space:normal}
+code.nb{white-space:nowrap}
 
 /* 列の多い表は、字を小さくして横にスクロールさせる */
 .wide table{font-size:12.5px;line-height:1.7;letter-spacing:0}
@@ -370,7 +376,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>02</b>Requirements</div><h2><span>必要なもの</span></h2></div>
 <div class="body">
-<ul><li>macOS または Linux（実行して確かめたのは macOS だけ。Linux では macOS 用の実行環境を作るために、macOS 用の jmods も要る）</li><li>kompou、<code>jq</code>（<a href="../../docs/setup.md">共通の準備</a>）</li><li>JDK 25</li><li><strong>Windows 用の jmods</strong>（JDK の部品をまとめたファイル）。JDK と同じ版のもの</li></ul>
+<ul><li>macOS または Linux（実行して確かめたのは macOS だけ。Linux では macOS 用の実行環境を作るために、macOS 用の jmods も要る）</li><li>kompou、<code class="nb">jq</code>（<a href="../../docs/setup.html">共通の準備</a>）</li><li>JDK 25</li><li><strong>Windows 用の jmods</strong>（JDK の部品をまとめたファイル）。JDK と同じ版のもの</li></ul>
 <p>Temurin 25 では、JDK の配布物に jmods が入っていません。<a href="https://adoptium.net/">Adoptium</a> から、別の配布物としてダウンロードします。</p>
 </div>
 </div>
@@ -382,8 +388,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <pre class="term" tabindex="0"><code>export JAVA_HOME=/path/to/jdk
 export WINDOWS_JMODS=/path/to/windows-jmods
 ./build.sh</code></pre>
-<ol><li><code>javac</code> と <code>jar</code> で <code>ledger.jar</code> を作る</li><li><code>jlink</code> で、必要な部品だけの実行環境を OS ごとに作る</li><li>kompou で MSI / pkg / dmg にする</li></ol>
-<p>自分のアプリに使うときは、<code>build.sh</code> の <code>MODULES</code> に必要なモジュールを書きます。<code>jdeps --print-module-deps &lt;アプリ&gt;.jar</code> で調べられます。</p>
+<ol><li><code class="nb">javac</code> と <code class="nb">jar</code> で <code class="nb">ledger.jar</code> を作る</li><li><code class="nb">jlink</code> で、必要な部品だけの実行環境を OS ごとに作る</li><li>kompou で MSI / pkg / dmg にする</li></ol>
+<p>自分のアプリに使うときは、<code class="nb">build.sh</code> の <code class="nb">MODULES</code> に必要なモジュールを書きます。<code>jdeps --print-module-deps &lt;アプリ&gt;.jar</code> で調べられます。</p>
 </div>
 </div>
 </section>
@@ -391,7 +397,7 @@ export WINDOWS_JMODS=/path/to/windows-jmods
 <div class="wrap">
 <div class="head2"><div class="num"><b>04</b>Launch</div><h2><span>起動のしかた</span></h2></div>
 <div class="body">
-<p><code>jpackage</code> が作る起動用の exe や <code>.app</code> は、kompou では作れません。このサンプルでは、代わりに短いスクリプト（<a href="./launcher/">launcher/</a>）を入れ、<code>ledger</code> コマンドで起動します。</p>
+<p><code class="nb">jpackage</code> が作る起動用の exe や <code class="nb">.app</code> は、kompou では作れません。このサンプルでは、代わりに短いスクリプト（<a href="./launcher/">launcher/</a>）を入れ、<code class="nb">ledger</code> コマンドで起動します。</p>
 <p>画面のあるアプリでは、起動時に黒い画面が出る、独自のアイコンが付かないなどの差が出ます。その場合は、起動用の exe を別に用意します。</p>
 </div>
 </div>
@@ -401,8 +407,8 @@ export WINDOWS_JMODS=/path/to/windows-jmods
 <div class="head2"><div class="num"><b>05</b>Check</div><h2><span>確認方法</span></h2></div>
 <div class="body">
 <p>この Mac で確かめたこと：</p>
-<ul><li>MSI に、<code>ledger.jar</code> と Windows 用の <code>java.exe</code> が入っている</li><li>pkg から取り出した実行環境で、アプリが動く（インストールはしていない）</li></ul>
-<p><strong>未検証：</strong> Windows の実機での起動。手順は <a href="../../docs/setup.md#実機での確認">実機での確認</a> のとおりで、Java が入っていない端末で <code>ledger</code> を実行します。</p>
+<ul><li>MSI に、<code class="nb">ledger.jar</code> と Windows 用の <code class="nb">java.exe</code> が入っている</li><li>pkg から取り出した実行環境で、アプリが動く（インストールはしていない）</li></ul>
+<p><strong>未検証：</strong> Windows の実機での起動。手順は <a href="../../docs/setup.html#実機での確認">実機での確認</a> のとおりで、Java が入っていない端末で <code class="nb">ledger</code> を実行します。</p>
 </div>
 </div>
 </section>

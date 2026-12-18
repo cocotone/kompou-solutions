@@ -121,6 +121,11 @@ section{position:relative;padding:84px 0;overflow:hidden}
 .body ol{counter-reset:n}
 .body ol>li{counter-increment:n;padding-left:44px;position:relative}
 .body ol>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--tech);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--blue)}
+.body .label{font-weight:700;color:var(--blue);letter-spacing:.1em;font-size:15px}
+.body .label+*{margin-top:8px}
+.body li>ul,.body li>ol{margin-top:12px}
+.body ul>li.task{padding-left:30px}
+.body ul>li.task::before{width:15px;height:15px;top:.5em;background:var(--card);border:1.5px solid var(--blue)}
 .todo{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.08em;color:var(--no);background:var(--no-wash);padding:1px 8px;margin-right:8px;white-space:nowrap}
 .todo.in{margin-right:4px}
 .notice{position:relative;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:26px 30px;color:var(--sub);font-size:15px}
@@ -141,6 +146,7 @@ th.hi{background:var(--blue)}
 td.hi{background:#f6f8fe;color:var(--text)}
 .r{text-align:right}
 td code{white-space:normal}
+code.nb{white-space:nowrap}
 
 /* 列の多い表は、字を小さくして横にスクロールさせる */
 .wide table{font-size:12.5px;line-height:1.7;letter-spacing:0}
@@ -389,7 +395,7 @@ macOS の runner ──── Signboard.app ─┘   （鍵なし）    （鍵�
 <div class="wrap">
 <div class="head2"><div class="num"><b>03</b>Requirements</div><h2><span>必要なもの</span></h2></div>
 <div class="body">
-<ul><li>macOS（Swift のアプリをビルドするため）</li><li>kompou、<code>jq</code>（<a href="../../docs/setup.md">共通の準備</a>）</li><li>Rust と <code>cargo-xwin</code>（手元で Windows 版の代わりを作るため）</li><li>Xcode Command Line Tools</li></ul>
+<ul><li>macOS（Swift のアプリをビルドするため）</li><li>kompou、<code class="nb">jq</code>（<a href="../../docs/setup.html">共通の準備</a>）</li><li>Rust と <code class="nb">cargo-xwin</code>（手元で Windows 版の代わりを作るため）</li><li>Xcode Command Line Tools</li></ul>
 </div>
 </div>
 </section>
@@ -398,7 +404,7 @@ macOS の runner ──── Signboard.app ─┘   （鍵なし）    （鍵�
 <div class="head2"><div class="num"><b>04</b>Steps</div><h2><span>手順</span></h2></div>
 <div class="body">
 <pre class="term" tabindex="0"><code>./build.sh</code></pre>
-<ol><li>Windows 版（Rust）と macOS 版（Swift）をビルドし、<code>dist/</code> に集める</li><li>MSI を作る</li><li>本番用の署名の設定（<code>signing/windows.json</code>、<code>signing/macos.json</code>）を、<code>--dry-run</code> で確かめる。鍵は読まれない</li><li>pkg を、<code>stage</code> → 署名 → <code>build --payload</code> の順で作る。ここでは、証明書のいらない<strong>アドホック署名</strong>（<code>signing/macos-adhoc.json</code>）を使う</li></ol>
+<ol><li>Windows 版（Rust）と macOS 版（Swift）をビルドし、<code class="nb">dist/</code> に集める</li><li>MSI を作る</li><li>本番用の署名の設定（<code class="nb">signing/windows.json</code>、<code class="nb">signing/macos.json</code>）を、<code class="nb">--dry-run</code> で確かめる。鍵は読まれない</li><li>pkg を、<code class="nb">stage</code> → 署名 → <code class="nb">build --payload</code> の順で作る。ここでは、証明書のいらない<strong>アドホック署名</strong>（<code class="nb">signing/macos-adhoc.json</code>）を使う</li></ol>
 <p>CI で使うときは <a href="./workflows/release.yml">workflows/release.yml</a> を参考にします。</p>
 </div>
 </div>
@@ -408,7 +414,7 @@ macOS の runner ──── Signboard.app ─┘   （鍵なし）    （鍵�
 <div class="head2"><div class="num"><b>05</b>Check</div><h2><span>確認方法</span></h2></div>
 <div class="body">
 <p>この Mac で確かめたこと：</p>
-<ul><li>別のフォルダに渡して署名した <code>.app</code> が、pkg に入ったあとも <code>codesign --verify --deep --strict</code> に合格する</li><li>pkg から取り出したアプリが起動する（インストールはしていない）</li><li>本番用の署名の設定が、<code>--dry-run</code> でエラーにならない</li><li>ワークフローが、<code>actionlint</code> の指摘なしで通る</li></ul>
+<ul><li>別のフォルダに渡して署名した <code class="nb">.app</code> が、pkg に入ったあとも <code>codesign --verify --deep --strict</code> に合格する</li><li>pkg から取り出したアプリが起動する（インストールはしていない）</li><li>本番用の署名の設定が、<code class="nb">--dry-run</code> でエラーにならない</li><li>ワークフローが、<code class="nb">actionlint</code> の指摘なしで通る</li></ul>
 <p><strong>未検証：</strong> 本物の証明書での署名、Apple の公証、GitHub Actions 上での実行。アドホック署名は手順の確認用で、配布には使えません。本番では次を用意し、最初は社内向けの版で試します。</p>
 <div class="tbl scroll" tabindex="0"><table>
 <thead><tr><th scope="col">対象</th><th scope="col">必要なもの</th><th scope="col">道具</th></tr></thead>

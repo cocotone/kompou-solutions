@@ -121,6 +121,11 @@ section{position:relative;padding:84px 0;overflow:hidden}
 .body ol{counter-reset:n}
 .body ol>li{counter-increment:n;padding-left:44px;position:relative}
 .body ol>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--tech);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--blue)}
+.body .label{font-weight:700;color:var(--blue);letter-spacing:.1em;font-size:15px}
+.body .label+*{margin-top:8px}
+.body li>ul,.body li>ol{margin-top:12px}
+.body ul>li.task{padding-left:30px}
+.body ul>li.task::before{width:15px;height:15px;top:.5em;background:var(--card);border:1.5px solid var(--blue)}
 .todo{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.08em;color:var(--no);background:var(--no-wash);padding:1px 8px;margin-right:8px;white-space:nowrap}
 .todo.in{margin-right:4px}
 .notice{position:relative;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:26px 30px;color:var(--sub);font-size:15px}
@@ -141,6 +146,7 @@ th.hi{background:var(--blue)}
 td.hi{background:#f6f8fe;color:var(--text)}
 .r{text-align:right}
 td code{white-space:normal}
+code.nb{white-space:nowrap}
 
 /* 列の多い表は、字を小さくして横にスクロールさせる */
 .wide table{font-size:12.5px;line-height:1.7;letter-spacing:0}
@@ -296,7 +302,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>01</b>Who</div><h2><span>対象</span></h2></div>
 <div class="body">
-<ul><li><strong>誰が</strong>：JavaScript や TypeScript で、社内や顧客向けのコマンドラインツールを作っているチーム</li><li><strong>どんな状況で</strong>：利用者に Node.js の導入や <code>npm install</code> を頼んでいる</li></ul>
+<ul><li><strong>誰が</strong>：JavaScript や TypeScript で、社内や顧客向けのコマンドラインツールを作っているチーム</li><li><strong>どんな状況で</strong>：利用者に Node.js の導入や <code class="nb">npm install</code> を頼んでいる</li></ul>
 <figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：誰が作り、誰が助かるか。特に恩恵が大きいのは、JavaScript の開発者、社内の窓口、開発者以外の社員。">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 398" width="1000" height="398" role="img" aria-label="誰が作り、誰が助かるか">
 <title>誰が作り、誰が助かるか</title>
@@ -361,7 +367,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>02</b>Issue</div><h2><span>課題</span></h2></div>
 <div class="body">
-<p>開発者どうしなら <code>npm</code> で配れます。しかし、開発者以外の人には、Node.js の準備から説明が必要です。PC にソフトを自由に入れられない職場では、その準備自体ができないこともあります。</p>
+<p>開発者どうしなら <code class="nb">npm</code> で配れます。しかし、開発者以外の人には、Node.js の準備から説明が必要です。PC にソフトを自由に入れられない職場では、その準備自体ができないこともあります。</p>
 </div>
 </div>
 </section>
@@ -499,7 +505,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <tr><td>金額</td><td data-l="従来">上の表の「要確認」を調べて記入</td><td class="hi" data-l="kompou 導入後">kompou は無料（MIT ライセンス）。<span class="todo">要確認</span>導入の作業にかかる費用</td></tr>
 <tr><td>工数</td><td data-l="従来">上の表の「要確認」を調べて記入</td><td class="hi" data-l="kompou 導入後"><span class="todo">要確認</span>試作で測る</td></tr>
 </tbody></table></div>
-<p>利用者が全員開発者なら、<code>npm</code> のままで十分です。</p>
+<p>利用者が全員開発者なら、<code class="nb">npm</code> のままで十分です。</p>
 <figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：この方法が向いているか">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 494" width="1000" height="494" role="img" aria-label="この方法が向いているか">
 <title>この方法が向いているか</title>

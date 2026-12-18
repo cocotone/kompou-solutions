@@ -121,6 +121,11 @@ section{position:relative;padding:84px 0;overflow:hidden}
 .body ol{counter-reset:n}
 .body ol>li{counter-increment:n;padding-left:44px;position:relative}
 .body ol>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--tech);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--blue)}
+.body .label{font-weight:700;color:var(--blue);letter-spacing:.1em;font-size:15px}
+.body .label+*{margin-top:8px}
+.body li>ul,.body li>ol{margin-top:12px}
+.body ul>li.task{padding-left:30px}
+.body ul>li.task::before{width:15px;height:15px;top:.5em;background:var(--card);border:1.5px solid var(--blue)}
 .todo{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.08em;color:var(--no);background:var(--no-wash);padding:1px 8px;margin-right:8px;white-space:nowrap}
 .todo.in{margin-right:4px}
 .notice{position:relative;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:26px 30px;color:var(--sub);font-size:15px}
@@ -141,6 +146,7 @@ th.hi{background:var(--blue)}
 td.hi{background:#f6f8fe;color:var(--text)}
 .r{text-align:right}
 td code{white-space:normal}
+code.nb{white-space:nowrap}
 
 /* 列の多い表は、字を小さくして横にスクロールさせる */
 .wide table{font-size:12.5px;line-height:1.7;letter-spacing:0}
@@ -366,10 +372,10 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>02</b>Requirements</div><h2><span>必要なもの</span></h2></div>
 <div class="body">
-<ul><li>macOS</li><li>kompou、<code>jq</code>（<a href="../../docs/setup.md">共通の準備</a>）</li><li>Rust と <code>cargo-xwin</code></li></ul>
+<ul><li>macOS</li><li>kompou、<code class="nb">jq</code>（<a href="../../docs/setup.html">共通の準備</a>）</li><li>Rust と <code class="nb">cargo-xwin</code></li></ul>
 <pre class="term" tabindex="0"><code>rustup target add x86_64-pc-windows-msvc aarch64-apple-darwin x86_64-apple-darwin
 cargo install cargo-xwin --locked</code></pre>
-<p><code>cargo-xwin</code> は、Microsoft の CRT と Windows SDK をダウンロードします。Microsoft のライセンスを確認してから使ってください。</p>
+<p><code class="nb">cargo-xwin</code> は、Microsoft の CRT と Windows SDK をダウンロードします。Microsoft のライセンスを確認してから使ってください。</p>
 </div>
 </div>
 </section>
@@ -378,7 +384,7 @@ cargo install cargo-xwin --locked</code></pre>
 <div class="head2"><div class="num"><b>03</b>Steps</div><h2><span>手順</span></h2></div>
 <div class="body">
 <pre class="term" tabindex="0"><code>./build.sh</code></pre>
-<ol><li><code>cargo xwin build</code> で <code>Palette.exe</code> を作る</li><li>Intel 用と Apple シリコン用をビルドし、1 つにまとめて <code>Palette.app</code> を組み立てる</li><li>kompou で MSI / pkg / dmg にする</li></ol>
+<ol><li><code class="nb">cargo xwin build</code> で <code class="nb">Palette.exe</code> を作る</li><li>Intel 用と Apple シリコン用をビルドし、1 つにまとめて <code class="nb">Palette.app</code> を組み立てる</li><li>kompou で MSI / pkg / dmg にする</li></ol>
 </div>
 </div>
 </section>
@@ -395,7 +401,7 @@ cargo install cargo-xwin --locked</code></pre>
 <tr><td>GPUI 0.3</td><td data-l="Mac から Windows 向けのビルド"><strong>リリースビルドは失敗</strong>、デバッグビルドは成功</td><td data-l="補足">下を参照</td></tr>
 <tr><td>Slint</td><td data-l="Mac から Windows 向けのビルド">未検証</td><td data-l="補足"></td></tr>
 </tbody></table></div>
-<p>GPUI のリリースビルドは、画面描画用の部品（シェーダー）を <code>fxc.exe</code> で作ります。これは Windows でしか動きません。エラーメッセージは、Windows で作った部品のフォルダを <code>GPUI_SHADERS_DIR</code> で渡す方法を案内しています。この方法は未検証です。</p>
+<p>GPUI のリリースビルドは、画面描画用の部品（シェーダー）を <code class="nb">fxc.exe</code> で作ります。これは Windows でしか動きません。エラーメッセージは、Windows で作った部品のフォルダを <code class="nb">GPUI_SHADERS_DIR</code> で渡す方法を案内しています。この方法は未検証です。</p>
 </div>
 </div>
 </section>
@@ -404,8 +410,8 @@ cargo install cargo-xwin --locked</code></pre>
 <div class="head2"><div class="num"><b>05</b>Check</div><h2><span>確認方法</span></h2></div>
 <div class="body">
 <p>この Mac で確かめたこと：</p>
-<ul><li><code>Palette.exe</code> と <code>Palette.app</code> が、MSI と pkg の決めた場所に入っている</li><li>pkg から取り出したアプリが Intel と Apple シリコンの両方に対応し、<code>--version</code> に応答する（画面の表示は確かめていない）</li></ul>
-<p><strong>未検証：</strong> Windows の実機での起動と画面の表示。手順は <a href="../../docs/setup.md#実機での確認">実機での確認</a> のとおりです。</p>
+<ul><li><code class="nb">Palette.exe</code> と <code class="nb">Palette.app</code> が、MSI と pkg の決めた場所に入っている</li><li>pkg から取り出したアプリが Intel と Apple シリコンの両方に対応し、<code class="nb">--version</code> に応答する（画面の表示は確かめていない）</li></ul>
+<p><strong>未検証：</strong> Windows の実機での起動と画面の表示。手順は <a href="../../docs/setup.html#実機での確認">実機での確認</a> のとおりです。</p>
 </div>
 </div>
 </section>

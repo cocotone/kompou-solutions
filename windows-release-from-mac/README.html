@@ -121,6 +121,11 @@ section{position:relative;padding:84px 0;overflow:hidden}
 .body ol{counter-reset:n}
 .body ol>li{counter-increment:n;padding-left:44px;position:relative}
 .body ol>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--tech);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--blue)}
+.body .label{font-weight:700;color:var(--blue);letter-spacing:.1em;font-size:15px}
+.body .label+*{margin-top:8px}
+.body li>ul,.body li>ol{margin-top:12px}
+.body ul>li.task{padding-left:30px}
+.body ul>li.task::before{width:15px;height:15px;top:.5em;background:var(--card);border:1.5px solid var(--blue)}
 .todo{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.08em;color:var(--no);background:var(--no-wash);padding:1px 8px;margin-right:8px;white-space:nowrap}
 .todo.in{margin-right:4px}
 .notice{position:relative;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:26px 30px;color:var(--sub);font-size:15px}
@@ -141,6 +146,7 @@ th.hi{background:var(--blue)}
 td.hi{background:#f6f8fe;color:var(--text)}
 .r{text-align:right}
 td code{white-space:normal}
+code.nb{white-space:nowrap}
 
 /* 列の多い表は、字を小さくして横にスクロールさせる */
 .wide table{font-size:12.5px;line-height:1.7;letter-spacing:0}
@@ -360,8 +366,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>02</b>Issue</div><h2><span>課題</span></h2></div>
 <div class="body">
-<p>Rust や Go なら、Windows 向けのプログラムを Mac で作れます。しかし、Windows の正式なインストーラ（MSI）を作る定番の道具（WiX や <code>cargo-wix</code>）は Windows 用です。インストーラを作る工程だけが Windows に縛られています。</p>
-<p>Mac で MSI を作れる道具はほかにもあります（msitools の <code>wixl</code>）。ただし、機能は WiX より限られます。</p>
+<p>Rust や Go なら、Windows 向けのプログラムを Mac で作れます。しかし、Windows の正式なインストーラ（MSI）を作る定番の道具（WiX や <code class="nb">cargo-wix</code>）は Windows 用です。インストーラを作る工程だけが Windows に縛られています。</p>
+<p>Mac で MSI を作れる道具はほかにもあります（msitools の <code class="nb">wixl</code>）。ただし、機能は WiX より限られます。</p>
 </div>
 </div>
 </section>
@@ -383,7 +389,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>04</b>Solution</div><h2><span>kompou での方法</span></h2></div>
 <div class="body">
-<p>Mac でプログラムをビルドし、そのまま Mac で MSI にします。Rust なら <code>cargo-xwin</code> と組み合わせて、ビルドから MSI 作成まで Mac だけで完結します。前の版から正しく更新できるかも、作るときに検査します。</p>
+<p>Mac でプログラムをビルドし、そのまま Mac で MSI にします。Rust なら <code class="nb">cargo-xwin</code> と組み合わせて、ビルドから MSI 作成まで Mac だけで完結します。前の版から正しく更新できるかも、作るときに検査します。</p>
 <figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：Windows 版を出すときの、これまでとこれから。これまでは、インストーラを作る工程だけが、Windows に縛られている。kompou を使うと、ビルドから MSI の作成まで、Mac だけで終わる。">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 467" width="1000" height="467" role="img" aria-label="Windows 版を出すときの、これまでとこれから">
 <title>Windows 版を出すときの、これまでとこれから</title>

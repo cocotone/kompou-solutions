@@ -121,6 +121,11 @@ section{position:relative;padding:84px 0;overflow:hidden}
 .body ol{counter-reset:n}
 .body ol>li{counter-increment:n;padding-left:44px;position:relative}
 .body ol>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--tech);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--blue)}
+.body .label{font-weight:700;color:var(--blue);letter-spacing:.1em;font-size:15px}
+.body .label+*{margin-top:8px}
+.body li>ul,.body li>ol{margin-top:12px}
+.body ul>li.task{padding-left:30px}
+.body ul>li.task::before{width:15px;height:15px;top:.5em;background:var(--card);border:1.5px solid var(--blue)}
 .todo{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.08em;color:var(--no);background:var(--no-wash);padding:1px 8px;margin-right:8px;white-space:nowrap}
 .todo.in{margin-right:4px}
 .notice{position:relative;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:26px 30px;color:var(--sub);font-size:15px}
@@ -141,6 +146,7 @@ th.hi{background:var(--blue)}
 td.hi{background:#f6f8fe;color:var(--text)}
 .r{text-align:right}
 td code{white-space:normal}
+code.nb{white-space:nowrap}
 
 /* 列の多い表は、字を小さくして横にスクロールさせる */
 .wide table{font-size:12.5px;line-height:1.7;letter-spacing:0}
@@ -297,7 +303,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="head2"><div class="num"><b>01</b>Overview</div><h2><span>このサンプルで確かめられること</span></h2></div>
 <div class="body">
 <ul><li>Rust か Go のフォルダを渡すだけで、ビルドから MSI / pkg / dmg の作成まで進むこと</li><li>AI エージェントに渡す手順書（<a href="./AGENTS.md">AGENTS.md</a>）の例</li></ul>
-<p>企画書の <code>cargo kompou</code> は、まだ存在しません。<a href="./to-installer.sh">to-installer.sh</a> は、その使い心地をいまの kompou で試すための<strong>試作</strong>です。</p>
+<p>企画書の <code class="nb">cargo kompou</code> は、まだ存在しません。<a href="./to-installer.sh">to-installer.sh</a> は、その使い心地をいまの kompou で試すための<strong>試作</strong>です。</p>
 <figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：サンプルの中で起きること">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 425" width="1000" height="425" role="img" aria-label="サンプルの中で起きること">
 <title>サンプルの中で起きること</title>
@@ -358,10 +364,10 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>02</b>Requirements</div><h2><span>必要なもの</span></h2></div>
 <div class="body">
-<ul><li>macOS</li><li>kompou、<code>jq</code>（<a href="../../docs/setup.md">共通の準備</a>）</li><li>Rust のツール：Rust と <code>cargo-xwin</code>。Go のツール：Go</li></ul>
+<ul><li>macOS</li><li>kompou、<code class="nb">jq</code>（<a href="../../docs/setup.html">共通の準備</a>）</li><li>Rust のツール：Rust と <code class="nb">cargo-xwin</code>。Go のツール：Go</li></ul>
 <pre class="term" tabindex="0"><code>rustup target add x86_64-pc-windows-msvc aarch64-apple-darwin x86_64-apple-darwin
 cargo install cargo-xwin --locked</code></pre>
-<p><code>cargo-xwin</code> は、Microsoft の CRT と Windows SDK をダウンロードします。Microsoft のライセンスを確認してから使ってください。</p>
+<p><code class="nb">cargo-xwin</code> は、Microsoft の CRT と Windows SDK をダウンロードします。Microsoft のライセンスを確認してから使ってください。</p>
 </div>
 </div>
 </section>
@@ -369,7 +375,7 @@ cargo install cargo-xwin --locked</code></pre>
 <div class="wrap">
 <div class="head2"><div class="num"><b>03</b>Steps</div><h2><span>手順</span></h2></div>
 <div class="body">
-<p>2 つのサンプル（Rust の <code>todo-count</code>、Go の <code>slugify</code>）をまとめて作る：</p>
+<p>2 つのサンプル（Rust の <code class="nb">todo-count</code>、Go の <code class="nb">slugify</code>）をまとめて作る：</p>
 <pre class="term" tabindex="0"><code>./build.sh</code></pre>
 <p>自分のツールで試す：</p>
 <pre class="term" tabindex="0"><code>KOMPOU=/path/to/kompou ./to-installer.sh &lt;ツールのフォルダ&gt; &lt;出力先&gt;</code></pre>
@@ -377,10 +383,10 @@ cargo install cargo-xwin --locked</code></pre>
 <div class="tbl scroll" tabindex="0"><table>
 <thead><tr><th scope="col">言語</th><th scope="col">書く場所</th><th scope="col">例</th></tr></thead>
 <tbody>
-<tr><td>Rust</td><td data-l="書く場所"><code>Cargo.toml</code> の <code>[package.metadata.kompou]</code></td><td data-l="例"><a href="./rust-tool/Cargo.toml">rust-tool/Cargo.toml</a></td></tr>
-<tr><td>Go</td><td data-l="書く場所"><code>kompou.json</code></td><td data-l="例"><a href="./go-tool/kompou.json">go-tool/kompou.json</a></td></tr>
+<tr><td>Rust</td><td data-l="書く場所"><code class="nb">Cargo.toml</code> の <code>[package.metadata.kompou]</code></td><td data-l="例"><a href="./rust-tool/Cargo.toml">rust-tool/Cargo.toml</a></td></tr>
+<tr><td>Go</td><td data-l="書く場所"><code class="nb">kompou.json</code></td><td data-l="例"><a href="./go-tool/kompou.json">go-tool/kompou.json</a></td></tr>
 </tbody></table></div>
-<p><code>upgrade-code</code> は製品を見分ける番号です。<code>kompou guid</code> で最初に 1 回だけ作り、以後は変えません。サンプルの番号を使い回さないでください。</p>
+<p><code class="nb">upgrade-code</code> は製品を見分ける番号です。<code class="nb">kompou guid</code> で最初に 1 回だけ作り、以後は変えません。サンプルの番号を使い回さないでください。</p>
 </div>
 </div>
 </section>
@@ -390,7 +396,7 @@ cargo install cargo-xwin --locked</code></pre>
 <div class="body">
 <p>この Mac で確かめたこと：</p>
 <ul><li>どちらのツールも、1 コマンドで 3 形式ができる</li><li>pkg から取り出したツールが動く（インストールはしていない）</li></ul>
-<p><strong>未検証：</strong> 実機へのインストールと、AI エージェントに <code>AGENTS.md</code> だけを渡して完成させられるか。実機での手順は <a href="../../docs/setup.md#実機での確認">実機での確認</a> のとおりです。</p>
+<p><strong>未検証：</strong> 実機へのインストールと、AI エージェントに <code class="nb">AGENTS.md</code> だけを渡して完成させられるか。実機での手順は <a href="../../docs/setup.html#実機での確認">実機での確認</a> のとおりです。</p>
 </div>
 </div>
 </section>
