@@ -1,0 +1,40 @@
+# TODO: ユースケース名
+
+> TODO: 一言で（例：「Mac だけで、Intune 向けの MSI を作れる」）
+
+## 対象
+
+- **誰が**：TODO（例：IT 管理者）
+- **どんな状況で**：TODO
+
+## 課題
+
+TODO：いま何に困っているか。
+
+## 従来の方法とコスト
+
+| 項目 | 従来 |
+| --- | --- |
+| 必要な環境 | TODO（例：Windows 機、VM、CI の Windows runner） |
+| 金額 | TODO（例：runner 代 ○円/月、ライセンス ○円） |
+| 工数 | TODO（例：リリースごとに ○時間） |
+
+## kompou での方法
+
+TODO：何がどう変わるか。
+
+## 効果
+
+| 項目 | 従来 | kompou 導入後 |
+| --- | --- | --- |
+| 必要な環境 | TODO | TODO |
+| 金額 | TODO | TODO |
+| 工数 | TODO | TODO |
+
+## 技術的な検証
+
+- サンプルと手順：[example/](./example/)
+
+## 関連資料
+
+- 営業資料の元データ：[sales/one-pager.md](./sales/one-pager.md)

@@ -1,0 +1,5 @@
+* text=auto
+# macOS のインストーラから実行するスクリプトは LF でないとエラーになる（KOMPOU1712）
+*.sh text eol=lf
+**/macos/scripts/* text eol=lf
+scripts/* text eol=lf

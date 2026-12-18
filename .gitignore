@@ -1,0 +1,24 @@
+.DS_Store
+
+# 参照資料と、社外に出さない企画書（読み取り専用）
+/.ref/
+
+# ローカルに入れたツール（cargo-xwin、Go、JDK、LLVM など）とそのキャッシュ
+/.tools/
+
+# ビルド成果物
+out/
+target/
+node_modules/
+build/
+dist/
+
+# kompou build が使う型定義（kompou init --types-only で作り直せる）
+msi.d.ts
+
+# 署名に関わるもの。ダミーでもコミットしない
+*.p12
+*.pfx
+*.p8
+*.key
+.secrets/
