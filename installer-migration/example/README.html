@@ -41,6 +41,8 @@ code{font-family:var(--mono);font-size:.9em;letter-spacing:0;background:var(--bl
 /* ヘッダー */
 .top{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:rgba(255,255,255,.94)}
 .top .wrap{display:flex;align-items:center;gap:20px;padding-top:18px;padding-bottom:18px}
+/* ロゴの中の英文に、本文の字間と太さを引き継がせない */
+.prod svg,.brand svg{letter-spacing:0;font-weight:400;font-feature-settings:normal}
 .logo{color:var(--corp);display:block;line-height:0}
 .logo svg{width:150px;height:auto}
 .prod{display:flex;align-items:center;padding-left:20px;border-left:1px solid var(--line);line-height:0}
@@ -90,6 +92,29 @@ h1,h2,h3,th,td{word-break:auto-phrase}
 .record dd.yet{color:var(--no)}
 .record .files{font-family:var(--mono);font-size:12.5px;letter-spacing:0;font-weight:600;overflow-wrap:anywhere;color:var(--blue-deep)}
 .record .files span{color:var(--faint);font-weight:500;margin-left:8px;white-space:nowrap}
+
+/* 一覧ページの表紙：製品のロゴと、箱に詰める絵 */
+.cover{padding-top:56px}
+.cover .orbs .w{display:none}
+.hero .brand{margin-top:22px;line-height:1}
+.brand svg{width:min(100%,400px);height:auto}
+.hero .brand span{display:block;margin-top:14px;font-family:var(--serif);font-weight:600;font-size:clamp(40px,5.4vw,64px);letter-spacing:-.01em;color:var(--blue)}
+.art{width:100%;max-width:520px;height:auto;margin:0 auto;overflow:visible}
+.art .box{filter:drop-shadow(0 18px 22px rgba(20,57,143,.2))}
+.art .item{animation:float 5.2s ease-in-out infinite}
+.art .in{animation:feed 1.6s linear infinite}
+.cells{position:absolute;left:0;bottom:0;width:100%;height:200px;z-index:0;pointer-events:none}
+.cells rect{fill:rgba(51,97,216,0);stroke:rgba(26,71,184,.09);animation:pack var(--d) ease-in-out var(--dl) infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes feed{to{stroke-dashoffset:-11}}
+@keyframes pack{0%,70%,100%{fill:rgba(51,97,216,0)}80%,90%{fill:rgba(51,97,216,.16)}}
+@media (prefers-reduced-motion:reduce){.art .item,.art .in,.cells rect{animation:none}}
+.strip{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;margin-top:48px;padding:24px 32px;word-break:auto-phrase}
+.strip dl{margin:0;grid-template-columns:repeat(4,auto);gap:0 20px}
+.strip dl>div{border-left:1px solid var(--line);padding-left:18px}
+.strip dt,.strip dd{padding:0;border:0}
+.strip dd{white-space:nowrap}
+.strip dd small{white-space:normal}
 
 /* この資料の内容 */
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:52px}
@@ -180,7 +205,7 @@ footer .corp{display:flex;flex-direction:column;align-items:flex-end;gap:8px;tex
 footer .corp .logo svg{width:130px}
 footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em}
 
-@media (max-width:980px){.hero .cols{grid-template-columns:1fr;gap:44px}}
+@media (max-width:980px){.hero .cols{grid-template-columns:1fr;gap:44px}.strip{grid-template-columns:1fr auto;gap:20px}.strip .seal{grid-area:1/2}.strip dl{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:18px 20px}}
 @media (max-width:900px){.hint{display:block}.doclabel{display:none}.more{grid-template-columns:1fr}}
 @media (max-width:760px){
   .top{position:static}
@@ -213,7 +238,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
   .top{position:static}
   .top .wrap{padding-top:0;padding-bottom:14px}
   .doclabel{display:inline-block}
-  .top nav,.btns,.chips,.orbs,.hint,.more-sec{display:none}
+  .top nav,.btns,.chips,.orbs,.cells,.hint,.more-sec{display:none}
+  .strip{margin-top:20px}
   .wrap{padding:0 20px;max-width:none}
   .hero{padding:24px 0}
   .hero .cols{grid-template-columns:1.1fr .9fr;gap:36px}
@@ -295,6 +321,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <dl><dt>実行</dt><dd><code>./build.sh</code></dd><dt>成果物</dt><dd><div class="files">legacy-3.2.0.msi<span>24 KB</span></div><div class="files">rebuilt.msi<span>24 KB</span></div><div class="files">legacy-3.3.0.msi<span>24 KB</span></div></dd></dl>
 </aside>
 </div>
+
 <nav class="chips" aria-label="この資料の内容"><a href="#このサンプルで確かめられること"><b>01</b>このサンプルで確かめられること</a><a href="#必要なもの"><b>02</b>必要なもの</a><a href="#手順"><b>03</b>手順</a><a href="#実際に公開されている-msi-での結果"><b>04</b>実際に公開されている MSI での結果</a><a href="#確認方法"><b>05</b>確認方法</a></nav>
 </div>
 </div>

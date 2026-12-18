@@ -176,6 +176,8 @@ const corpSymbol = fs.readFileSync(path.join(HERE, 'assets/cocotone-logo.symbol.
 const kompouLogo = fs.readFileSync(path.join(HERE, 'assets/kompou-logo.svg'), 'utf8');
 const kompouDefs = kompouLogo.match(/<defs>[\s\S]*?<\/defs>/)[0];
 const kompouBody = kompouLogo.replace(/^[\s\S]*?<\/defs>/, '').replace(/<\/svg>\s*$/, '').trim();
+// ロゴの左にある、梱包の箱だけを取り出したもの
+const kompouBox = kompouBody.match(/<g transform="[^"]*scale\(4\.40833\)">([\s\S]*?)<\/g>\s*<g transform="translate\(199\.52/)[1];
 const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@500;700;900&family=Orbitron:wght@500;600;700&display=swap';
 
 // 長い題名は、読点や助詞の後でだけ改行する
@@ -199,11 +201,40 @@ const card = (en, title, mark, items) => `<aside class="record" aria-label="${ti
 <dl>${items.map(([k, v, c]) => `<dt>${k}</dt><dd${c ? ` class="${c}"` : ''}>${v}</dd>`).join('')}</dl>
 </aside>`;
 
+// 一覧ページの表紙の絵：配りたいものが箱に入り、両 OS のインストーラになる
+function packingArt() {
+  const { C, icon, text, arrow } = figures;
+  const label = (x, y, s, o = {}) => text(x, y, s, { size: 13, weight: 700, fill: C.deep, anchor: 'middle', ...o }).svg;
+  const items = [['code', 'アプリ', 74, 62], ['gear', '設定', 196, 34], ['font', 'フォント', 324, 34], ['file', '証明書', 446, 62]];
+  const outs = [['win', 'Windows 用', 'MSI', 44], ['laptop', 'Mac 用', 'pkg / dmg', 276]];
+  return `<svg class="art" viewBox="0 0 520 462" role="img" aria-label="アプリ、設定、フォント、証明書を 1 つの箱に詰めると、Windows 用の MSI と Mac 用の pkg / dmg になる">
+<circle cx="260" cy="236" r="172" fill="#ffffff" stroke="${C.edge}"/>
+<circle class="ring" cx="260" cy="236" r="194" fill="none" stroke="${C.pale}" stroke-dasharray="2 10" stroke-linecap="round"/>
+${items.map(([, , x, y]) => `<path class="in" d="M${x} ${y + 64} Q${x + (260 - x) * 0.25} 152 ${260 + (x - 260) * 0.3} 172" fill="none" stroke="${C.soft}" stroke-width="1.6" stroke-dasharray="5 6"/>`).join('')}
+<use class="box" href="#kompou-box" x="148" y="158" width="224" height="208"/>
+${items.map(([ic, s, x, y], i) => `<g class="item" style="animation-delay:-${i * 1.3}s">${icon(ic, x, y, 68)}${label(x, y + 39, s)}</g>`).join('')}
+${arrow([[216, 356], [216, 372], [144, 372], [144, 388]], C.mid)}${arrow([[304, 356], [304, 372], [376, 372], [376, 388]], C.mid)}
+${outs.map(([ic, s, f, x]) => `<rect x="${x}" y="392" width="200" height="64" fill="#ffffff" stroke="${C.edge}"/><rect x="${x}" y="392" width="200" height="3" fill="${C.blue}"/>${icon(ic, x + 38, 426, 42)}${label(x + 70, 403, s, { size: 12, fill: C.sub, anchor: 'start' })}${label(x + 70, 423, f, { size: 17, fill: C.blue, anchor: 'start' })}`).join('')}
+</svg>`;
+}
+// 公式サイトの表紙と同じ、マス目が少しずつ埋まっていく背景。中央ほど高く積む
+function packingCells() {
+  const cols = 44, rows = 5, out = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const k = r * cols + c;
+    if ((r + 1) / rows <= 1 - Math.sin((Math.PI * c) / (cols - 1)) ** 1.2 * 0.95) continue;
+    out.push(`<rect x="${c * 30 + 0.5}" y="${r * 30 + 0.5}" width="24" height="24" style="--d:${5 + ((k * 37) % 40) / 10}s;--dl:-${((k * 53) % 70) / 10}s"/>`);
+  }
+  return `<svg class="cells" viewBox="0 0 ${cols * 30 - 5} ${rows * 30}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${out.join('')}</svg>`;
+}
+
 function recordFor(dir, kind) {
   if (kind === 'root') {
-    return card('Build Record', '作成の記録', seal(packages), [
-      ['サンプル', `${list.length} 件すべて作成`],
-      ['環境', `Mac 1 台<small>kompou 1.3.0（公開前）、${measured}</small>`],
+    const strip = (items) => `<aside class="record strip" aria-label="作成の記録"><div><div class="en">Build Record</div><div class="title">作成の記録</div></div>
+<dl>${items.map(([k, v, c]) => `<div><dt>${k}</dt><dd${c ? ` class="${c}"` : ''}>${v}</dd></div>`).join('')}</dl>${seal(packages)}</aside>`;
+    return strip([
+      ['サンプル', `${list.length} 件すべて作成<small>インストーラは計 ${packages.length} 個</small>`],
+      ['環境', `Mac 1 台<small>kompou 1.3.0（公開前）<br>${measured}</small>`],
       ['kompou の料金', '無料<small>MIT ライセンスのオープンソース</small>'],
       ['実機への導入', '未検証<small>Windows と Mac で、これから確かめる</small>', 'yet'],
     ]);
@@ -363,25 +394,28 @@ ${i === 0 && notice ? `${notice}\n` : ''}${blocks(s.lines, dir)}
 ${css}</style>
 </head>
 <body>
-<svg class="defs" aria-hidden="true">${kompouDefs}${corpSymbol}<symbol id="kompou-logo" viewBox="0 0 635 171">${kompouBody}</symbol></svg>
+<svg class="defs" aria-hidden="true">${kompouDefs}${corpSymbol}<symbol id="kompou-logo" viewBox="0 0 635 171">${kompouBody}</symbol>${kind === 'root' ? `<symbol id="kompou-box" viewBox="3 6 42 39">${kompouBox}</symbol>` : ''}</svg>
 <header class="top"><div class="wrap">
 <a class="logo" href="https://www.cocotone.jp/" aria-label="株式会社COCOTONE"><svg viewBox="0 0 182 26" aria-hidden="true"><use href="#cctn-logo"/></svg></a>
 <a class="prod" href="https://cocotone.github.io/kompou/" aria-label="kompou の公式サイト"><svg viewBox="0 0 635 171" aria-hidden="true"><use href="#kompou-logo"/></svg></a><span class="doclabel">${label}</span>
 <nav aria-label="資料の切り替え">${nav.map(([h, t, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 </div></header>
 <main>
-<div class="hero">
-<div class="orbs" aria-hidden="true"><i style="width:760px;height:760px;right:-220px;top:-260px"></i><i class="w" style="width:200px;height:200px;right:43%;top:56%"></i><i style="width:420px;height:420px;left:-180px;bottom:-200px"></i></div>
+<div class="hero${kind === 'root' ? ' cover' : ''}">
+${kind === 'root' ? packingCells() : ''}<div class="orbs" aria-hidden="true"><i style="width:760px;height:760px;right:-220px;top:-260px"></i><i class="w" style="width:200px;height:200px;right:43%;top:56%"></i><i style="width:420px;height:420px;left:-180px;bottom:-200px"></i></div>
 <div class="wrap">
 <div class="cols">
 <div>
 <div class="kicker">${kicker}</div>
-<h1>${phrases(inline(title, dir))}</h1>
+${kind === 'root'
+    ? `<h1 class="brand" aria-label="${esc(title)}"><svg viewBox="0 0 635 171" aria-hidden="true"><use href="#kompou-logo"/></svg><span aria-hidden="true">Solutions</span></h1>`
+    : `<h1>${phrases(inline(title, dir))}</h1>`}
 ${introHtml}
 <div class="btns">${btns.join('')}</div>
 </div>
-${recordFor(caseDir, kind)}
+${kind === 'root' ? packingArt() : recordFor(caseDir, kind)}
 </div>
+${kind === 'root' ? recordFor(caseDir, kind) : ''}
 <nav class="chips" aria-label="この資料の内容">${sections.map((s, i) => `<a href="#${s.id}">${no(i)}${inline(s.title, dir)}</a>`).join('')}</nav>
 </div>
 </div>
