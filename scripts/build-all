@@ -15,6 +15,7 @@ cd "$(dirname "$0")/.."
 
 update=
 if [ "${1:-}" = --update-report ]; then update=1; shift; fi
+[ -z "$update" ] || [ $# -eq 0 ] || { echo "エラー：--update-report は全件のときだけ使える（表がその分だけに置き換わるため）" >&2; exit 2; }
 cases=("$@")
 [ $# -gt 0 ] || cases=(
   windows-release-from-mac internal-tools-and-configs it-admin-mdm-packaging
