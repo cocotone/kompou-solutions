@@ -5,6 +5,8 @@
 - Windows 用と macOS 用のプログラムと、MSI / pkg / dmg を、1 台ですべて作れること
 - その作業を GitHub Actions の Ubuntu の runner 1 つにまとめる書き方
 
+![図：サンプルの中で起きること](./images/build.svg)
+
 ## 中身
 
 | ファイル | 内容 |

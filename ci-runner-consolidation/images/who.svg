@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 535" width="1000" height="535" role="img" aria-label="誰が作り、誰が助かるか">
+<title>誰が作り、誰が助かるか</title>
+<desc>ソフトウェアの提供会社：開発チームは「直すワークフローが 1 つになる」、CI の管理者は「インストーラ作成のための Mac 環境を減らせる」、予算の責任者は「高い単価の利用時間を減らせる」。利用者：Windows の利用者は「これまでどおり MSI で入れられる」、Mac の利用者は「これまでどおり pkg で入れられる」</desc>
+<rect width="1000" height="535" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">誰が作り、誰が助かるか</text>
+<path d="M264.2 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="420" height="46" fill="#14398f"/>
+<text x="238" y="94.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">ソフトウェアの提供会社</text>
+<rect x="58" y="130" width="390" height="100.8" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<rect x="58" y="130" width="4" height="100.8" fill="#1a47b8"/>
+<circle cx="96" cy="168" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="82.7" y="154.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 15 8 24l9 9M31 15l9 9-9 9M27 11l-6 26"/></g></svg>
+<text x="128" y="160.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">開発チーム</text>
+<text x="128" y="182.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">タグを打ってリリースする</text>
+<path d="M128 193.6 H436" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M128 207.6 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="148" y="212.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">直すワークフローが 1 つになる</text>
+<path d="M40 168 H58" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<rect x="58" y="246.8" width="390" height="120.9" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<rect x="58" y="246.8" width="4" height="120.9" fill="#1a47b8"/>
+<circle cx="96" cy="284.8" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="82.7" y="271.4" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="32" height="12"/><rect x="8" y="27" width="32" height="12"/><path d="M14 15h.01M14 33h.01M20 15h13M20 33h13"/></g></svg>
+<text x="128" y="277" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">CI の管理者</text>
+<text x="128" y="299.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">実行環境と費用を管理する</text>
+<path d="M128 310.4 H436" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M128 324.4 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="148" y="329.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">インストーラ作成のための</text>
+<text x="148" y="349.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">Mac 環境を減らせる</text>
+<path d="M40 284.8 H58" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<rect x="58" y="383.7" width="390" height="100.8" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<circle cx="96" cy="421.7" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="82.7" y="408.4" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M18 16l6 8 6-8M24 24v10M18 26h12M18 30h12"/></g></svg>
+<text x="128" y="413.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">予算の責任者</text>
+<text x="128" y="436.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">CI の費用を見る</text>
+<path d="M128 447.3 H436" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M128 461.3 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="148" y="466.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">高い単価の利用時間を減らせる</text>
+<path d="M40 421.7 H58" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<path d="M40 112 V421.7" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<rect x="552" y="66" width="420" height="46" fill="#14398f"/>
+<text x="762" y="94.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">利用者</text>
+<rect x="582" y="130" width="390" height="100.8" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<circle cx="620" cy="168" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="606.7" y="154.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="32" height="22"/><path d="M24 9v22M8 20h32M17 39h14M24 31v8"/></g></svg>
+<text x="652" y="160.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">Windows の利用者</text>
+<text x="652" y="182.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">アプリを使う</text>
+<path d="M652 193.6 H960" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M652 207.6 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="672" y="212.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">これまでどおり MSI で入れられる</text>
+<path d="M564 168 H582" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<rect x="582" y="246.8" width="390" height="100.8" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<circle cx="620" cy="284.8" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="606.7" y="271.4" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="11" width="28" height="19"/><path d="M5 36h38"/></g></svg>
+<text x="652" y="277" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">Mac の利用者</text>
+<text x="652" y="299.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">アプリを使う</text>
+<path d="M652 310.4 H960" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M652 324.4 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="672" y="329.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">これまでどおり pkg で入れられる</text>
+<path d="M564 284.8 H582" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<path d="M564 112 V284.8" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<path d="M456 89 L538 89" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="544,89 536.8,85.5 536.8,92.5" fill="#3361d8"/>
+<text x="500" y="114.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">リリースを</text>
+<text x="500" y="133.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">公開する</text>
+<path d="M28 512.5 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="48" y="515.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">得られること</text>
+<rect x="146" y="504.5" width="16" height="14" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<text x="170" y="515.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">特に恩恵が大きい人</text>
+</svg>

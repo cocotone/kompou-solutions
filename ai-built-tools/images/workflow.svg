@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 481" width="1000" height="481" role="img" aria-label="「インストーラも作って」と頼んでから">
+<title>「インストーラも作って」と頼んでから</title>
+<desc>1. 作った人：AI に頼む 2. AI エージェント：手順書を読む（AGENTS.md） 3. 作った人：会社名などを答える（最初の 1 回だけ） 4. AI エージェント：3 つの形式を作る（to-installer.sh） 5. 確認の担当者：中身を確かめる（署名するかを決める） 6. 作った人：ほかの人に渡す</desc>
+<rect width="1000" height="481" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">「インストーラも作って」と頼んでから</text>
+<path d="M403.1 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="944" height="132.1" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="89" cy="118.1" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="76.2" y="105.3" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="7"/><path d="M10 40c0-9 6-14 14-14s14 5 14 14"/></g></svg>
+<text x="89" y="159.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">作った人</text>
+<rect x="28" y="198.1" width="944" height="132.1" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="89" cy="250.2" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="76.2" y="237.4" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="14" width="30" height="22"/><path d="M24 7v7M18 23h.01M30 23h.01M18 30h12M5 22v6M43 22v6"/></g></svg>
+<text x="89" y="291.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">AI エージェント</text>
+<rect x="28" y="330.3" width="944" height="129.8" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="89" cy="381.2" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="76.2" y="368.4" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7l14 5v11c0 9-6 15-14 18-8-3-14-9-14-18V12z"/><path d="M17 24l5 5 9-10"/></g></svg>
+<text x="89" y="422.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">確認の担当者</text>
+<path d="M272 132.1 L281 132.1 L281 264.2 L288 264.2" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="294,264.2 286.8,260.7 286.8,267.7" fill="#3361d8"/>
+<path d="M410 264.2 L419 264.2 L419 132.1 L426 132.1" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="432,132.1 424.8,128.6 424.8,135.5" fill="#3361d8"/>
+<path d="M548 132.1 L557 132.1 L557 264.2 L564 264.2" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="570,264.2 562.8,260.7 562.8,267.7" fill="#3361d8"/>
+<path d="M686 264.2 L695 264.2 L695 395.2 L702 395.2" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="708,395.2 700.8,391.7 700.8,398.6" fill="#3361d8"/>
+<path d="M824 395.2 L833 395.2 L833 132.1 L840 132.1" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="846,132.1 838.8,128.6 838.8,135.5" fill="#3361d8"/>
+<rect x="156" y="99" width="116" height="66.2" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="156" y="99" width="116" height="3" fill="#1a47b8"/>
+<text x="166" y="122.9" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">01</text>
+<text x="166" y="145" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">AI に頼む</text>
+<rect x="294" y="222.2" width="116" height="84" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="294" y="222.2" width="116" height="3" fill="#1a47b8"/>
+<text x="304" y="246.2" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">02</text>
+<text x="304" y="268.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">手順書を読む</text>
+<text x="304" y="288.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">AGENTS.md</text>
+<rect x="432" y="80" width="116" height="104.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="432" y="80" width="116" height="3" fill="#1a47b8"/>
+<text x="442" y="104" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">03</text>
+<text x="442" y="126" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">会社名などを</text>
+<text x="442" y="146.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">答える</text>
+<text x="442" y="166.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">最初の 1 回だけ</text>
+<rect x="570" y="212.1" width="116" height="104.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="570" y="212.1" width="116" height="3" fill="#1a47b8"/>
+<text x="580" y="236.1" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">04</text>
+<text x="580" y="258.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">3 つの</text>
+<text x="580" y="278.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">形式を作る</text>
+<text x="580" y="298.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">to-installer.sh</text>
+<rect x="708" y="344.3" width="116" height="101.8" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="708" y="344.3" width="116" height="3" fill="#1a47b8"/>
+<text x="718" y="368.2" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">05</text>
+<text x="718" y="390.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">中身を確かめる</text>
+<text x="718" y="410.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">署名するかを</text>
+<text x="718" y="428.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">決める</text>
+<rect x="846" y="99" width="116" height="66.2" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="846" y="99" width="116" height="3" fill="#1a47b8"/>
+<text x="856" y="122.9" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">06</text>
+<text x="856" y="145" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">ほかの人に渡す</text>
+</svg>

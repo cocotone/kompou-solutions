@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 478" width="1000" height="478" role="img" aria-label="誰が作り、誰が助かるか">
+<title>誰が作り、誰が助かるか</title>
+<desc>ツールを作る人：現場の担当者は「配り方を調べずに、渡せる形にできる」、AI エージェントは「進め方と、止まるべき点が分かる」。情シス：確認の担当者は「誰の、どの版のツールかを把握できる」。社内のほかの人：同じ仕事の人たちは「一人の工夫を、全員で使える」</desc>
+<rect width="1000" height="478" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">誰が作り、誰が助かるか</text>
+<path d="M264.2 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="258.7" height="46" fill="#14398f"/>
+<text x="157.3" y="94.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">ツールを作る人</text>
+<rect x="58" y="130" width="228.7" height="140.3" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<rect x="58" y="130" width="4" height="140.3" fill="#1a47b8"/>
+<circle cx="96" cy="168" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="82.7" y="154.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="7"/><path d="M10 40c0-9 6-14 14-14s14 5 14 14"/></g></svg>
+<text x="128" y="160.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">現場の担当者</text>
+<text x="128" y="182.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">AI と一緒に</text>
+<text x="128" y="202.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">ツールを作る</text>
+<path d="M128 213 H274.7" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M128 227 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="148" y="232" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">配り方を調べずに、</text>
+<text x="148" y="252.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">渡せる形にできる</text>
+<path d="M40 168 H58" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<rect x="58" y="286.3" width="228.7" height="141.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<circle cx="96" cy="324.3" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="82.7" y="311" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="14" width="30" height="22"/><path d="M24 7v7M18 23h.01M30 23h.01M18 30h12M5 22v6M43 22v6"/></g></svg>
+<text x="128" y="316.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">AI エージェント</text>
+<text x="128" y="339.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">手順書に沿って作業する</text>
+<path d="M128 349.9 H274.7" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M128 363.9 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="148" y="369" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">進め方と、</text>
+<text x="148" y="389.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">止まるべき</text>
+<text x="148" y="409.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">点が分かる</text>
+<path d="M40 324.3 H58" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<path d="M40 112 V324.3" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<rect x="370.7" y="66" width="258.7" height="46" fill="#14398f"/>
+<text x="500" y="94.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">情シス</text>
+<rect x="400.7" y="130" width="228.7" height="141.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<circle cx="438.7" cy="168" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="425.3" y="154.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7l14 5v11c0 9-6 15-14 18-8-3-14-9-14-18V12z"/><path d="M17 24l5 5 9-10"/></g></svg>
+<text x="470.7" y="160.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">確認の担当者</text>
+<text x="470.7" y="182.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">中身と署名を確かめる</text>
+<path d="M470.7 193.6 H617.3" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M470.7 207.6 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="490.7" y="212.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">誰の、どの版の</text>
+<text x="490.7" y="232.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">ツールかを</text>
+<text x="490.7" y="253" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">把握できる</text>
+<path d="M382.7 168 H400.7" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<path d="M382.7 112 V168" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<rect x="713.3" y="66" width="258.7" height="46" fill="#14398f"/>
+<text x="842.7" y="94.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">社内のほかの人</text>
+<rect x="743.3" y="130" width="228.7" height="120.9" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<rect x="743.3" y="130" width="4" height="120.9" fill="#1a47b8"/>
+<circle cx="781.3" cy="168" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="768" y="154.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="17" r="6"/><path d="M7 38c0-8 5-12 11-12s11 4 11 12"/><path d="M30 12a6 6 0 0 1 0 11M33 27c5 1 8 5 8 11"/></g></svg>
+<text x="813.3" y="160.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">同じ仕事の人たち</text>
+<text x="813.3" y="182.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">ツールを使う</text>
+<path d="M813.3 193.6 H960" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M813.3 207.6 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="833.3" y="212.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">一人の工夫を、</text>
+<text x="833.3" y="232.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">全員で使える</text>
+<path d="M725.3 168 H743.3" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<path d="M725.3 112 V168" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<path d="M294.7 89 L356.7 89" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="362.7,89 355.5,85.5 355.5,92.5" fill="#3361d8"/>
+<text x="328.7" y="114.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">確認を</text>
+<text x="328.7" y="133.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">頼む</text>
+<path d="M637.3 89 L699.3 89" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="705.3,89 698.1,85.5 698.1,92.5" fill="#3361d8"/>
+<text x="671.3" y="114.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">確認後に</text>
+<text x="671.3" y="133.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">配る</text>
+<path d="M28 455.4 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="48" y="458.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">得られること</text>
+<rect x="146" y="447.4" width="16" height="14" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<text x="170" y="458.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">特に恩恵が大きい人</text>
+</svg>

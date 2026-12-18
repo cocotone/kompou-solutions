@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 467" width="1000" height="467" role="img" aria-label="プラグインを届けるときの、これまでとこれから">
+<title>プラグインを届けるときの、これまでとこれから</title>
+<desc>これまで：プラグインを作る → 置き場所を調べる → OS ごとに作る → 利用者が入れる。場所を間違えると、音楽制作ソフトに出てこない kompou を使うと：プラグインを作る → 定義集を選ぶ → 両 OS 分を作る → 利用者が入れる。プリセットも含めて、決まった場所に入る</desc>
+<rect width="1000" height="467" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">プラグインを届けるときの、これまでとこれから</text>
+<path d="M482.4 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="944" height="181.2" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<text x="97" y="160.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#3a4253" text-anchor="middle">これまで</text>
+<circle cx="253.5" cy="112" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="238.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 36V12l20-4v24"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="32" r="5"/></g></svg>
+<text x="253.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f" text-anchor="middle">プラグインを作る</text>
+<text x="253.5" y="182.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253" text-anchor="middle">各 OS で</text>
+<circle cx="458.5" cy="112" r="26" fill="#f6e6e5" stroke="#e0b9b7"/><svg x="443.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#a8433f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="11"/><path d="M29 29l11 11"/></g></svg>
+<text x="458.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#a8433f" text-anchor="middle">置き場所を調べる</text>
+<text x="458.5" y="182.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#a8433f" text-anchor="middle">形式と OS ごとに</text>
+<path d="M289.5 112 L416.5 112" fill="none" stroke="#5f84e6" stroke-width="1.6" /><polygon points="422.5,112 415.3,108.5 415.3,115.5" fill="#5f84e6"/>
+<circle cx="663.5" cy="112" r="26" fill="#f6e6e5" stroke="#e0b9b7"/><svg x="648.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#a8433f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="6"/><path d="M24 8v7M24 33v7M8 24h7M33 24h7M13 13l5 5M30 30l5 5M35 13l-5 5M18 30l-5 5"/></g></svg>
+<text x="663.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#a8433f" text-anchor="middle">OS ごとに作る</text>
+<text x="663.5" y="182.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#a8433f" text-anchor="middle">別々の道具</text>
+<path d="M494.5 112 L621.5 112" fill="none" stroke="#5f84e6" stroke-width="1.6" /><polygon points="627.5,112 620.3,108.5 620.3,115.5" fill="#5f84e6"/>
+<circle cx="868.5" cy="112" r="26" fill="#f6e6e5" stroke="#e0b9b7"/><svg x="853.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#a8433f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="7"/><path d="M10 40c0-9 6-14 14-14s14 5 14 14"/></g></svg>
+<text x="868.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#a8433f" text-anchor="middle">利用者が入れる</text>
+<text x="868.5" y="182.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#a8433f" text-anchor="middle">手でコピーする場合も</text>
+<path d="M699.5 112 L826.5 112" fill="none" stroke="#5f84e6" stroke-width="1.6" /><polygon points="832.5,112 825.3,108.5 825.3,115.5" fill="#5f84e6"/>
+<path d="M166 202.3 H956" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M166 218.3 l9 9 M175 218.3 l-9 9" fill="none" stroke="#a8433f" stroke-width="2" />
+<text x="192" y="226.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#a8433f">場所を間違えると、音楽制作ソフトに出てこない</text>
+<rect x="28" y="265.2" width="944" height="181.2" fill="#14398f"/>
+<text x="97" y="350" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">kompou</text>
+<text x="97" y="373.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">を使うと</text>
+<circle cx="253.5" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="238.4" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 36V12l20-4v24"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="32" r="5"/></g></svg>
+<text x="253.5" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">プラグインを作る</text>
+<text x="253.5" y="381.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#d9e2fa" text-anchor="middle">各 OS で</text>
+<circle cx="458.5" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="443.4" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7h15l8 8v26H13z"/><path d="M28 7v8h8M19 24h11M19 31h11"/></g></svg>
+<text x="458.5" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">定義集を選ぶ</text>
+<text x="458.5" y="381.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#d9e2fa" text-anchor="middle">正しい場所が入っている</text>
+<path d="M289.5 311.2 L416.5 311.2" fill="none" stroke="#9db5f2" stroke-width="1.6" /><polygon points="422.5,311.2 415.3,307.7 415.3,314.7" fill="#9db5f2"/>
+<circle cx="663.5" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="648.4" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
+<text x="663.5" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">両 OS 分を作る</text>
+<text x="663.5" y="381.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#d9e2fa" text-anchor="middle">1 台で</text>
+<path d="M494.5 311.2 L621.5 311.2" fill="none" stroke="#9db5f2" stroke-width="1.6" /><polygon points="627.5,311.2 620.3,307.7 620.3,314.7" fill="#9db5f2"/>
+<circle cx="868.5" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="853.4" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="7"/><path d="M10 40c0-9 6-14 14-14s14 5 14 14"/></g></svg>
+<text x="868.5" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">利用者が入れる</text>
+<text x="868.5" y="381.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#d9e2fa" text-anchor="middle">開くだけ</text>
+<path d="M699.5 311.2 L826.5 311.2" fill="none" stroke="#9db5f2" stroke-width="1.6" /><polygon points="832.5,311.2 825.3,307.7 825.3,314.7" fill="#9db5f2"/>
+<path d="M166 401.5 H956" fill="none" stroke="#4a66ad" stroke-width="1" />
+<path d="M166 422.5 l4 4.5 l7.5 -9" fill="none" stroke="#9db5f2" stroke-width="2" />
+<text x="192" y="426.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">プリセットも含めて、決まった場所に入る</text>
+</svg>

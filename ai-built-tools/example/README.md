@@ -7,6 +7,8 @@
 
 企画書の `cargo kompou` は、まだ存在しません。[to-installer.sh](./to-installer.sh) は、その使い心地をいまの kompou で試すための**試作**です。
 
+![図：サンプルの中で起きること](./images/build.svg)
+
 ## 必要なもの
 
 - macOS

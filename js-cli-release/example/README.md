@@ -5,6 +5,8 @@
 - `deno compile` で、1 台の Mac から Windows 用と macOS 用の実行ファイルを作れること
 - それを MSI / pkg / dmg にし、Node.js や Deno が入っていない PC にも配れる形にすること
 
+![図：サンプルの中で起きること](./images/build.svg)
+
 ## 必要なもの
 
 - macOS、Linux、Windows（Git Bash）のどれか（実行して確かめたのは macOS だけ）

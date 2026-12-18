@@ -5,6 +5,8 @@
 - Tauri 2 のアプリを、Mac で Windows 向けにビルドできること
 - Tauri 自身の MSI 作成（Windows 専用）の代わりに、kompou で MSI を作れること
 
+![図：サンプルの中で起きること](./images/build.svg)
+
 ## 必要なもの
 
 - macOS

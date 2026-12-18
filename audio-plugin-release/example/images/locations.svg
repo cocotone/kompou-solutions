@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 374" width="1000" height="374" role="img" aria-label="プラグインが入る場所">
+<title>プラグインが入る場所</title>
+<desc>VST3：Windows での場所はC:\Program Files\Common Files\VST3、Mac での場所は/Library/Audio/Plug-Ins/VST3。CLAP：Windows での場所はC:\Program Files\Common Files\CLAP、Mac での場所はこのサンプルには含まない。Audio Unit：Windows での場所はMac だけの形式、Mac での場所は/Library/Audio/Plug-Ins/Components。プリセット：Windows での場所はC:\ProgramData\VST3 Presets\、Mac での場所は/Library/Audio/Presets/</desc>
+<rect width="1000" height="374" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">プラグインが入る場所</text>
+<path d="M244.4 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="944" height="38" fill="#14398f"/>
+<text x="44" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">中身</text>
+<text x="244" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Windows での場所</text>
+<text x="616" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Mac での場所</text>
+<rect x="28" y="104" width="944" height="62" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="135" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="122.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 36V12l20-4v24"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="32" r="5"/></g></svg>
+<text x="96" y="139.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">VST3</text>
+<text x="244" y="138.8" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="500" fill="#1b1b1b">C:\Program Files\Common Files\VST3</text>
+<text x="616" y="138.8" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="500" fill="#1b1b1b">/Library/Audio/Plug-Ins/VST3</text>
+<rect x="28" y="166" width="944" height="62" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="197" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="184.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 36V12l20-4v24"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="32" r="5"/></g></svg>
+<text x="96" y="201.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">CLAP</text>
+<text x="244" y="200.8" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="500" fill="#1b1b1b">C:\Program Files\Common Files\CLAP</text>
+<text x="642" y="200.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#1b1b1b">このサンプルには含まない</text>
+<path d="M616 197 h12" fill="none" stroke="#5a6375" stroke-width="1.8" />
+<rect x="28" y="228" width="944" height="62" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="259" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="246.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 36V12l20-4v24"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="32" r="5"/></g></svg>
+<text x="96" y="263.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">Audio Unit</text>
+<text x="270" y="262.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#1b1b1b">Mac だけの形式</text>
+<path d="M244 259 h12" fill="none" stroke="#5a6375" stroke-width="1.8" />
+<text x="616" y="262.8" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="500" fill="#1b1b1b">/Library/Audio/Plug-Ins/Components</text>
+<rect x="28" y="290" width="944" height="62" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="321" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="308.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7h15l8 8v26H13z"/><path d="M28 7v8h8M19 24h11M19 31h11"/></g></svg>
+<text x="96" y="325.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">プリセット</text>
+<text x="244" y="324.8" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="500" fill="#1b1b1b">C:\ProgramData\VST3 Presets\</text>
+<text x="616" y="324.8" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="500" fill="#1b1b1b">/Library/Audio/Presets/</text>
+</svg>

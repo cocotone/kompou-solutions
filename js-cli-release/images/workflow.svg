@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 443" width="1000" height="443" role="img" aria-label="ツールを直してから届くまで">
+<title>ツールを直してから届くまで</title>
+<desc>1. 開発者：ツールを直す（TypeScript） 2. 作成用の PC 1 台：テストする（deno test） 3. 作成用の PC 1 台：1 つのファイルにする（deno compile） 4. 作成用の PC 1 台：インストーラを作る（MSI、pkg、dmg） 5. 開発者：実機で確かめる 6. 使う人：入れて使う（csvstat）</desc>
+<rect width="1000" height="443" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">ツールを直してから届くまで</text>
+<path d="M303.9 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="944" height="112" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="89" cy="108" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="76.2" y="95.2" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 15 8 24l9 9M31 15l9 9-9 9M27 11l-6 26"/></g></svg>
+<text x="89" y="149" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">開発者</text>
+<rect x="28" y="178" width="944" height="132.1" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="89" cy="230" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="76.2" y="217.3" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="11" width="28" height="19"/><path d="M5 36h38"/></g></svg>
+<text x="89" y="271.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">作成用の PC 1 台</text>
+<rect x="28" y="310.1" width="944" height="112" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="89" cy="352.1" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="76.2" y="339.3" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="7"/><path d="M10 40c0-9 6-14 14-14s14 5 14 14"/></g></svg>
+<text x="89" y="393.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">使う人</text>
+<path d="M272 122 L281 122 L281 244 L288 244" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="294,244 286.8,240.6 286.8,247.5" fill="#3361d8"/>
+<path d="M410 244 L426 244" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="432,244 424.8,240.6 424.8,247.5" fill="#3361d8"/>
+<path d="M548 244 L564 244" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="570,244 562.8,240.6 562.8,247.5" fill="#3361d8"/>
+<path d="M686 244 L695 244 L695 122 L702 122" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="708,122 700.8,118.5 700.8,125.5" fill="#3361d8"/>
+<path d="M824 122 L833 122 L833 366.1 L840 366.1" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="846,366.1 838.8,362.6 838.8,369.6" fill="#3361d8"/>
+<rect x="156" y="80" width="116" height="84" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="156" y="80" width="116" height="3" fill="#1a47b8"/>
+<text x="166" y="104" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">01</text>
+<text x="166" y="126" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">ツールを直す</text>
+<text x="166" y="146.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">TypeScript</text>
+<rect x="294" y="202.1" width="116" height="84" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="294" y="202.1" width="116" height="3" fill="#1a47b8"/>
+<text x="304" y="226" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">02</text>
+<text x="304" y="248.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">テストする</text>
+<text x="304" y="268.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">deno test</text>
+<rect x="432" y="192" width="116" height="104.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="432" y="192" width="116" height="3" fill="#1a47b8"/>
+<text x="442" y="215.9" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">03</text>
+<text x="442" y="238" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">1 つの</text>
+<text x="442" y="258.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">ファイルにする</text>
+<text x="442" y="278.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">deno compile</text>
+<rect x="570" y="192" width="116" height="104.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="570" y="192" width="116" height="3" fill="#1a47b8"/>
+<text x="580" y="215.9" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">04</text>
+<text x="580" y="238" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">インストーラを</text>
+<text x="580" y="258.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">作る</text>
+<text x="580" y="278.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">MSI、pkg、dmg</text>
+<rect x="708" y="88.9" width="116" height="66.2" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="708" y="88.9" width="116" height="3" fill="#1a47b8"/>
+<text x="718" y="112.9" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">05</text>
+<text x="718" y="135" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">実機で確かめる</text>
+<rect x="846" y="324.1" width="116" height="84" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="846" y="324.1" width="116" height="3" fill="#1a47b8"/>
+<text x="856" y="348.1" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">06</text>
+<text x="856" y="370.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">入れて使う</text>
+<text x="856" y="390.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">csvstat</text>
+</svg>

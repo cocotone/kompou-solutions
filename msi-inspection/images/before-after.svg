@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 489" width="1000" height="489" role="img" aria-label="新しい版を審査するときの、これまでとこれから">
+<title>新しい版を審査するときの、これまでとこれから</title>
+<desc>これまで：MSI が届く → 検証用の PC に入れる → 変わった点を探す → 判断する。版が上がるたびに、同じ確認を繰り返す kompou を使うと：MSI が届く → 報告書を作る → 増えた点から調べる → 検証用の PC で確かめる → 判断する。最初の確認が速くなり、詳しく見る点が分かる</desc>
+<rect width="1000" height="489" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">新しい版を審査するときの、これまでとこれから</text>
+<path d="M482.4 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="944" height="181.2" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<text x="97" y="160.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#3a4253" text-anchor="middle">これまで</text>
+<circle cx="253.5" cy="112" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="238.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
+<text x="253.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f" text-anchor="middle">MSI が届く</text>
+<circle cx="458.5" cy="112" r="26" fill="#f6e6e5" stroke="#e0b9b7"/><svg x="443.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#a8433f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="32" height="22"/><path d="M24 9v22M8 20h32M17 39h14M24 31v8"/></g></svg>
+<text x="458.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#a8433f" text-anchor="middle">検証用の PC に入れる</text>
+<text x="458.5" y="182.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#a8433f" text-anchor="middle">入れてみるまで分からない</text>
+<path d="M289.5 112 L416.5 112" fill="none" stroke="#5f84e6" stroke-width="1.6" /><polygon points="422.5,112 415.3,108.5 415.3,115.5" fill="#5f84e6"/>
+<circle cx="663.5" cy="112" r="26" fill="#f6e6e5" stroke="#e0b9b7"/><svg x="648.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#a8433f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="11"/><path d="M29 29l11 11"/></g></svg>
+<text x="663.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#a8433f" text-anchor="middle">変わった点を探す</text>
+<text x="663.5" y="182.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#a8433f" text-anchor="middle">毎回、はじめから</text>
+<path d="M494.5 112 L621.5 112" fill="none" stroke="#5f84e6" stroke-width="1.6" /><polygon points="627.5,112 620.3,108.5 620.3,115.5" fill="#5f84e6"/>
+<circle cx="868.5" cy="112" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="853.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7l14 5v11c0 9-6 15-14 18-8-3-14-9-14-18V12z"/><path d="M17 24l5 5 9-10"/></g></svg>
+<text x="868.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f" text-anchor="middle">判断する</text>
+<path d="M699.5 112 L826.5 112" fill="none" stroke="#5f84e6" stroke-width="1.6" /><polygon points="832.5,112 825.3,108.5 825.3,115.5" fill="#5f84e6"/>
+<path d="M166 202.3 H956" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M166 218.3 l9 9 M175 218.3 l-9 9" fill="none" stroke="#a8433f" stroke-width="2" />
+<text x="192" y="226.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#a8433f">版が上がるたびに、同じ確認を繰り返す</text>
+<rect x="28" y="265.2" width="944" height="202.9" fill="#14398f"/>
+<text x="97" y="360.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">kompou</text>
+<text x="97" y="384.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">を使うと</text>
+<circle cx="233" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="217.9" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
+<text x="233" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">MSI が届く</text>
+<circle cx="397" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="381.9" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7h15l8 8v26H13z"/><path d="M28 7v8h8M19 24h11M19 31h11"/></g></svg>
+<text x="397" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">報告書を作る</text>
+<text x="397" y="381.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#d9e2fa" text-anchor="middle">インストールしない</text>
+<path d="M269 311.2 L355 311.2" fill="none" stroke="#9db5f2" stroke-width="1.6" /><polygon points="361,311.2 353.8,307.7 353.8,314.7" fill="#9db5f2"/>
+<circle cx="561" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="545.9" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="11"/><path d="M29 29l11 11"/></g></svg>
+<text x="561" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">増えた点から調べる</text>
+<text x="561" y="381.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#d9e2fa" text-anchor="middle">前の版との違い</text>
+<path d="M433 311.2 L519 311.2" fill="none" stroke="#9db5f2" stroke-width="1.6" /><polygon points="525,311.2 517.8,307.7 517.8,314.7" fill="#9db5f2"/>
+<circle cx="725" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="709.9" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="32" height="22"/><path d="M24 9v22M8 20h32M17 39h14M24 31v8"/></g></svg>
+<text x="725" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">検証用の PC</text>
+<text x="725" y="382" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">で確かめる</text>
+<text x="725" y="403.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#d9e2fa" text-anchor="middle">見る点を絞れる</text>
+<path d="M597 311.2 L683 311.2" fill="none" stroke="#9db5f2" stroke-width="1.6" /><polygon points="689,311.2 681.8,307.7 681.8,314.7" fill="#9db5f2"/>
+<circle cx="889" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="873.9" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7l14 5v11c0 9-6 15-14 18-8-3-14-9-14-18V12z"/><path d="M17 24l5 5 9-10"/></g></svg>
+<text x="889" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">判断する</text>
+<path d="M761 311.2 L847 311.2" fill="none" stroke="#9db5f2" stroke-width="1.6" /><polygon points="853,311.2 845.8,307.7 845.8,314.7" fill="#9db5f2"/>
+<path d="M166 423.2 H956" fill="none" stroke="#4a66ad" stroke-width="1" />
+<path d="M166 444.2 l4 4.5 l7.5 -9" fill="none" stroke="#9db5f2" stroke-width="2" />
+<text x="192" y="447.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">最初の確認が速くなり、詳しく見る点が分かる</text>
+</svg>

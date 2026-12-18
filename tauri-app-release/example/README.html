@@ -1,0 +1,373 @@
+<!doctype html>
+<!-- README.md から scripts/docs/build.mjs で生成。直接編集しない -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サンプル：Tauri アプリを Mac だけで MSI 付きリリース | kompou solutions</title>
+<meta name="description" content="Tauri アプリを Mac だけで MSI 付きリリース：サンプルの手順と確認方法">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=Noto+Sans+JP:wght@500;700;900&amp;family=Orbitron:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+/* README.html のスタイル。
+   色、書体、余白、部品の形は、kompou の公式サイト（kompou-site の cocotone.css と「導入資料」）に合わせている。
+   角丸は使わず、細い罫線と柔らかい影でまとめる。色は kompou の青。ティールは COCOTONE のロゴだけに使う */
+:root{
+  --bg:#ffffff; --band:#f3f5fb; --card:#ffffff; --gray:#eceff8;
+  --blue:#1a47b8; --blue-deep:#14398f; --blue-mid:#3361d8; --blue-soft:#5f84e6; --blue-pale:#c9d6f7; --blue-wash:#e8eefd;
+  --corp:#096d7c;
+  --text:#1b1b1b; --sub:#3a4253; --faint:#5a6375; --line:#d5dcec; --edge:#e0e5f0;
+  --no:#a8433f; --no-wash:#f6e6e5;
+  --shadow:0 10px 30px rgba(20,57,143,.07);
+  --sans:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  --serif:"Inter","Helvetica Neue","Arial",sans-serif;
+  --tech:"Orbitron","Eurostile","Arial",sans-serif;
+  --mono:"Cascadia Mono","Cascadia Code",Consolas,"SFMono-Regular",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;font-weight:500;line-height:1.95;letter-spacing:.05em;font-feature-settings:"palt" 1}
+h1,h2,h3{font-weight:700;line-height:1.6;margin:0;letter-spacing:.1em;color:var(--blue)}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,.scroll:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+svg{display:block}
+code{font-family:var(--mono);font-size:.9em;letter-spacing:0;background:var(--blue-wash);color:var(--blue-deep);padding:.05em .4em;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px;position:relative}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ヘッダー */
+.top{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:rgba(255,255,255,.94)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding-top:18px;padding-bottom:18px}
+.logo{color:var(--corp);display:block;line-height:0}
+.logo svg{width:150px;height:auto}
+.prod{display:flex;align-items:center;padding-left:20px;border-left:1px solid var(--line);line-height:0}
+.prod svg{width:112px;height:auto}
+.doclabel{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--blue);border:1px solid var(--blue);padding:1px 9px;margin-left:-6px;white-space:nowrap}
+.top nav{margin-left:auto;display:flex;gap:26px;font-size:13.5px;font-weight:700;letter-spacing:.12em;color:var(--blue);white-space:nowrap}
+.top nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav a[aria-current]{border-bottom-color:var(--blue)}
+
+/* 背景の淡い円 */
+.orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.orbs i{position:absolute;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--gray) 0,transparent 68%);opacity:.7}
+.orbs i.w{background:var(--card);box-shadow:0 20px 60px rgba(20,57,143,.07);opacity:1}
+
+/* 表紙 */
+.hero{position:relative;padding:76px 0 84px}
+.hero .wrap{z-index:1}
+.hero .cols{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero .cols>*{min-width:0}
+.kicker{font-size:14px;color:var(--blue);letter-spacing:.14em;font-weight:700}
+.hero h1{font-size:clamp(25px,3.2vw,37px);margin-top:16px;line-height:1.6}
+.hero h1 span,.head2 h2 span{display:inline-block}
+.lead{margin-top:20px;color:var(--sub);max-width:34em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;text-decoration:none;font-size:14px;letter-spacing:.12em;padding:13px 28px;border:1px solid var(--blue);color:var(--blue);background:#fff;transition:background .2s,color .2s}
+.btn.primary{background:var(--blue);color:#fff}
+.btn:hover,.btn.primary:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+
+/* 作成の記録 */
+.record{position:relative;background:var(--card);padding:32px 32px 24px;box-shadow:var(--shadow);border:1px solid var(--edge)}
+.record::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--blue)}
+.record .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.record .title{font-size:18px;font-weight:700;letter-spacing:.16em;color:var(--blue)}
+.record .en{font-family:var(--serif);font-weight:600;font-size:16px;color:var(--blue);letter-spacing:.04em}
+.seal{flex:none;width:84px;height:84px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);display:grid;place-content:center;text-align:center;transform:rotate(-8deg);position:relative}
+.seal::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid var(--blue-soft);opacity:.7}
+.seal b{font-size:15px;letter-spacing:.12em;line-height:1.3;display:block}
+.seal small{font-family:var(--tech);font-weight:600;font-size:8.5px;letter-spacing:.12em;display:block;line-height:1.6}
+.record dl{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;font-size:14.5px;line-height:1.75}
+.record dt,.record dd{margin:0;padding:10px 0;border-top:1px solid var(--line);min-width:0}
+.record dt{color:var(--faint);padding-right:24px;white-space:nowrap}
+.record dd{font-weight:700}
+.record dd small{display:block;font-weight:500;color:var(--faint);font-size:12.5px;line-height:1.7}
+.record dd.yet{color:var(--no)}
+.record .files{font-family:var(--mono);font-size:12.5px;letter-spacing:0;font-weight:600;overflow-wrap:anywhere;color:var(--blue-deep)}
+.record .files span{color:var(--faint);font-weight:500;margin-left:8px;white-space:nowrap}
+
+/* この資料の内容 */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:52px}
+.chips a{font-size:13px;font-weight:700;letter-spacing:.08em;line-height:1.7;color:var(--blue);text-decoration:none;border:1px solid var(--blue);padding:6px 16px;background:#fff;transition:background .2s,color .2s}
+.chips a b{font-family:var(--tech);font-size:10.5px;letter-spacing:.16em;margin-right:8px;font-weight:600}
+.chips a:hover{background:var(--blue);color:#fff}
+
+/* 章 */
+section{position:relative;padding:84px 0;overflow:hidden}
+.band{background:var(--band)}
+.head2{margin-bottom:40px}
+.num{display:flex;align-items:flex-end;gap:18px;font-family:var(--serif);font-weight:600;color:var(--blue);font-size:clamp(32px,4vw,46px);line-height:1;letter-spacing:-.005em;margin:0 calc(50% - 50vw) 26px 0}
+.num b{font-family:var(--tech);font-weight:700;font-size:13px;letter-spacing:.2em;padding-bottom:.5em}
+.num::after{content:"";flex:1;height:1px;background:var(--blue-soft);margin-bottom:.16em;min-width:40px}
+.head2 h2{font-size:clamp(21px,2.6vw,28px)}
+
+/* 本文 */
+.body>*{margin-top:0}
+.body>*+*{margin-top:26px}
+.body>p,.body>ul,.body>ol{max-width:46em;color:var(--sub)}
+.body strong{color:var(--blue-deep);font-weight:700}
+.body a{color:var(--blue);text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--blue-soft)}
+.body a:hover{color:var(--blue-deep);text-decoration-color:currentColor}
+.body h3{font-size:19px;padding-left:16px;border-left:3px solid var(--blue)}
+.body *+h3{margin-top:52px}
+.body ul,.body ol{list-style:none;margin-bottom:0;padding:0;display:grid;gap:12px}
+.body ul>li{padding-left:24px;position:relative}
+.body ul>li::before{content:"";position:absolute;left:0;top:.95em;width:12px;height:1px;background:var(--blue)}
+.body ol{counter-reset:n}
+.body ol>li{counter-increment:n;padding-left:44px;position:relative}
+.body ol>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--tech);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--blue)}
+.todo{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.08em;color:var(--no);background:var(--no-wash);padding:1px 8px;margin-right:8px;white-space:nowrap}
+.todo.in{margin-right:4px}
+.notice{position:relative;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:26px 30px;color:var(--sub);font-size:15px}
+.notice::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue)}
+.notice>*+*{margin-top:12px}
+.term{margin-bottom:0;padding:18px 22px;background:var(--card);border:1px solid var(--edge);border-left:2px solid var(--blue);font-family:var(--mono);font-size:13px;line-height:1.8;letter-spacing:0;color:var(--text);white-space:pre;overflow-x:auto;font-feature-settings:normal}
+section:not(.band) .term{background:var(--band)}
+.term code{background:none;color:inherit;padding:0;font-size:inherit;overflow-wrap:normal}
+
+/* 表 */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.8}
+th{background:var(--blue-deep);color:#fff;font-size:13px;font-weight:700;letter-spacing:.1em;text-align:left;padding:11px 20px;white-space:nowrap}
+td{padding:15px 20px;border-top:1px solid var(--line);vertical-align:top;color:var(--sub)}
+td:first-child{font-weight:700;color:var(--blue-deep)}
+th.hi{background:var(--blue)}
+td.hi{background:#f6f8fe;color:var(--text)}
+.r{text-align:right}
+td code{white-space:normal}
+
+/* 図 */
+.fig{margin:0;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:20px 16px 18px}
+.body>*+.fig{margin-top:40px}
+.body>.fig+*{margin-top:40px}
+.fig svg{width:100%;min-width:820px;height:auto}
+.hint{display:none;font-size:12.5px;color:var(--faint);letter-spacing:.04em;margin:0 0 8px}
+
+/* ほかのユースケース */
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.more a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:22px 24px 20px;position:relative;transition:box-shadow .3s}
+.more a:hover{box-shadow:0 18px 44px rgba(20,57,143,.13)}
+.more a::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--blue)}
+.more .k{font-family:var(--tech);font-weight:600;font-size:11.5px;letter-spacing:.18em;color:var(--blue)}
+.more b{display:block;margin-top:4px;font-size:16px;color:var(--blue);letter-spacing:.06em;line-height:1.6}
+.more span{display:block;margin-top:6px;font-size:13px;color:var(--sub);line-height:1.7}
+
+footer{background:var(--band);color:var(--blue);font-size:13px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:40px;padding-bottom:44px}
+footer p{max-width:600px;color:var(--faint);line-height:1.9}
+footer p+p{margin-top:8px}
+footer .corp{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right;color:var(--corp);letter-spacing:.1em}
+footer .corp .logo svg{width:130px}
+footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em}
+
+@media (max-width:980px){.hero .cols{grid-template-columns:1fr;gap:44px}}
+@media (max-width:900px){.hint{display:block}.doclabel{display:none}.more{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .top{position:static}
+  .top .wrap{flex-wrap:wrap;gap:12px 16px;padding-top:14px;padding-bottom:12px}
+  .top nav{margin-left:0;width:100%;gap:22px;overflow-x:auto}
+  .logo svg{width:126px}.prod{padding-left:16px}.prod svg{width:98px}
+  html{scroll-padding-top:16px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hero{padding:48px 0 56px}
+  section{padding:60px 0}
+  .record{padding:26px 18px 18px}
+  .notice{padding:20px 20px}
+  .fig{padding:14px 12px 12px}
+  /* 表は、1 行を 1 つのまとまりにして縦に並べる */
+  .tbl table,.tbl tbody,.tbl tr,.tbl td{display:block}
+  .tbl thead{display:none}
+  .tbl tr{padding:14px 18px;border-top:1px solid var(--line)}
+  .tbl tr:first-child{border-top:0}
+  .tbl td{padding:3px 0;border:0;text-align:left;background:none}
+  .tbl td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--blue);margin-top:4px}
+  footer .corp{align-items:flex-start;text-align:left}
+}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top{position:static}
+  .top nav,.btns,.chips,.orbs,.hint,.more-sec{display:none}
+  .hero{padding:24px 0}section{padding:28px 0}
+  .fig,.tbl,.record,.notice{break-inside:avoid;box-shadow:none}
+  .fig svg{min-width:0}
+  .head2{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+    <linearGradient id="l-body" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(-15 .5 .5)">
+    <stop offset="0" stop-color="#4A74E4"/><stop offset="1" stop-color="#3361D8"/>
+    </linearGradient>
+    <linearGradient id="l-lid" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(-15 .5 .5)">
+    <stop offset="0" stop-color="#5F84E6"/><stop offset="1" stop-color="#4A74E4"/>
+    </linearGradient>
+    <linearGradient id="l-tape" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E8EEFD"/><stop offset="1" stop-color="#C9D6F7"/>
+    </linearGradient>
+    <filter id="l-shadow" x="-10%" y="-20%" width="120%" height="160%">
+    <feDropShadow dx="0" dy="0.5" stdDeviation="0.6" flood-color="#14398F" flood-opacity="0.45"/>
+    </filter>
+    <filter id="l-ground" x="-20%" y="-20%" width="140%" height="160%">
+    <feDropShadow dx="0" dy="0.75" stdDeviation="0.75" flood-color="#000" flood-opacity="0.22"/>
+    </filter>
+  </defs><symbol id="cctn-logo" viewBox="0 0 182 26" fill="currentColor"><g transform="translate(0.252 0.24)"><g transform="translate(0 0)"><path d="M106.34,14.071a2.879,2.879,0,0,1-3.031,2.821H99.73a2.877,2.877,0,0,1-3.03-2.821V9.76a2.878,2.878,0,0,1,3.03-2.821h3.578A2.879,2.879,0,0,1,106.34,9.76Zm-3.031-9.885H99.73c-3.948,0-6.542,2.3-6.542,5.128v5.2c0,2.827,2.594,5.128,6.542,5.128h3.578c3.948,0,6.542-2.3,6.542-5.128v-5.2c0-2.827-2.594-5.128-6.542-5.128" transform="translate(32.925 1.365)" /><path d="M79.174,14.071a2.879,2.879,0,0,1-3.031,2.821H72.564a2.877,2.877,0,0,1-3.03-2.821V9.76a2.878,2.878,0,0,1,3.03-2.821h3.578A2.879,2.879,0,0,1,79.174,9.76ZM76.142,4.186H72.564c-3.948,0-6.542,2.3-6.542,5.128v5.2c0,2.827,2.594,5.128,6.542,5.128h3.578c3.948,0,6.542-2.3,6.542-5.128v-5.2c0-2.827-2.594-5.128-6.542-5.128" transform="translate(23.327 1.365)" /><path d="M129.5,7.012h8.809V4.259H129.5c-3.948,0-6.542,2.3-6.542,5.13v5.006c0,2.829,2.594,5.13,6.542,5.13h8.809V16.771H129.5a2.879,2.879,0,0,1-3.031-2.821v-.683h11.783V10.515H126.466V9.833A2.879,2.879,0,0,1,129.5,7.012" transform="translate(43.442 1.389)" /><path d="M53.238,9.388V14.4c0,2.827,2.594,5.128,6.542,5.128h7.886V16.646H59.907a2.879,2.879,0,0,1-3.03-2.821V9.959a2.879,2.879,0,0,1,3.03-2.821h7.759V4.26H59.78c-3.948,0-6.542,2.3-6.542,5.128" transform="translate(18.81 1.389)" /><path d="M51.861,14.071a2.879,2.879,0,0,1-3.031,2.821H45.252a2.878,2.878,0,0,1-3.031-2.821V9.76a2.879,2.879,0,0,1,3.031-2.821h3.577A2.879,2.879,0,0,1,51.861,9.76ZM48.829,4.186H45.252c-3.949,0-6.543,2.3-6.543,5.128v5.2c0,2.827,2.594,5.128,6.543,5.128h3.577c3.948,0,6.542-2.3,6.542-5.128v-5.2c0-2.827-2.594-5.128-6.542-5.128" transform="translate(13.677 1.365)" /><path d="M25.925,9.388V14.4c0,2.827,2.594,5.128,6.542,5.128h7.886V16.646H32.594a2.879,2.879,0,0,1-3.03-2.821V9.959a2.879,2.879,0,0,1,3.03-2.821h7.759V4.26H32.467c-3.948,0-6.542,2.3-6.542,5.128" transform="translate(9.16 1.389)" /><path d="M121.5,16.491c0,.158-.322.217-.411.077L114.715,5.89a3.754,3.754,0,0,0-3.207-1.678c-2.738,0-3.6,1.04-3.6,2.985V19.476h3.512V7.323c0-.159.321-.219.41-.077l6.378,10.676a3.752,3.752,0,0,0,3.209,1.679c2.736,0,3.6-1.04,3.6-2.985V4.337H121.5Z" transform="translate(38.125 1.374)" /><path d="M79.627,7.19h6.384V19.444H89.65V7.19h6.385V4.312H79.627Z" transform="translate(28.134 1.406)" /><path d="M11.637,5.913A7.771,7.771,0,0,1,13.882.453H5.572A5.252,5.252,0,0,0,0,5.913a5.252,5.252,0,0,0,5.572,5.46h8.311a7.771,7.771,0,0,1-2.245-5.46" transform="translate(0 0.147)" /><path d="M16.875,8.861a2.8,2.8,0,1,1,2.86-2.8,2.831,2.831,0,0,1-2.86,2.8m0-8.861A6.123,6.123,0,0,0,10.69,6.061a6.186,6.186,0,0,0,12.369,0A6.123,6.123,0,0,0,16.875,0" transform="translate(3.777 0)" /><path d="M11.914,16.2a7.771,7.771,0,0,1-2.245,5.46H17.98a5.253,5.253,0,0,0,5.572-5.46,5.253,5.253,0,0,0-5.572-5.46H9.669a7.771,7.771,0,0,1,2.245,5.46" transform="translate(3.416 3.502)" /><path d="M6.281,13.543a2.8,2.8,0,1,1-2.86,2.8,2.831,2.831,0,0,1,2.86-2.8m0,8.861a6.061,6.061,0,1,0,0-12.12,6.061,6.061,0,1,0,0,12.12" transform="translate(0.034 3.354)" /></g></g></symbol><symbol id="kompou-logo" viewBox="0 0 635 171"><g transform="translate(-14.04 -27.26) scale(4.40833)">
+  <g filter="url(#l-ground)">
+  <rect x="6" y="15" width="36" height="27" rx="2" fill="url(#l-body)"/>
+  <path d="M21,15 H27 V23.5 L21,25 Z" fill="url(#l-tape)"/>
+  <rect x="29" y="31" width="9" height="7" rx="1" fill="#E8EEFD"/>
+  <rect x="31" y="33" width="5" height="1" rx="0.5" fill="#4A74E4"/>
+  <rect x="31" y="35" width="3" height="1" rx="0.5" fill="#4A74E4"/>
+  <g filter="url(#l-shadow)">
+  <rect x="5" y="8" width="38" height="10" rx="2" fill="url(#l-lid)"/>
+  <rect x="21" y="8" width="6" height="10" fill="url(#l-tape)"/>
+  </g>
+  </g>
+  </g>
+  <g transform="translate(199.52 6.28) scale(1)"><g fill="#1B1B1B"><path transform="translate(-7.02 100) scale(0.056818 -0.056818)" d="M312.1 349.3V682.2Q363.4 742.7 414.9 802.2Q466.3 861.8 517.9 921.5Q569.5 981.2 621.4 1041.1L1017.3 1490H1342.8L711.4 780H692ZM123.5 0V1490H388.5V1042.6V686V558.7V0ZM1045.2 0 565.8 705.2 726.2 908.4 1352.8 0Z"/><path transform="translate(133.89 100) scale(0.056818 -0.056818)" d="M111.6 0V1056H356.1V825.6H337.2Q366.1 909.8 416.8 965.7Q467.4 1021.6 533.9 1049.5Q600.3 1077.4 673.8 1077.4Q795.6 1077.4 883.9 1007.5Q972.2 937.5 991.8 825.6H959.3Q980.1 901 1030.6 957.6Q1081 1014.2 1153.9 1045.8Q1226.9 1077.4 1313.9 1077.4Q1413.9 1077.4 1494.1 1034Q1574.3 990.6 1620.9 905.9Q1667.6 821.3 1667.6 697V0H1414.8V661Q1414.8 765.3 1357.4 814.2Q1300 863.1 1219.3 863.1Q1155.7 863.1 1109.4 835.8Q1063.1 808.4 1037.8 760.1Q1012.4 711.8 1012.4 648.2V0H766.8V672.6Q766.8 759.3 713 811.2Q659.2 863.1 575.1 863.1Q518.5 863.1 470.4 836.4Q422.4 809.8 393.4 757.9Q364.4 706 364.4 630.3V0Z"/><path transform="translate(234.17 100) scale(0.056818 -0.056818)" d="M111.6 -418V1056H360.4V908.6H363.5Q396.4 965.1 445 1002.5Q493.6 1039.9 554.5 1058.7Q615.4 1077.4 683.4 1077.4Q819.6 1077.4 922.1 1008.1Q1024.6 938.7 1081.9 815Q1139.3 691.4 1139.3 528.7Q1139.3 364.6 1082.5 240.7Q1025.6 116.8 923 47.7Q820.4 -21.4 682 -21.4Q613.3 -21.4 554.1 -1.4Q494.9 18.6 447.5 58.6Q400.1 98.6 367.1 158.6H364.4V-418ZM622.5 189.5Q701.2 189.5 759.7 228.9Q818.2 268.4 851 344.1Q883.8 419.9 883.8 528.7Q883.8 638.2 851 713.6Q818.2 789 759.7 828.4Q701.2 867.8 622.5 867.8Q540.4 867.8 479 825.9Q417.6 783.9 384 707.8Q350.4 631.8 350.4 528.7Q350.4 426.3 384 349.9Q417.6 273.5 479 231.5Q540.4 189.5 622.5 189.5Z"/><path transform="translate(367.19 100) scale(0.056818 -0.056818)" d="M488.1 -21.4Q378.1 -21.4 292.9 26.5Q207.6 74.4 159.6 167.8Q111.6 261.1 111.6 396.4V1056H364.4V436.5Q364.4 320.4 420.5 260.2Q476.6 200.1 577.3 200.1Q643.5 200.1 695.7 227.1Q747.9 254.2 778 311.6Q808.2 369.1 808.2 458.9V1056H1061V0H812.5V268.6H862Q811 128 718.5 53.3Q626 -21.4 488.1 -21.4Z"/></g><g fill="#1A47B8"><path transform="translate(68.38 100) scale(0.056818 -0.056818)" d="M583.6 -24Q428.6 -24 311.1 45.4Q193.6 114.8 128.1 238.8Q62.6 362.8 62.6 526.7Q62.6 691.2 128.1 815.7Q193.6 940.2 311.1 1010.1Q428.6 1080 583.6 1080Q739.6 1080 856.6 1010.1Q973.6 940.2 1039.1 815.7Q1104.6 691.2 1104.6 526.7Q1104.6 362.8 1039.1 238.8Q973.6 114.8 856.6 45.4Q739.6 -24 583.6 -24ZM583.6 186.9Q664.9 186.9 724.4 228Q783.8 269 816.4 345.6Q849 422.1 849 526.7Q849 633 816.4 709.3Q783.8 785.7 724.4 827.4Q664.9 869.1 583.6 869.1Q503.3 869.1 443.3 827.7Q383.4 786.3 350.8 709.6Q318.2 633 318.2 526.7Q318.2 421.5 350.8 345.3Q383.4 269 443 228Q502.7 186.9 583.6 186.9Z"/><path transform="translate(301.67 100) scale(0.056818 -0.056818)" d="M583.6 -24Q428.6 -24 311.1 45.4Q193.6 114.8 128.1 238.8Q62.6 362.8 62.6 526.7Q62.6 691.2 128.1 815.7Q193.6 940.2 311.1 1010.1Q428.6 1080 583.6 1080Q739.6 1080 856.6 1010.1Q973.6 940.2 1039.1 815.7Q1104.6 691.2 1104.6 526.7Q1104.6 362.8 1039.1 238.8Q973.6 114.8 856.6 45.4Q739.6 -24 583.6 -24ZM583.6 186.9Q664.9 186.9 724.4 228Q783.8 269 816.4 345.6Q849 422.1 849 526.7Q849 633 816.4 709.3Q783.8 785.7 724.4 827.4Q664.9 869.1 583.6 869.1Q503.3 869.1 443.3 827.7Q383.4 786.3 350.8 709.6Q318.2 633 318.2 526.7Q318.2 421.5 350.8 345.3Q383.4 269 443 228Q502.7 186.9 583.6 186.9Z"/></g></g>
+  <text x="200.52" y="157.89" fill="#5C5C5C" font-family="'Segoe UI Variable Text', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18">Windows Installer packages from TypeScript</text></symbol></svg>
+<header class="top"><div class="wrap">
+<a class="logo" href="https://www.cocotone.jp/" aria-label="株式会社COCOTONE"><svg viewBox="0 0 182 26" aria-hidden="true"><use href="#cctn-logo"/></svg></a>
+<a class="prod" href="https://cocotone.github.io/kompou/" aria-label="kompou の公式サイト"><svg viewBox="0 0 635 171" aria-hidden="true"><use href="#kompou-logo"/></svg></a><span class="doclabel">サンプル</span>
+<nav aria-label="資料の切り替え"><a href="../../README.html">一覧</a><a href="../README.html">概要</a><a href="../example/README.html" aria-current="page">サンプル</a><a href="../sales/one-pager.md">営業資料</a></nav>
+</div></header>
+<main>
+<div class="hero">
+<div class="orbs" aria-hidden="true"><i style="width:760px;height:760px;right:-220px;top:-260px"></i><i class="w" style="width:200px;height:200px;right:43%;top:56%"></i><i style="width:420px;height:420px;left:-180px;bottom:-200px"></i></div>
+<div class="wrap">
+<div class="cols">
+<div>
+<div class="kicker">サンプルと手順 ／ Tauri アプリを Mac だけで MSI 付きリリース</div>
+<h1><span>Tauri アプリを</span><span> Mac だけで MSI 付きリリース</span></h1>
+
+<div class="btns"><a class="btn primary" href="#手順">手順を見る</a><a class="btn" href="../README.html">ユースケースの概要</a></div>
+</div>
+<aside class="record" aria-label="作れるもの">
+<div class="head"><div><div class="en">Output</div><div class="title">作れるもの</div></div><div class="seal"><b>作成<br>成功</b><small>BUILD OK</small></div></div>
+<dl><dt>実行</dt><dd><code>./build.sh</code></dd><dt>成果物</dt><dd><div class="files">memo.msi<span>2.5 MB</span></div><div class="files">memo.pkg<span>3.9 MB</span></div><div class="files">memo.dmg<span>3.9 MB</span></div></dd></dl>
+</aside>
+</div>
+<nav class="chips" aria-label="この資料の内容"><a href="#このサンプルで確かめられること"><b>01</b>このサンプルで確かめられること</a><a href="#必要なもの"><b>02</b>必要なもの</a><a href="#手順"><b>03</b>手順</a><a href="#つまずいた点"><b>04</b>つまずいた点</a><a href="#確認方法"><b>05</b>確認方法</a></nav>
+</div>
+</div>
+<section id="このサンプルで確かめられること" class="band">
+<div class="wrap">
+<div class="head2"><div class="num"><b>01</b>Overview</div><h2><span>このサンプルで確かめられること</span></h2></div>
+<div class="body">
+<ul><li>Tauri 2 のアプリを、Mac で Windows 向けにビルドできること</li><li>Tauri 自身の MSI 作成（Windows 専用）の代わりに、kompou で MSI を作れること</li></ul>
+<figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：サンプルの中で起きること">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 425" width="1000" height="425" role="img" aria-label="サンプルの中で起きること">
+<title>サンプルの中で起きること</title>
+<desc>入力：src-tauri/、ui/、installer.ts。工程：Windows 版を作る → Mac 版を作る → インストーラを作る。成果物：memo.msi、memo.pkg、memo.dmg。検査：Memo.exe と Memo.app が、決めた場所に入っている、Mac 版が、Intel と Apple シリコンの両方に対応している</desc>
+<rect width="1000" height="425" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">サンプルの中で起きること</text>
+<path d="M284.1 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<text x="28" y="74" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1a47b8">入力</text>
+<text x="320" y="74" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1a47b8">build.sh が行うこと</text>
+<text x="696" y="74" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1a47b8">出来上がるもの</text>
+<rect x="28" y="90" width="246" height="58" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<text x="42" y="113.5" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="600" fill="#14398f">src-tauri/</text>
+<text x="42" y="132.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">アプリの本体（Rust）</text>
+<rect x="28" y="158" width="246" height="58" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<text x="42" y="181.5" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="600" fill="#14398f">ui/</text>
+<text x="42" y="200.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">アプリの画面（HTML）</text>
+<rect x="28" y="226" width="246" height="58" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<text x="42" y="249.5" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="600" fill="#14398f">installer.ts</text>
+<text x="42" y="268.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">両 OS 共通の定義</text>
+<rect x="320" y="90" width="330" height="63.5" fill="#14398f"/>
+<text x="348" y="127" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="15" font-weight="600" fill="#9db5f2" text-anchor="middle">01</text>
+<text x="378" y="116.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">Windows 版を作る</text>
+<text x="378" y="135.9" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12" font-weight="500" fill="#d9e2fa">cargo tauri build --no-bundle</text>
+<path d="M348 153.5 L348 161.5" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="348,167.5 351.5,160.3 344.5,160.3" fill="#3361d8"/>
+<rect x="320" y="167.5" width="330" height="63.5" fill="#14398f"/>
+<text x="348" y="204.5" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="15" font-weight="600" fill="#9db5f2" text-anchor="middle">02</text>
+<text x="378" y="194.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">Mac 版を作る</text>
+<text x="378" y="213.4" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12" font-weight="500" fill="#d9e2fa">cargo tauri build --bundles app</text>
+<path d="M348 231.1 L348 239.1" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="348,245.1 351.5,237.8 344.5,237.8" fill="#3361d8"/>
+<rect x="320" y="245.1" width="330" height="63.5" fill="#14398f"/>
+<text x="348" y="282" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="15" font-weight="600" fill="#9db5f2" text-anchor="middle">03</text>
+<text x="378" y="271.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">インストーラを作る</text>
+<text x="378" y="290.9" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12" font-weight="500" fill="#d9e2fa">kompou build</text>
+<rect x="696" y="90" width="276" height="58" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<rect x="696" y="90" width="4" height="58" fill="#1a47b8"/>
+<text x="710" y="113.5" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="600" fill="#14398f">memo.msi</text>
+<text x="710" y="132.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">Windows 用</text>
+<rect x="696" y="158" width="276" height="58" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<rect x="696" y="158" width="4" height="58" fill="#1a47b8"/>
+<text x="710" y="181.5" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="600" fill="#14398f">memo.pkg</text>
+<text x="710" y="200.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">Mac 用</text>
+<rect x="696" y="226" width="276" height="58" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<rect x="696" y="226" width="4" height="58" fill="#1a47b8"/>
+<text x="710" y="249.5" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="600" fill="#14398f">memo.dmg</text>
+<text x="710" y="268.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">Mac 用のディスクイメージ</text>
+<path d="M280 124 L308 124" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="314,124 306.8,120.5 306.8,127.5" fill="#3361d8"/>
+<path d="M650 280.6 L673 280.6 L673 255.9 L686 255.9" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="692,255.9 684.8,252.4 684.8,259.4" fill="#3361d8"/>
+<rect x="28" y="330.6" width="944" height="74.3" fill="#ffffff" stroke="#5f84e6" stroke-width="1"/>
+<circle cx="64" cy="367.7" r="20" fill="#ffffff" stroke="#c9d6f7"/><svg x="52.4" y="356.1" width="23.2" height="23.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="11"/><path d="M29 29l11 11"/></g></svg>
+<text x="94" y="361.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1a47b8">自動で</text>
+<text x="94" y="381.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1a47b8">確かめること</text>
+<path d="M214 355.6 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="238" y="358.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">Memo.exe と Memo.app が、決めた場所に入っている</text>
+<path d="M214 380.7 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="238" y="383.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">Mac 版が、Intel と Apple シリコンの両方に対応している</text>
+</svg>
+</div></figure>
+</div>
+</div>
+</section>
+<section id="必要なもの">
+<div class="wrap">
+<div class="head2"><div class="num"><b>02</b>Requirements</div><h2><span>必要なもの</span></h2></div>
+<div class="body">
+<ul><li>macOS</li><li>kompou、<code>jq</code>（<a href="../../docs/setup.md">共通の準備</a>）</li><li>Rust、<code>cargo-xwin</code>、Tauri の CLI、LLVM（Windows 用のアイコンなどを埋め込む <code>llvm-rc</code> を使う）</li></ul>
+<pre class="term" tabindex="0"><code>rustup target add x86_64-pc-windows-msvc aarch64-apple-darwin x86_64-apple-darwin
+cargo install cargo-xwin tauri-cli --locked
+brew install llvm</code></pre>
+<p><code>cargo-xwin</code> は、Microsoft の CRT と Windows SDK をダウンロードします。Microsoft のライセンスを確認してから使ってください。</p>
+</div>
+</div>
+</section>
+<section id="手順" class="band">
+<div class="wrap">
+<div class="head2"><div class="num"><b>03</b>Steps</div><h2><span>手順</span></h2></div>
+<div class="body">
+<pre class="term" tabindex="0"><code>./build.sh</code></pre>
+<ol><li><code>cargo tauri build --runner cargo-xwin --no-bundle</code> で <code>Memo.exe</code> を作る</li><li>Intel と Apple シリコンの両方で動く <code>Memo.app</code> を作る</li><li>kompou で MSI / pkg / dmg にする</li></ol>
+</div>
+</div>
+</section>
+<section id="つまずいた点">
+<div class="wrap">
+<div class="head2"><div class="num"><b>04</b>Pitfalls</div><h2><span>つまずいた点</span></h2></div>
+<div class="body">
+<ul><li>Rust の <code>+crt-static</code> を自分で指定すると、Tauri 自身の設定とぶつかり、<code>undefined symbol: round</code> などでリンクに失敗します。Tauri に任せれば、追加の DLL がいらない exe になります。</li><li>別の <code>cargo-xwin</code> と同時に動かすと、準備中のファイルがぶつかって失敗することがあります。1 つずつ動かしてください。</li></ul>
+</div>
+</div>
+</section>
+<section id="確認方法" class="band">
+<div class="wrap">
+<div class="head2"><div class="num"><b>05</b>Check</div><h2><span>確認方法</span></h2></div>
+<div class="body">
+<p>この Mac で確かめたこと：</p>
+<ul><li><code>Memo.exe</code> と <code>Memo.app</code> が、MSI と pkg の決めた場所に入っている</li><li><code>Memo.exe</code> が必要とする DLL は、Windows に標準で入っているものだけ</li></ul>
+<p><strong>未検証：</strong> Windows の実機での起動。手順は <a href="../../docs/setup.md#実機での確認">実機での確認</a> のとおりです。Tauri のアプリは画面の表示に WebView2 を使います。Windows 11 には標準で入っていますが、入っていない端末では別に配る必要があります。このサンプルの MSI は WebView2 を入れません。</p>
+</div>
+</div>
+</section>
+<section class="more-sec"><div class="wrap">
+<div class="head2"><div class="num">More</div><h2>ほかのユースケース</h2></div>
+<div class="more"><a href="../../windows-release-from-mac/example/README.html"><div class="k">PREV</div><b>Mac 中心のチームが Windows 版を出す</b><span>Windows 機や VM なしで、MSI 付きの Windows 版を作れる</span></a><a href="../../rust-gui-release/example/README.html"><div class="k">NEXT</div><b>純 Rust の GUI アプリを両 OS に配る</b><span>インストーラ作成機能のない環境でも、両 OS 分を用意できる</span></a><a href="../../README.html"><div class="k">ALL</div><b>すべてのユースケース</b><span>14 件の一覧に戻る</span></a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div><p>画面と出力の例は、サンプルのものです。「要確認」は、根拠のある数字がまだない項目です。</p>
+<p>Windows は Microsoft グループの商標です。Mac と macOS は Apple Inc. の商標です。</p></div>
+<div class="corp"><a class="logo" href="https://www.cocotone.jp/" aria-label="株式会社COCOTONE"><svg viewBox="0 0 182 26" aria-hidden="true"><use href="#cctn-logo"/></svg></a><span>株式会社COCOTONE</span><small>© 2026 COCOTONE, Inc.</small></div>
+</div></footer>
+</body>
+</html>

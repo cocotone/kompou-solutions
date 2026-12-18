@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 397" width="1000" height="397" role="img" aria-label="証明書は、置くことと信頼させることを分ける">
+<title>証明書は、置くことと信頼させることを分ける</title>
+<desc>このインストーラが行うこと：VPN の設定、証明書のファイル、フォント、社内ツール。MDM などで行うこと：Windows、Mac。Mac では、スクリプトから無人で証明書を信頼させる方法を、Apple がサポートしていません。</desc>
+<rect width="1000" height="397" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">証明書は、置くことと信頼させることを分ける</text>
+<path d="M462.6 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="460" height="282.6" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="68" cy="104" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="54.7" y="90.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
+<text x="100" y="99.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="16" font-weight="700" fill="#14398f">このインストーラが行うこと</text>
+<text x="100" y="122.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">ファイルを置く</text>
+<rect x="44" y="138" width="428" height="59.5" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<text x="58" y="162.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#14398f">VPN の設定</text>
+<text x="58" y="181.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">決まったフォルダに置く</text>
+<rect x="44" y="205.5" width="428" height="59.5" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<text x="58" y="230.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#14398f">証明書のファイル</text>
+<text x="58" y="249.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">置くだけ。まだ信頼されない</text>
+<rect x="44" y="273.1" width="428" height="59.5" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<text x="58" y="297.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#14398f">フォント、社内ツール</text>
+<text x="58" y="316.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">すぐに使える状態にする</text>
+<rect x="512" y="66" width="460" height="282.6" fill="#14398f"/>
+<circle cx="552" cy="104" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="538.7" y="90.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7l14 5v11c0 9-6 15-14 18-8-3-14-9-14-18V12z"/><path d="M17 24l5 5 9-10"/></g></svg>
+<text x="584" y="99.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="16" font-weight="700" fill="#ffffff">MDM などで行うこと</text>
+<text x="584" y="122.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#d9e2fa">PC に信頼させる</text>
+<rect x="528" y="138" width="428" height="59.5" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<text x="542" y="162.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#14398f">Windows</text>
+<text x="542" y="181.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">グループポリシーか、MDM の証明書プロファイル</text>
+<rect x="528" y="205.5" width="428" height="59.5" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<text x="542" y="230.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#14398f">Mac</text>
+<text x="542" y="249.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">MDM の証明書プロファイル</text>
+<text x="28" y="376.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#3a4253">Mac では、スクリプトから無人で証明書を信頼させる方法を、Apple がサポートしていません。</text>
+</svg>

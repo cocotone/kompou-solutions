@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | 必要な環境 | Mac + Windows 環境 | Mac だけ |
 | 企業向けの MSI | Windows 環境で作る | Mac で作る |
-| 年間コスト | TODO（要確認）：Windows 環境の費用を調べる | TODO（要確認）：kompou の費用を確認する |
+| 年間コスト | TODO（要確認）：Windows 環境の費用を調べる | kompou は無料（MIT ライセンス）。TODO（要確認）：導入の作業にかかる費用を見積もる |
 
 ## 期待できる効果
 

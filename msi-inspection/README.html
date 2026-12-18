@@ -1,0 +1,566 @@
+<!doctype html>
+<!-- README.md から scripts/docs/build.mjs で生成。直接編集しない -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>届いた MSI を、入れる前に調べる | kompou solutions</title>
+<meta name="description" content="他社から届いた Windows 用インストーラが何をするのかを、インストールせずに一覧にできる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=Noto+Sans+JP:wght@500;700;900&amp;family=Orbitron:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+/* README.html のスタイル。
+   色、書体、余白、部品の形は、kompou の公式サイト（kompou-site の cocotone.css と「導入資料」）に合わせている。
+   角丸は使わず、細い罫線と柔らかい影でまとめる。色は kompou の青。ティールは COCOTONE のロゴだけに使う */
+:root{
+  --bg:#ffffff; --band:#f3f5fb; --card:#ffffff; --gray:#eceff8;
+  --blue:#1a47b8; --blue-deep:#14398f; --blue-mid:#3361d8; --blue-soft:#5f84e6; --blue-pale:#c9d6f7; --blue-wash:#e8eefd;
+  --corp:#096d7c;
+  --text:#1b1b1b; --sub:#3a4253; --faint:#5a6375; --line:#d5dcec; --edge:#e0e5f0;
+  --no:#a8433f; --no-wash:#f6e6e5;
+  --shadow:0 10px 30px rgba(20,57,143,.07);
+  --sans:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  --serif:"Inter","Helvetica Neue","Arial",sans-serif;
+  --tech:"Orbitron","Eurostile","Arial",sans-serif;
+  --mono:"Cascadia Mono","Cascadia Code",Consolas,"SFMono-Regular",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;font-weight:500;line-height:1.95;letter-spacing:.05em;font-feature-settings:"palt" 1}
+h1,h2,h3{font-weight:700;line-height:1.6;margin:0;letter-spacing:.1em;color:var(--blue)}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,.scroll:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+svg{display:block}
+code{font-family:var(--mono);font-size:.9em;letter-spacing:0;background:var(--blue-wash);color:var(--blue-deep);padding:.05em .4em;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px;position:relative}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ヘッダー */
+.top{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:rgba(255,255,255,.94)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding-top:18px;padding-bottom:18px}
+.logo{color:var(--corp);display:block;line-height:0}
+.logo svg{width:150px;height:auto}
+.prod{display:flex;align-items:center;padding-left:20px;border-left:1px solid var(--line);line-height:0}
+.prod svg{width:112px;height:auto}
+.doclabel{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--blue);border:1px solid var(--blue);padding:1px 9px;margin-left:-6px;white-space:nowrap}
+.top nav{margin-left:auto;display:flex;gap:26px;font-size:13.5px;font-weight:700;letter-spacing:.12em;color:var(--blue);white-space:nowrap}
+.top nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav a[aria-current]{border-bottom-color:var(--blue)}
+
+/* 背景の淡い円 */
+.orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.orbs i{position:absolute;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--gray) 0,transparent 68%);opacity:.7}
+.orbs i.w{background:var(--card);box-shadow:0 20px 60px rgba(20,57,143,.07);opacity:1}
+
+/* 表紙 */
+.hero{position:relative;padding:76px 0 84px}
+.hero .wrap{z-index:1}
+.hero .cols{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero .cols>*{min-width:0}
+.kicker{font-size:14px;color:var(--blue);letter-spacing:.14em;font-weight:700}
+.hero h1{font-size:clamp(25px,3.2vw,37px);margin-top:16px;line-height:1.6}
+.hero h1 span,.head2 h2 span{display:inline-block}
+.lead{margin-top:20px;color:var(--sub);max-width:34em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;text-decoration:none;font-size:14px;letter-spacing:.12em;padding:13px 28px;border:1px solid var(--blue);color:var(--blue);background:#fff;transition:background .2s,color .2s}
+.btn.primary{background:var(--blue);color:#fff}
+.btn:hover,.btn.primary:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+
+/* 作成の記録 */
+.record{position:relative;background:var(--card);padding:32px 32px 24px;box-shadow:var(--shadow);border:1px solid var(--edge)}
+.record::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--blue)}
+.record .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.record .title{font-size:18px;font-weight:700;letter-spacing:.16em;color:var(--blue)}
+.record .en{font-family:var(--serif);font-weight:600;font-size:16px;color:var(--blue);letter-spacing:.04em}
+.seal{flex:none;width:84px;height:84px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);display:grid;place-content:center;text-align:center;transform:rotate(-8deg);position:relative}
+.seal::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid var(--blue-soft);opacity:.7}
+.seal b{font-size:15px;letter-spacing:.12em;line-height:1.3;display:block}
+.seal small{font-family:var(--tech);font-weight:600;font-size:8.5px;letter-spacing:.12em;display:block;line-height:1.6}
+.record dl{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;font-size:14.5px;line-height:1.75}
+.record dt,.record dd{margin:0;padding:10px 0;border-top:1px solid var(--line);min-width:0}
+.record dt{color:var(--faint);padding-right:24px;white-space:nowrap}
+.record dd{font-weight:700}
+.record dd small{display:block;font-weight:500;color:var(--faint);font-size:12.5px;line-height:1.7}
+.record dd.yet{color:var(--no)}
+.record .files{font-family:var(--mono);font-size:12.5px;letter-spacing:0;font-weight:600;overflow-wrap:anywhere;color:var(--blue-deep)}
+.record .files span{color:var(--faint);font-weight:500;margin-left:8px;white-space:nowrap}
+
+/* この資料の内容 */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:52px}
+.chips a{font-size:13px;font-weight:700;letter-spacing:.08em;line-height:1.7;color:var(--blue);text-decoration:none;border:1px solid var(--blue);padding:6px 16px;background:#fff;transition:background .2s,color .2s}
+.chips a b{font-family:var(--tech);font-size:10.5px;letter-spacing:.16em;margin-right:8px;font-weight:600}
+.chips a:hover{background:var(--blue);color:#fff}
+
+/* 章 */
+section{position:relative;padding:84px 0;overflow:hidden}
+.band{background:var(--band)}
+.head2{margin-bottom:40px}
+.num{display:flex;align-items:flex-end;gap:18px;font-family:var(--serif);font-weight:600;color:var(--blue);font-size:clamp(32px,4vw,46px);line-height:1;letter-spacing:-.005em;margin:0 calc(50% - 50vw) 26px 0}
+.num b{font-family:var(--tech);font-weight:700;font-size:13px;letter-spacing:.2em;padding-bottom:.5em}
+.num::after{content:"";flex:1;height:1px;background:var(--blue-soft);margin-bottom:.16em;min-width:40px}
+.head2 h2{font-size:clamp(21px,2.6vw,28px)}
+
+/* 本文 */
+.body>*{margin-top:0}
+.body>*+*{margin-top:26px}
+.body>p,.body>ul,.body>ol{max-width:46em;color:var(--sub)}
+.body strong{color:var(--blue-deep);font-weight:700}
+.body a{color:var(--blue);text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--blue-soft)}
+.body a:hover{color:var(--blue-deep);text-decoration-color:currentColor}
+.body h3{font-size:19px;padding-left:16px;border-left:3px solid var(--blue)}
+.body *+h3{margin-top:52px}
+.body ul,.body ol{list-style:none;margin-bottom:0;padding:0;display:grid;gap:12px}
+.body ul>li{padding-left:24px;position:relative}
+.body ul>li::before{content:"";position:absolute;left:0;top:.95em;width:12px;height:1px;background:var(--blue)}
+.body ol{counter-reset:n}
+.body ol>li{counter-increment:n;padding-left:44px;position:relative}
+.body ol>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--tech);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--blue)}
+.todo{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.08em;color:var(--no);background:var(--no-wash);padding:1px 8px;margin-right:8px;white-space:nowrap}
+.todo.in{margin-right:4px}
+.notice{position:relative;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:26px 30px;color:var(--sub);font-size:15px}
+.notice::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue)}
+.notice>*+*{margin-top:12px}
+.term{margin-bottom:0;padding:18px 22px;background:var(--card);border:1px solid var(--edge);border-left:2px solid var(--blue);font-family:var(--mono);font-size:13px;line-height:1.8;letter-spacing:0;color:var(--text);white-space:pre;overflow-x:auto;font-feature-settings:normal}
+section:not(.band) .term{background:var(--band)}
+.term code{background:none;color:inherit;padding:0;font-size:inherit;overflow-wrap:normal}
+
+/* 表 */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.8}
+th{background:var(--blue-deep);color:#fff;font-size:13px;font-weight:700;letter-spacing:.1em;text-align:left;padding:11px 20px;white-space:nowrap}
+td{padding:15px 20px;border-top:1px solid var(--line);vertical-align:top;color:var(--sub)}
+td:first-child{font-weight:700;color:var(--blue-deep)}
+th.hi{background:var(--blue)}
+td.hi{background:#f6f8fe;color:var(--text)}
+.r{text-align:right}
+td code{white-space:normal}
+
+/* 図 */
+.fig{margin:0;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:20px 16px 18px}
+.body>*+.fig{margin-top:40px}
+.body>.fig+*{margin-top:40px}
+.fig svg{width:100%;min-width:820px;height:auto}
+.hint{display:none;font-size:12.5px;color:var(--faint);letter-spacing:.04em;margin:0 0 8px}
+
+/* ほかのユースケース */
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.more a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:22px 24px 20px;position:relative;transition:box-shadow .3s}
+.more a:hover{box-shadow:0 18px 44px rgba(20,57,143,.13)}
+.more a::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--blue)}
+.more .k{font-family:var(--tech);font-weight:600;font-size:11.5px;letter-spacing:.18em;color:var(--blue)}
+.more b{display:block;margin-top:4px;font-size:16px;color:var(--blue);letter-spacing:.06em;line-height:1.6}
+.more span{display:block;margin-top:6px;font-size:13px;color:var(--sub);line-height:1.7}
+
+footer{background:var(--band);color:var(--blue);font-size:13px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:40px;padding-bottom:44px}
+footer p{max-width:600px;color:var(--faint);line-height:1.9}
+footer p+p{margin-top:8px}
+footer .corp{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right;color:var(--corp);letter-spacing:.1em}
+footer .corp .logo svg{width:130px}
+footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em}
+
+@media (max-width:980px){.hero .cols{grid-template-columns:1fr;gap:44px}}
+@media (max-width:900px){.hint{display:block}.doclabel{display:none}.more{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .top{position:static}
+  .top .wrap{flex-wrap:wrap;gap:12px 16px;padding-top:14px;padding-bottom:12px}
+  .top nav{margin-left:0;width:100%;gap:22px;overflow-x:auto}
+  .logo svg{width:126px}.prod{padding-left:16px}.prod svg{width:98px}
+  html{scroll-padding-top:16px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hero{padding:48px 0 56px}
+  section{padding:60px 0}
+  .record{padding:26px 18px 18px}
+  .notice{padding:20px 20px}
+  .fig{padding:14px 12px 12px}
+  /* 表は、1 行を 1 つのまとまりにして縦に並べる */
+  .tbl table,.tbl tbody,.tbl tr,.tbl td{display:block}
+  .tbl thead{display:none}
+  .tbl tr{padding:14px 18px;border-top:1px solid var(--line)}
+  .tbl tr:first-child{border-top:0}
+  .tbl td{padding:3px 0;border:0;text-align:left;background:none}
+  .tbl td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--blue);margin-top:4px}
+  footer .corp{align-items:flex-start;text-align:left}
+}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top{position:static}
+  .top nav,.btns,.chips,.orbs,.hint,.more-sec{display:none}
+  .hero{padding:24px 0}section{padding:28px 0}
+  .fig,.tbl,.record,.notice{break-inside:avoid;box-shadow:none}
+  .fig svg{min-width:0}
+  .head2{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+    <linearGradient id="l-body" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(-15 .5 .5)">
+    <stop offset="0" stop-color="#4A74E4"/><stop offset="1" stop-color="#3361D8"/>
+    </linearGradient>
+    <linearGradient id="l-lid" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(-15 .5 .5)">
+    <stop offset="0" stop-color="#5F84E6"/><stop offset="1" stop-color="#4A74E4"/>
+    </linearGradient>
+    <linearGradient id="l-tape" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E8EEFD"/><stop offset="1" stop-color="#C9D6F7"/>
+    </linearGradient>
+    <filter id="l-shadow" x="-10%" y="-20%" width="120%" height="160%">
+    <feDropShadow dx="0" dy="0.5" stdDeviation="0.6" flood-color="#14398F" flood-opacity="0.45"/>
+    </filter>
+    <filter id="l-ground" x="-20%" y="-20%" width="140%" height="160%">
+    <feDropShadow dx="0" dy="0.75" stdDeviation="0.75" flood-color="#000" flood-opacity="0.22"/>
+    </filter>
+  </defs><symbol id="cctn-logo" viewBox="0 0 182 26" fill="currentColor"><g transform="translate(0.252 0.24)"><g transform="translate(0 0)"><path d="M106.34,14.071a2.879,2.879,0,0,1-3.031,2.821H99.73a2.877,2.877,0,0,1-3.03-2.821V9.76a2.878,2.878,0,0,1,3.03-2.821h3.578A2.879,2.879,0,0,1,106.34,9.76Zm-3.031-9.885H99.73c-3.948,0-6.542,2.3-6.542,5.128v5.2c0,2.827,2.594,5.128,6.542,5.128h3.578c3.948,0,6.542-2.3,6.542-5.128v-5.2c0-2.827-2.594-5.128-6.542-5.128" transform="translate(32.925 1.365)" /><path d="M79.174,14.071a2.879,2.879,0,0,1-3.031,2.821H72.564a2.877,2.877,0,0,1-3.03-2.821V9.76a2.878,2.878,0,0,1,3.03-2.821h3.578A2.879,2.879,0,0,1,79.174,9.76ZM76.142,4.186H72.564c-3.948,0-6.542,2.3-6.542,5.128v5.2c0,2.827,2.594,5.128,6.542,5.128h3.578c3.948,0,6.542-2.3,6.542-5.128v-5.2c0-2.827-2.594-5.128-6.542-5.128" transform="translate(23.327 1.365)" /><path d="M129.5,7.012h8.809V4.259H129.5c-3.948,0-6.542,2.3-6.542,5.13v5.006c0,2.829,2.594,5.13,6.542,5.13h8.809V16.771H129.5a2.879,2.879,0,0,1-3.031-2.821v-.683h11.783V10.515H126.466V9.833A2.879,2.879,0,0,1,129.5,7.012" transform="translate(43.442 1.389)" /><path d="M53.238,9.388V14.4c0,2.827,2.594,5.128,6.542,5.128h7.886V16.646H59.907a2.879,2.879,0,0,1-3.03-2.821V9.959a2.879,2.879,0,0,1,3.03-2.821h7.759V4.26H59.78c-3.948,0-6.542,2.3-6.542,5.128" transform="translate(18.81 1.389)" /><path d="M51.861,14.071a2.879,2.879,0,0,1-3.031,2.821H45.252a2.878,2.878,0,0,1-3.031-2.821V9.76a2.879,2.879,0,0,1,3.031-2.821h3.577A2.879,2.879,0,0,1,51.861,9.76ZM48.829,4.186H45.252c-3.949,0-6.543,2.3-6.543,5.128v5.2c0,2.827,2.594,5.128,6.543,5.128h3.577c3.948,0,6.542-2.3,6.542-5.128v-5.2c0-2.827-2.594-5.128-6.542-5.128" transform="translate(13.677 1.365)" /><path d="M25.925,9.388V14.4c0,2.827,2.594,5.128,6.542,5.128h7.886V16.646H32.594a2.879,2.879,0,0,1-3.03-2.821V9.959a2.879,2.879,0,0,1,3.03-2.821h7.759V4.26H32.467c-3.948,0-6.542,2.3-6.542,5.128" transform="translate(9.16 1.389)" /><path d="M121.5,16.491c0,.158-.322.217-.411.077L114.715,5.89a3.754,3.754,0,0,0-3.207-1.678c-2.738,0-3.6,1.04-3.6,2.985V19.476h3.512V7.323c0-.159.321-.219.41-.077l6.378,10.676a3.752,3.752,0,0,0,3.209,1.679c2.736,0,3.6-1.04,3.6-2.985V4.337H121.5Z" transform="translate(38.125 1.374)" /><path d="M79.627,7.19h6.384V19.444H89.65V7.19h6.385V4.312H79.627Z" transform="translate(28.134 1.406)" /><path d="M11.637,5.913A7.771,7.771,0,0,1,13.882.453H5.572A5.252,5.252,0,0,0,0,5.913a5.252,5.252,0,0,0,5.572,5.46h8.311a7.771,7.771,0,0,1-2.245-5.46" transform="translate(0 0.147)" /><path d="M16.875,8.861a2.8,2.8,0,1,1,2.86-2.8,2.831,2.831,0,0,1-2.86,2.8m0-8.861A6.123,6.123,0,0,0,10.69,6.061a6.186,6.186,0,0,0,12.369,0A6.123,6.123,0,0,0,16.875,0" transform="translate(3.777 0)" /><path d="M11.914,16.2a7.771,7.771,0,0,1-2.245,5.46H17.98a5.253,5.253,0,0,0,5.572-5.46,5.253,5.253,0,0,0-5.572-5.46H9.669a7.771,7.771,0,0,1,2.245,5.46" transform="translate(3.416 3.502)" /><path d="M6.281,13.543a2.8,2.8,0,1,1-2.86,2.8,2.831,2.831,0,0,1,2.86-2.8m0,8.861a6.061,6.061,0,1,0,0-12.12,6.061,6.061,0,1,0,0,12.12" transform="translate(0.034 3.354)" /></g></g></symbol><symbol id="kompou-logo" viewBox="0 0 635 171"><g transform="translate(-14.04 -27.26) scale(4.40833)">
+  <g filter="url(#l-ground)">
+  <rect x="6" y="15" width="36" height="27" rx="2" fill="url(#l-body)"/>
+  <path d="M21,15 H27 V23.5 L21,25 Z" fill="url(#l-tape)"/>
+  <rect x="29" y="31" width="9" height="7" rx="1" fill="#E8EEFD"/>
+  <rect x="31" y="33" width="5" height="1" rx="0.5" fill="#4A74E4"/>
+  <rect x="31" y="35" width="3" height="1" rx="0.5" fill="#4A74E4"/>
+  <g filter="url(#l-shadow)">
+  <rect x="5" y="8" width="38" height="10" rx="2" fill="url(#l-lid)"/>
+  <rect x="21" y="8" width="6" height="10" fill="url(#l-tape)"/>
+  </g>
+  </g>
+  </g>
+  <g transform="translate(199.52 6.28) scale(1)"><g fill="#1B1B1B"><path transform="translate(-7.02 100) scale(0.056818 -0.056818)" d="M312.1 349.3V682.2Q363.4 742.7 414.9 802.2Q466.3 861.8 517.9 921.5Q569.5 981.2 621.4 1041.1L1017.3 1490H1342.8L711.4 780H692ZM123.5 0V1490H388.5V1042.6V686V558.7V0ZM1045.2 0 565.8 705.2 726.2 908.4 1352.8 0Z"/><path transform="translate(133.89 100) scale(0.056818 -0.056818)" d="M111.6 0V1056H356.1V825.6H337.2Q366.1 909.8 416.8 965.7Q467.4 1021.6 533.9 1049.5Q600.3 1077.4 673.8 1077.4Q795.6 1077.4 883.9 1007.5Q972.2 937.5 991.8 825.6H959.3Q980.1 901 1030.6 957.6Q1081 1014.2 1153.9 1045.8Q1226.9 1077.4 1313.9 1077.4Q1413.9 1077.4 1494.1 1034Q1574.3 990.6 1620.9 905.9Q1667.6 821.3 1667.6 697V0H1414.8V661Q1414.8 765.3 1357.4 814.2Q1300 863.1 1219.3 863.1Q1155.7 863.1 1109.4 835.8Q1063.1 808.4 1037.8 760.1Q1012.4 711.8 1012.4 648.2V0H766.8V672.6Q766.8 759.3 713 811.2Q659.2 863.1 575.1 863.1Q518.5 863.1 470.4 836.4Q422.4 809.8 393.4 757.9Q364.4 706 364.4 630.3V0Z"/><path transform="translate(234.17 100) scale(0.056818 -0.056818)" d="M111.6 -418V1056H360.4V908.6H363.5Q396.4 965.1 445 1002.5Q493.6 1039.9 554.5 1058.7Q615.4 1077.4 683.4 1077.4Q819.6 1077.4 922.1 1008.1Q1024.6 938.7 1081.9 815Q1139.3 691.4 1139.3 528.7Q1139.3 364.6 1082.5 240.7Q1025.6 116.8 923 47.7Q820.4 -21.4 682 -21.4Q613.3 -21.4 554.1 -1.4Q494.9 18.6 447.5 58.6Q400.1 98.6 367.1 158.6H364.4V-418ZM622.5 189.5Q701.2 189.5 759.7 228.9Q818.2 268.4 851 344.1Q883.8 419.9 883.8 528.7Q883.8 638.2 851 713.6Q818.2 789 759.7 828.4Q701.2 867.8 622.5 867.8Q540.4 867.8 479 825.9Q417.6 783.9 384 707.8Q350.4 631.8 350.4 528.7Q350.4 426.3 384 349.9Q417.6 273.5 479 231.5Q540.4 189.5 622.5 189.5Z"/><path transform="translate(367.19 100) scale(0.056818 -0.056818)" d="M488.1 -21.4Q378.1 -21.4 292.9 26.5Q207.6 74.4 159.6 167.8Q111.6 261.1 111.6 396.4V1056H364.4V436.5Q364.4 320.4 420.5 260.2Q476.6 200.1 577.3 200.1Q643.5 200.1 695.7 227.1Q747.9 254.2 778 311.6Q808.2 369.1 808.2 458.9V1056H1061V0H812.5V268.6H862Q811 128 718.5 53.3Q626 -21.4 488.1 -21.4Z"/></g><g fill="#1A47B8"><path transform="translate(68.38 100) scale(0.056818 -0.056818)" d="M583.6 -24Q428.6 -24 311.1 45.4Q193.6 114.8 128.1 238.8Q62.6 362.8 62.6 526.7Q62.6 691.2 128.1 815.7Q193.6 940.2 311.1 1010.1Q428.6 1080 583.6 1080Q739.6 1080 856.6 1010.1Q973.6 940.2 1039.1 815.7Q1104.6 691.2 1104.6 526.7Q1104.6 362.8 1039.1 238.8Q973.6 114.8 856.6 45.4Q739.6 -24 583.6 -24ZM583.6 186.9Q664.9 186.9 724.4 228Q783.8 269 816.4 345.6Q849 422.1 849 526.7Q849 633 816.4 709.3Q783.8 785.7 724.4 827.4Q664.9 869.1 583.6 869.1Q503.3 869.1 443.3 827.7Q383.4 786.3 350.8 709.6Q318.2 633 318.2 526.7Q318.2 421.5 350.8 345.3Q383.4 269 443 228Q502.7 186.9 583.6 186.9Z"/><path transform="translate(301.67 100) scale(0.056818 -0.056818)" d="M583.6 -24Q428.6 -24 311.1 45.4Q193.6 114.8 128.1 238.8Q62.6 362.8 62.6 526.7Q62.6 691.2 128.1 815.7Q193.6 940.2 311.1 1010.1Q428.6 1080 583.6 1080Q739.6 1080 856.6 1010.1Q973.6 940.2 1039.1 815.7Q1104.6 691.2 1104.6 526.7Q1104.6 362.8 1039.1 238.8Q973.6 114.8 856.6 45.4Q739.6 -24 583.6 -24ZM583.6 186.9Q664.9 186.9 724.4 228Q783.8 269 816.4 345.6Q849 422.1 849 526.7Q849 633 816.4 709.3Q783.8 785.7 724.4 827.4Q664.9 869.1 583.6 869.1Q503.3 869.1 443.3 827.7Q383.4 786.3 350.8 709.6Q318.2 633 318.2 526.7Q318.2 421.5 350.8 345.3Q383.4 269 443 228Q502.7 186.9 583.6 186.9Z"/></g></g>
+  <text x="200.52" y="157.89" fill="#5C5C5C" font-family="'Segoe UI Variable Text', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18">Windows Installer packages from TypeScript</text></symbol></svg>
+<header class="top"><div class="wrap">
+<a class="logo" href="https://www.cocotone.jp/" aria-label="株式会社COCOTONE"><svg viewBox="0 0 182 26" aria-hidden="true"><use href="#cctn-logo"/></svg></a>
+<a class="prod" href="https://cocotone.github.io/kompou/" aria-label="kompou の公式サイト"><svg viewBox="0 0 635 171" aria-hidden="true"><use href="#kompou-logo"/></svg></a><span class="doclabel">ユースケース</span>
+<nav aria-label="資料の切り替え"><a href="../README.html">一覧</a><a href="./README.html" aria-current="page">概要</a><a href="./example/README.html">サンプル</a><a href="./sales/one-pager.md">営業資料</a></nav>
+</div></header>
+<main>
+<div class="hero">
+<div class="orbs" aria-hidden="true"><i style="width:760px;height:760px;right:-220px;top:-260px"></i><i class="w" style="width:200px;height:200px;right:43%;top:56%"></i><i style="width:420px;height:420px;left:-180px;bottom:-200px"></i></div>
+<div class="wrap">
+<div class="cols">
+<div>
+<div class="kicker">対象：IT 管理者（情シス）、セキュリティの担当者</div>
+<h1><span>届いた MSI を、</span><span>入れる前に調べる</span></h1>
+<p class="lead">他社から届いた Windows 用インストーラが何をするのかを、インストールせずに一覧にできる。</p>
+<div class="btns"><a class="btn primary" href="#kompou-での方法">解決のしかたを見る</a><a class="btn" href="./example/README.html">サンプルと手順</a></div>
+</div>
+<aside class="record" aria-label="作成の記録">
+<div class="head"><div><div class="en">Build Record</div><div class="title">作成の記録</div></div><div class="seal"><b>作成<br>成功</b><small>BUILD OK</small></div></div>
+<dl><dt>作った形式</dt><dd>MSI<small>Windows 用、計 2 個</small></dd><dt>作成の時間</dt><dd>1 つあたり 1 秒未満<small>インストーラの作成だけ。プログラムのビルドは含まない</small></dd><dt>環境</dt><dd>Mac 1 台<small>kompou 1.3.0（公開前）、2026-12-19</small></dd><dt>実機への導入</dt><dd class="yet">未検証<small>確認の手順はサンプルに用意</small></dd></dl>
+</aside>
+</div>
+<nav class="chips" aria-label="この資料の内容"><a href="#対象"><b>01</b>対象</a><a href="#課題"><b>02</b>課題</a><a href="#従来の方法とコスト"><b>03</b>従来の方法とコスト</a><a href="#kompou-での方法"><b>04</b>kompou での方法</a><a href="#効果"><b>05</b>効果</a><a href="#技術的な検証"><b>06</b>技術的な検証</a><a href="#関連資料"><b>07</b>関連資料</a></nav>
+</div>
+</div>
+<section id="対象" class="band">
+<div class="wrap">
+<div class="head2"><div class="num"><b>01</b>Who</div><h2><span>対象</span></h2></div>
+<div class="body">
+<ul><li><strong>誰が</strong>：IT 管理者（情シス）、セキュリティの担当者</li><li><strong>どんな状況で</strong>：社員の PC に配るソフトを、事前に審査している</li></ul>
+<figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：誰が調べ、誰が助かるか。特に恩恵が大きいのは、審査の担当者。">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 481" width="1000" height="481" role="img" aria-label="誰が調べ、誰が助かるか">
+<title>誰が調べ、誰が助かるか</title>
+<desc>ソフトの提供元：他社のメーカーは「質問が具体的になり、答えやすい」。情シス・セキュリティ：審査の担当者は「入れる前に、何が変わるかが分かる」、セキュリティの責任者は「毎回同じ形の報告書で判断できる」。社内：社員は「確認を経たソフトが届く」</desc>
+<rect width="1000" height="481" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">誰が調べ、誰が助かるか</text>
+<path d="M264.2 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="258.7" height="46" fill="#14398f"/>
+<text x="157.3" y="94.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">ソフトの提供元</text>
+<rect x="58" y="130" width="228.7" height="141.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<circle cx="96" cy="168" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="82.7" y="154.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M9 24h30M24 9c9 9 9 21 0 30M24 9c-9 9-9 21 0 30"/></g></svg>
+<text x="128" y="160.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">他社のメーカー</text>
+<text x="128" y="182.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">新しい版の MSI を渡す</text>
+<path d="M128 193.6 H274.7" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M128 207.6 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="148" y="212.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">質問が</text>
+<text x="148" y="232.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">具体的になり、</text>
+<text x="148" y="253" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">答えやすい</text>
+<path d="M40 168 H58" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<path d="M40 112 V168" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<rect x="370.7" y="66" width="258.7" height="46" fill="#14398f"/>
+<text x="500" y="94.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">情シス・セキュリティ</text>
+<rect x="400.7" y="130" width="228.7" height="140.3" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<rect x="400.7" y="130" width="4" height="140.3" fill="#1a47b8"/>
+<circle cx="438.7" cy="168" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="425.3" y="154.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="11"/><path d="M29 29l11 11"/></g></svg>
+<text x="470.7" y="160.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">審査の担当者</text>
+<text x="470.7" y="182.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">入れてよい</text>
+<text x="470.7" y="202.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">ソフトかを調べる</text>
+<path d="M470.7 213 H617.3" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M470.7 227 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="490.7" y="232" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">入れる前に、何が</text>
+<text x="490.7" y="252.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">変わるかが分かる</text>
+<path d="M382.7 168 H400.7" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<rect x="400.7" y="286.3" width="228.7" height="144.2" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<circle cx="438.7" cy="324.3" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="425.3" y="311" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7l14 5v11c0 9-6 15-14 18-8-3-14-9-14-18V12z"/><path d="M17 24l5 5 9-10"/></g></svg>
+<text x="470.7" y="316.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">セキュリティの</text>
+<text x="470.7" y="339.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">責任者</text>
+<text x="470.7" y="362.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">配ってよいかを決める</text>
+<path d="M470.7 373.2 H617.3" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M470.7 387.2 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="490.7" y="392.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">毎回同じ形の</text>
+<text x="490.7" y="412.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">報告書で判断できる</text>
+<path d="M382.7 324.3 H400.7" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<path d="M382.7 112 V324.3" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<rect x="713.3" y="66" width="258.7" height="46" fill="#14398f"/>
+<text x="842.7" y="94.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">社内</text>
+<rect x="743.3" y="130" width="228.7" height="120.9" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<circle cx="781.3" cy="168" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="768" y="154.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="17" r="6"/><path d="M7 38c0-8 5-12 11-12s11 4 11 12"/><path d="M30 12a6 6 0 0 1 0 11M33 27c5 1 8 5 8 11"/></g></svg>
+<text x="813.3" y="160.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">社員</text>
+<text x="813.3" y="182.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">配られたソフトを使う</text>
+<path d="M813.3 193.6 H960" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M813.3 207.6 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="833.3" y="212.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">確認を経た</text>
+<text x="833.3" y="232.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">ソフトが届く</text>
+<path d="M725.3 168 H743.3" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<path d="M725.3 112 V168" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<path d="M294.7 89 L356.7 89" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="362.7,89 355.5,85.5 355.5,92.5" fill="#3361d8"/>
+<text x="328.7" y="114.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">MSI を</text>
+<text x="328.7" y="133.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">渡す</text>
+<path d="M637.3 89 L699.3 89" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="705.3,89 698.1,85.5 698.1,92.5" fill="#3361d8"/>
+<text x="671.3" y="114.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">承認後に</text>
+<text x="671.3" y="133.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">配る</text>
+<path d="M28 458.5 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="48" y="461.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">得られること</text>
+<rect x="146" y="450.5" width="16" height="14" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<text x="170" y="461.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">特に恩恵が大きい人</text>
+</svg>
+</div></figure>
+</div>
+</div>
+</section>
+<section id="課題">
+<div class="wrap">
+<div class="head2"><div class="num"><b>02</b>Issue</div><h2><span>課題</span></h2></div>
+<div class="body">
+<p>インストーラを入れると、ファイルのほかに、自動起動の設定や常駐プログラムなどが加わることがあります。何が変わるかを知るために、検証用の Windows に実際に入れて調べる必要があります。新しい版が出るたびに、同じ確認を繰り返します。</p>
+</div>
+</div>
+</section>
+<section id="従来の方法とコスト" class="band">
+<div class="wrap">
+<div class="head2"><div class="num"><b>03</b>Before</div><h2><span>従来の方法とコスト</span></h2></div>
+<div class="body">
+<div class="tbl scroll" tabindex="0"><table>
+<thead><tr><th scope="col">項目</th><th scope="col">従来</th></tr></thead>
+<tbody>
+<tr><td>必要な環境</td><td data-l="従来">検証用の Windows</td></tr>
+<tr><td>金額</td><td data-l="従来"><span class="todo">要確認</span>検証用の PC か VM の費用</td></tr>
+<tr><td>工数</td><td data-l="従来"><span class="todo">要確認</span>1 件の審査にかかる時間と、年間の審査の件数</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</section>
+<section id="kompou-での方法">
+<div class="wrap">
+<div class="head2"><div class="num"><b>04</b>Solution</div><h2><span>kompou での方法</span></h2></div>
+<div class="body">
+<p>MSI を読み取り、入るファイル、レジストリ、常駐プログラム、インストール中に動くプログラムを報告書にします。前の版を渡すと、<strong>増えたものと変わったもの</strong>も出ます。Mac でも使えます。</p>
+<figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：新しい版を審査するときの、これまでとこれから。これまでは、版が上がるたびに、同じ確認を繰り返す。kompou を使うと、最初の確認が速くなり、詳しく見る点が分かる。">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 489" width="1000" height="489" role="img" aria-label="新しい版を審査するときの、これまでとこれから">
+<title>新しい版を審査するときの、これまでとこれから</title>
+<desc>これまで：MSI が届く → 検証用の PC に入れる → 変わった点を探す → 判断する。版が上がるたびに、同じ確認を繰り返す kompou を使うと：MSI が届く → 報告書を作る → 増えた点から調べる → 検証用の PC で確かめる → 判断する。最初の確認が速くなり、詳しく見る点が分かる</desc>
+<rect width="1000" height="489" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">新しい版を審査するときの、これまでとこれから</text>
+<path d="M482.4 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="944" height="181.2" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<text x="97" y="160.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#3a4253" text-anchor="middle">これまで</text>
+<circle cx="253.5" cy="112" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="238.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
+<text x="253.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f" text-anchor="middle">MSI が届く</text>
+<circle cx="458.5" cy="112" r="26" fill="#f6e6e5" stroke="#e0b9b7"/><svg x="443.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#a8433f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="32" height="22"/><path d="M24 9v22M8 20h32M17 39h14M24 31v8"/></g></svg>
+<text x="458.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#a8433f" text-anchor="middle">検証用の PC に入れる</text>
+<text x="458.5" y="182.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#a8433f" text-anchor="middle">入れてみるまで分からない</text>
+<path d="M289.5 112 L416.5 112" fill="none" stroke="#5f84e6" stroke-width="1.6" /><polygon points="422.5,112 415.3,108.5 415.3,115.5" fill="#5f84e6"/>
+<circle cx="663.5" cy="112" r="26" fill="#f6e6e5" stroke="#e0b9b7"/><svg x="648.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#a8433f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="11"/><path d="M29 29l11 11"/></g></svg>
+<text x="663.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#a8433f" text-anchor="middle">変わった点を探す</text>
+<text x="663.5" y="182.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#a8433f" text-anchor="middle">毎回、はじめから</text>
+<path d="M494.5 112 L621.5 112" fill="none" stroke="#5f84e6" stroke-width="1.6" /><polygon points="627.5,112 620.3,108.5 620.3,115.5" fill="#5f84e6"/>
+<circle cx="868.5" cy="112" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="853.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7l14 5v11c0 9-6 15-14 18-8-3-14-9-14-18V12z"/><path d="M17 24l5 5 9-10"/></g></svg>
+<text x="868.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f" text-anchor="middle">判断する</text>
+<path d="M699.5 112 L826.5 112" fill="none" stroke="#5f84e6" stroke-width="1.6" /><polygon points="832.5,112 825.3,108.5 825.3,115.5" fill="#5f84e6"/>
+<path d="M166 202.3 H956" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M166 218.3 l9 9 M175 218.3 l-9 9" fill="none" stroke="#a8433f" stroke-width="2" />
+<text x="192" y="226.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#a8433f">版が上がるたびに、同じ確認を繰り返す</text>
+<rect x="28" y="265.2" width="944" height="202.9" fill="#14398f"/>
+<text x="97" y="360.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">kompou</text>
+<text x="97" y="384.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">を使うと</text>
+<circle cx="233" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="217.9" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
+<text x="233" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">MSI が届く</text>
+<circle cx="397" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="381.9" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7h15l8 8v26H13z"/><path d="M28 7v8h8M19 24h11M19 31h11"/></g></svg>
+<text x="397" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">報告書を作る</text>
+<text x="397" y="381.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#d9e2fa" text-anchor="middle">インストールしない</text>
+<path d="M269 311.2 L355 311.2" fill="none" stroke="#9db5f2" stroke-width="1.6" /><polygon points="361,311.2 353.8,307.7 353.8,314.7" fill="#9db5f2"/>
+<circle cx="561" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="545.9" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="11"/><path d="M29 29l11 11"/></g></svg>
+<text x="561" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">増えた点から調べる</text>
+<text x="561" y="381.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#d9e2fa" text-anchor="middle">前の版との違い</text>
+<path d="M433 311.2 L519 311.2" fill="none" stroke="#9db5f2" stroke-width="1.6" /><polygon points="525,311.2 517.8,307.7 517.8,314.7" fill="#9db5f2"/>
+<circle cx="725" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="709.9" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="32" height="22"/><path d="M24 9v22M8 20h32M17 39h14M24 31v8"/></g></svg>
+<text x="725" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">検証用の PC</text>
+<text x="725" y="382" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">で確かめる</text>
+<text x="725" y="403.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#d9e2fa" text-anchor="middle">見る点を絞れる</text>
+<path d="M597 311.2 L683 311.2" fill="none" stroke="#9db5f2" stroke-width="1.6" /><polygon points="689,311.2 681.8,307.7 681.8,314.7" fill="#9db5f2"/>
+<circle cx="889" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="873.9" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7l14 5v11c0 9-6 15-14 18-8-3-14-9-14-18V12z"/><path d="M17 24l5 5 9-10"/></g></svg>
+<text x="889" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">判断する</text>
+<path d="M761 311.2 L847 311.2" fill="none" stroke="#9db5f2" stroke-width="1.6" /><polygon points="853,311.2 845.8,307.7 845.8,314.7" fill="#9db5f2"/>
+<path d="M166 423.2 H956" fill="none" stroke="#4a66ad" stroke-width="1" />
+<path d="M166 444.2 l4 4.5 l7.5 -9" fill="none" stroke="#9db5f2" stroke-width="2" />
+<text x="192" y="447.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">最初の確認が速くなり、詳しく見る点が分かる</text>
+</svg>
+</div></figure>
+<figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：届いてから判断するまで。審査の担当者が「MSI を受け取る」 → 手元の PCが「報告書を作る」 → 審査の担当者が「増えた点を見る」 → 提供元が「分からない点に答える」 → 審査の担当者が「検証機で確かめる」 → 審査の担当者が「配るかを決める」">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 481" width="1000" height="481" role="img" aria-label="届いてから判断するまで">
+<title>届いてから判断するまで</title>
+<desc>1. 審査の担当者：MSI を受け取る（前の版も用意する） 2. 手元の PC：報告書を作る（review.sh） 3. 審査の担当者：増えた点を見る（自動起動、常駐など） 4. 提供元：分からない点に答える（ポート番号など） 5. 審査の担当者：検証機で確かめる（ウイルス対策の確認も） 6. 審査の担当者：配るかを決める（報告書を記録に残す）</desc>
+<rect width="1000" height="481" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">届いてから判断するまで</text>
+<path d="M264.2 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="944" height="150" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="89" cy="127" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="76.2" y="114.2" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="11"/><path d="M29 29l11 11"/></g></svg>
+<text x="89" y="168" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">審査の担当者</text>
+<rect x="28" y="216" width="944" height="112" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="89" cy="257.9" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="76.2" y="245.2" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="11" width="28" height="19"/><path d="M5 36h38"/></g></svg>
+<text x="89" y="299" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">手元の PC</text>
+<rect x="28" y="327.9" width="944" height="132.1" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="89" cy="380" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="76.2" y="367.2" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M9 24h30M24 9c9 9 9 21 0 30M24 9c-9 9-9 21 0 30"/></g></svg>
+<text x="89" y="421" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">提供元</text>
+<path d="M272 141 L281 141 L281 271.9 L288 271.9" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="294,271.9 286.8,268.5 286.8,275.4" fill="#3361d8"/>
+<path d="M410 271.9 L419 271.9 L419 141 L426 141" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="432,141 424.8,137.5 424.8,144.5" fill="#3361d8"/>
+<path d="M548 141 L557 141 L557 394 L564 394" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="570,394 562.8,390.5 562.8,397.5" fill="#3361d8"/>
+<path d="M686 394 L695 394 L695 141 L702 141" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="708,141 700.8,137.5 700.8,144.5" fill="#3361d8"/>
+<path d="M824 141 L840 141" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="846,141 838.8,137.5 838.8,144.5" fill="#3361d8"/>
+<rect x="156" y="99" width="116" height="84" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="156" y="99" width="116" height="3" fill="#1a47b8"/>
+<text x="166" y="122.9" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">01</text>
+<text x="166" y="145" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">MSI を受け取る</text>
+<text x="166" y="165.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">前の版も用意する</text>
+<rect x="294" y="230" width="116" height="84" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="294" y="230" width="116" height="3" fill="#1a47b8"/>
+<text x="304" y="253.9" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">02</text>
+<text x="304" y="276" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">報告書を作る</text>
+<text x="304" y="296.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">review.sh</text>
+<rect x="432" y="90.1" width="116" height="101.8" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="432" y="90.1" width="116" height="3" fill="#1a47b8"/>
+<text x="442" y="114" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">03</text>
+<text x="442" y="136.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">増えた点を見る</text>
+<text x="442" y="156.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">自動起動、</text>
+<text x="442" y="174.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">常駐など</text>
+<rect x="570" y="341.9" width="116" height="104.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="570" y="341.9" width="116" height="3" fill="#1a47b8"/>
+<text x="580" y="365.9" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">04</text>
+<text x="580" y="388" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">分からない</text>
+<text x="580" y="408.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">点に答える</text>
+<text x="580" y="428.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">ポート番号など</text>
+<rect x="708" y="80" width="116" height="122" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="708" y="80" width="116" height="3" fill="#1a47b8"/>
+<text x="718" y="104" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">05</text>
+<text x="718" y="126" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">検証機で</text>
+<text x="718" y="146.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">確かめる</text>
+<text x="718" y="166.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">ウイルス</text>
+<text x="718" y="184.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">対策の確認も</text>
+<rect x="846" y="90.1" width="116" height="101.8" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="846" y="90.1" width="116" height="3" fill="#1a47b8"/>
+<text x="856" y="114" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">06</text>
+<text x="856" y="136.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">配るかを決める</text>
+<text x="856" y="156.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">報告書を</text>
+<text x="856" y="174.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">記録に残す</text>
+</svg>
+</div></figure>
+</div>
+</div>
+</section>
+<section id="効果" class="band">
+<div class="wrap">
+<div class="head2"><div class="num"><b>05</b>Benefit</div><h2><span>効果</span></h2></div>
+<div class="body">
+<div class="tbl scroll" tabindex="0"><table>
+<thead><tr><th scope="col">項目</th><th scope="col">従来</th><th scope="col" class="hi">kompou 導入後</th></tr></thead>
+<tbody>
+<tr><td>最初の確認</td><td data-l="従来">検証用の Windows に入れる</td><td class="hi" data-l="kompou 導入後">入れずに報告書で見る</td></tr>
+<tr><td>新しい版の確認</td><td data-l="従来">毎回すべて調べ直す</td><td class="hi" data-l="kompou 導入後">変わった点から調べる</td></tr>
+<tr><td>金額</td><td data-l="従来">上の表の「要確認」を調べて記入</td><td class="hi" data-l="kompou 導入後">kompou は無料（MIT ライセンス）。<span class="todo">要確認</span>導入の作業にかかる費用</td></tr>
+<tr><td>工数</td><td data-l="従来">上の表の「要確認」を調べて記入</td><td class="hi" data-l="kompou 導入後"><span class="todo">要確認</span>実際の審査で測る</td></tr>
+</tbody></table></div>
+<p><strong>安全だと保証するものではありません。</strong> 審査の最初の段階を速くし、詳しく調べる点を見つけるためのものです。ウイルス対策ソフトや検証用の Windows での確認は、引き続き必要です。</p>
+</div>
+</div>
+</section>
+<section id="技術的な検証">
+<div class="wrap">
+<div class="head2"><div class="num"><b>06</b>Evidence</div><h2><span>技術的な検証</span></h2></div>
+<div class="body">
+<p>設定を 3 つ増やした新しい版を用意し、報告書ですべてに気づけることを確かめました。ただし、ファイアウォールのポート番号とタスクの実行内容は、いまの kompou では表示されません。対象は MSI だけで、setup.exe は調べられません。</p>
+<ul><li>サンプルと手順：<a href="./example/README.html">example/</a></li><li>改善の提案：<a href="../docs/proposals.md#6-inspect-と-diff-で危険な設定の中身まで表示する">提案 6：危険な設定の中身まで表示する</a></li></ul>
+<figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：報告書で分かること、分からないこと">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 498" width="1000" height="498" role="img" aria-label="報告書で分かること、分からないこと">
+<title>報告書で分かること、分からないこと</title>
+<desc>置かれるファイル：いまの kompou で見えるかは場所と大きさが分かる、足りないときの確かめ方は-。自動起動などの設定：いまの kompou で見えるかは登録される場所と名前が分かる、足りないときの確かめ方は-。常駐するサービス：いまの kompou で見えるかは名前と、動かすアカウントが分かる、足りないときの確かめ方は-。ファイアウォール：いまの kompou で見えるかは処理があることだけ分かる、足りないときの確かめ方はポート番号を提供元に聞く。定期的に動くタスク：いまの kompou で見えるかは処理があることだけ分かる、足りないときの確かめ方は動かす内容を提供元に聞く。安全かどうか：いまの kompou で見えるかは分からない、足りないときの確かめ方はウイルス対策ソフトと検証機で確かめる</desc>
+<rect width="1000" height="498" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">報告書で分かること、分からないこと</text>
+<path d="M383.2 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="944" height="38" fill="#14398f"/>
+<text x="44" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">調べるもの</text>
+<text x="314" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">いまの kompou で見えるか</text>
+<text x="674" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">足りないときの確かめ方</text>
+<rect x="28" y="104" width="944" height="62" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="135" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="122.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7h15l8 8v26H13z"/><path d="M28 7v8h8M19 24h11M19 31h11"/></g></svg>
+<text x="96" y="139.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">置かれるファイル</text>
+<text x="340" y="139" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">場所と大きさが分かる</text>
+<path d="M314 135 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="674" y="139" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">-</text>
+<rect x="28" y="166" width="944" height="62" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="197" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="184.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="6"/><path d="M24 8v7M24 33v7M8 24h7M33 24h7M13 13l5 5M30 30l5 5M35 13l-5 5M18 30l-5 5"/></g></svg>
+<text x="96" y="201.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">自動起動などの設定</text>
+<text x="340" y="201" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">登録される場所と名前が分かる</text>
+<path d="M314 197 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="674" y="201" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">-</text>
+<rect x="28" y="228" width="944" height="62" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="259" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="246.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M24 14v10l7 5"/></g></svg>
+<text x="96" y="263.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">常駐するサービス</text>
+<text x="340" y="263" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">名前と、動かすアカウントが分かる</text>
+<path d="M314 259 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="674" y="263" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">-</text>
+<rect x="28" y="290" width="944" height="62" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="321" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="308.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M9 24h30M24 9c9 9 9 21 0 30M24 9c-9 9-9 21 0 30"/></g></svg>
+<text x="96" y="325.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">ファイアウォール</text>
+<text x="340" y="325" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">処理があることだけ分かる</text>
+<polygon points="320,314 327,327 313,327" fill="none" stroke="#9a6a00" stroke-width="1.8"/>
+<text x="674" y="325" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">ポート番号を提供元に聞く</text>
+<rect x="28" y="352" width="944" height="62" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="383" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="370.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M24 14v10l7 5"/></g></svg>
+<text x="96" y="387.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">定期的に動くタスク</text>
+<text x="340" y="387" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">処理があることだけ分かる</text>
+<polygon points="320,376 327,389 313,389" fill="none" stroke="#9a6a00" stroke-width="1.8"/>
+<text x="674" y="387" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">動かす内容を提供元に聞く</text>
+<rect x="28" y="414" width="944" height="62" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="445" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="432.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7l14 5v11c0 9-6 15-14 18-8-3-14-9-14-18V12z"/><path d="M17 24l5 5 9-10"/></g></svg>
+<text x="96" y="449.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">安全かどうか</text>
+<text x="340" y="449" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#a8433f">分からない</text>
+<path d="M314 441 l9 9 M323 441 l-9 9" fill="none" stroke="#a8433f" stroke-width="2" />
+<text x="674" y="449" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">ウイルス対策ソフトと検証機で確かめる</text>
+</svg>
+</div></figure>
+</div>
+</div>
+</section>
+<section id="関連資料" class="band">
+<div class="wrap">
+<div class="head2"><div class="num"><b>07</b>Related</div><h2><span>関連資料</span></h2></div>
+<div class="body">
+<ul><li>営業資料の元データ：<a href="./sales/one-pager.md">sales/one-pager.md</a></li></ul>
+</div>
+</div>
+</section>
+<section class="more-sec"><div class="wrap">
+<div class="head2"><div class="num">More</div><h2>ほかのユースケース</h2></div>
+<div class="more"><a href="../internal-tools-and-configs/README.html"><div class="k">PREV</div><b>社内ツールや設定を配る</b><span>VPN 設定や社内ツールを、1 つの定義から両 OS 向けに配れる</span></a><a href="../saas-agent-distribution/README.html"><div class="k">NEXT</div><b>エージェントを顧客に配布する</b><span>顧客ごとの設定を入れたインストーラを、まとめて作れる</span></a><a href="../README.html"><div class="k">ALL</div><b>すべてのユースケース</b><span>14 件の一覧に戻る</span></a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div><p>画面と出力の例は、サンプルのものです。「要確認」は、根拠のある数字がまだない項目です。</p>
+<p>Windows は Microsoft グループの商標です。Mac と macOS は Apple Inc. の商標です。</p></div>
+<div class="corp"><a class="logo" href="https://www.cocotone.jp/" aria-label="株式会社COCOTONE"><svg viewBox="0 0 182 26" aria-hidden="true"><use href="#cctn-logo"/></svg></a><span>株式会社COCOTONE</span><small>© 2026 COCOTONE, Inc.</small></div>
+</div></footer>
+</body>
+</html>

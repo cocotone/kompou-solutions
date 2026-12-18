@@ -5,6 +5,8 @@
 - 1 つの定義から、Windows 用の MSI と macOS 用の pkg / dmg を作れること
 - 実行ファイルのビルドがなくても、設定ファイルやスクリプトだけでインストーラを作れること
 
+![図：サンプルの中で起きること](./images/build.svg)
+
 ## 配るもの
 
 すべてダミーです。
@@ -15,6 +17,8 @@
 | ルート証明書 | `C:\ProgramData\Example Corp\certs` | `/Library/Application Support/Example Corp/certs` |
 | フォント | `C:\Windows\Fonts` | `/Library/Fonts` |
 | 社内ツール `it-check` | `C:\Program Files\Example Corp Tools` | `/usr/local/bin` |
+
+![図：同じ中身が、OS ごとの決まった場所に入る](./images/locations.svg)
 
 ## 必要なもの
 

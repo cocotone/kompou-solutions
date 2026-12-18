@@ -7,6 +7,8 @@
 
 プラグインは形だけのダミーで、音楽制作ソフト（DAW）では読み込めません。
 
+![図：サンプルの中で起きること](./images/build.svg)
+
 ## 入れる場所
 
 | 中身 | Windows | macOS |
@@ -15,6 +17,8 @@
 | CLAP | `C:\Program Files\Common Files\CLAP` | （このサンプルには含まない） |
 | Audio Unit | （macOS だけの形式） | `/Library/Audio/Plug-Ins/Components` |
 | プリセット | `C:\ProgramData\VST3 Presets\...` | `/Library/Audio/Presets/...` |
+
+![図：プラグインが入る場所](./images/locations.svg)
 
 ## 必要なもの
 

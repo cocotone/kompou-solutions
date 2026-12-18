@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | インストーラ作成の環境 | OS ごとに必要 | 1 種類 |
 | 1 分あたりの料金 | Windows $0.010、macOS $0.062 | Linux $0.006 |
-| 年間コスト | TODO（要確認）：CI の利用明細から、インストーラ作成だけに使った分数を調べる | TODO（要確認）：試算し、kompou の費用を加える |
+| 年間コスト | TODO（要確認）：CI の利用明細から、インストーラ作成だけに使った分数を調べる | kompou は無料（MIT ライセンス）。TODO（要確認）：計算式で試算する |
 
 料金の出典：[GitHub の公式の料金表](https://docs.github.com/en/billing/reference/actions-runner-pricing)（2026-12-19 に確認）
 

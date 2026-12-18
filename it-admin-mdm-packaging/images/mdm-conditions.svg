@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 511" width="1000" height="511" role="img" aria-label="どの方法で配るかの選び方">
+<title>どの方法で配るかの選び方</title>
+<desc>Windows の PC に配りますか はい：MSI を使う（Intune では「基幹業務アプリ」に登録する。Configuration Manager でも配れる）。Mac に、Intune から配りますか はい：pkg を使う。登録方法で条件が変わる（「基幹業務アプリ」は Apple の証明書での署名が必須。「アンマネージド PKG」は未署名でも登録できる）。Mac に、Jamf Pro から配りますか はい：先に条件を確かめる（要確認）（形式と署名の条件を、公式文書で確認できていない）。どれでもない場合：配布先の担当者に確かめる</desc>
+<rect width="1000" height="511" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">どの方法で配るかの選び方</text>
+<path d="M284.1 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="400" height="89.2" fill="#14398f"/>
+<text x="48" y="115" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Windows の PC に配りますか</text>
+<rect x="520" y="66" width="452" height="89.2" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<circle cx="556" cy="110.6" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="543.2" y="97.9" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="32" height="22"/><path d="M24 9v22M8 20h32M17 39h14M24 31v8"/></g></svg>
+<text x="590" y="93.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#14398f">MSI を使う</text>
+<text x="590" y="116" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">Intune では「基幹業務アプリ」に登録する。</text>
+<text x="590" y="135.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">Configuration Manager でも配れる</text>
+<path d="M432 110.6 L510 110.6" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="516,110.6 508.8,107.1 508.8,114.1" fill="#3361d8"/>
+<text x="474" y="100.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">はい</text>
+<path d="M88 157.2 L88 181.2" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="88,187.2 91.5,180 84.5,180" fill="#3361d8"/>
+<text x="102" y="175.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8">いいえ</text>
+<rect x="28" y="189.2" width="400" height="89.2" fill="#14398f"/>
+<text x="48" y="238.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Mac に、Intune から配りますか</text>
+<rect x="520" y="189.2" width="452" height="89.2" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<circle cx="556" cy="233.8" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="543.2" y="221.1" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="11" width="28" height="19"/><path d="M5 36h38"/></g></svg>
+<text x="590" y="216.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#14398f">pkg を使う。登録方法で条件が変わる</text>
+<text x="590" y="239.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">「基幹業務アプリ」は Apple の証明書での署名が必須。</text>
+<text x="590" y="258.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">「アンマネージド PKG」は未署名でも登録できる</text>
+<path d="M432 233.8 L510 233.8" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="516,233.8 508.8,230.4 508.8,237.3" fill="#3361d8"/>
+<text x="474" y="223.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">はい</text>
+<path d="M88 280.5 L88 304.5" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="88,310.5 91.5,303.2 84.5,303.2" fill="#3361d8"/>
+<text x="102" y="299" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8">いいえ</text>
+<rect x="28" y="312.5" width="400" height="72" fill="#14398f"/>
+<text x="48" y="352.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Mac に、Jamf Pro から配りますか</text>
+<rect x="520" y="312.5" width="452" height="72" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<circle cx="556" cy="348.5" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="543.2" y="335.7" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="11"/><path d="M29 29l11 11"/></g></svg>
+<text x="590" y="340.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#14398f">先に条件を確かめる（要確認）</text>
+<text x="590" y="362.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">形式と署名の条件を、公式文書で確認できていない</text>
+<path d="M432 348.5 L510 348.5" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="516,348.5 508.8,345 508.8,351.9" fill="#3361d8"/>
+<text x="474" y="338" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">はい</text>
+<path d="M88 386.5 L88 410.5" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="88,416.5 91.5,409.2 84.5,409.2" fill="#3361d8"/>
+<text x="102" y="405" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8">いいえ</text>
+<rect x="28" y="418.5" width="944" height="69.9" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="453.4" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.2" y="440.6" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h32v22H22l-8 7v-7H8z"/><path d="M15 18h18M15 24h11"/></g></svg>
+<text x="98" y="446.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#14398f">配布先の担当者に確かめる</text>
+<text x="98" y="468.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">必要な形式、署名の要否、アンインストールの方法を聞く</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 465" width="1000" height="465" role="img" aria-label="プラグインを作ってから使えるまで">
+<title>プラグインを作ってから使えるまで</title>
+<desc>1. 開発者：プラグインを作る（Windows と Mac で） 2. 開発者：1 か所に集める（署名もここで） 3. 作成用の PC 1 台：インストーラを作る（MSI、pkg、dmg） 4. 開発者：実際のソフトで確認（主要な制作ソフト） 5. 音楽を作る人：PC に入れる 6. 音楽を作る人：一覧に出てくる</desc>
+<rect width="1000" height="465" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">プラグインを作ってから使えるまで</text>
+<path d="M363.4 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="944" height="150" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="89" cy="127" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="76.2" y="114.2" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 15 8 24l9 9M31 15l9 9-9 9M27 11l-6 26"/></g></svg>
+<text x="89" y="168" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">開発者</text>
+<rect x="28" y="216" width="944" height="132.1" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="89" cy="268" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="76.2" y="255.3" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="11" width="28" height="19"/><path d="M5 36h38"/></g></svg>
+<text x="89" y="309.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">作成用の PC 1 台</text>
+<rect x="28" y="348.1" width="944" height="96" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="89" cy="382.1" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="76.2" y="369.3" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 36V12l20-4v24"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="32" r="5"/></g></svg>
+<text x="89" y="423.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">音楽を作る人</text>
+<path d="M272 141 L288 141" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="294,141 286.8,137.5 286.8,144.5" fill="#3361d8"/>
+<path d="M410 141 L419 141 L419 282 L426 282" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="432,282 424.8,278.5 424.8,285.5" fill="#3361d8"/>
+<path d="M548 282 L557 282 L557 141 L564 141" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="570,141 562.8,137.5 562.8,144.5" fill="#3361d8"/>
+<path d="M686 141 L695 141 L695 396.1 L702 396.1" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="708,396.1 700.8,392.6 700.8,399.6" fill="#3361d8"/>
+<path d="M824 396.1 L840 396.1" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="846,396.1 838.8,392.6 838.8,399.6" fill="#3361d8"/>
+<rect x="156" y="80" width="116" height="122" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="156" y="80" width="116" height="3" fill="#1a47b8"/>
+<text x="166" y="104" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">01</text>
+<text x="166" y="126" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">プラグインを</text>
+<text x="166" y="146.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">作る</text>
+<text x="166" y="166.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">Windows</text>
+<text x="166" y="184.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">と Mac で</text>
+<rect x="294" y="99" width="116" height="84" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="294" y="99" width="116" height="3" fill="#1a47b8"/>
+<text x="304" y="122.9" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">02</text>
+<text x="304" y="145" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">1 か所に集める</text>
+<text x="304" y="165.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">署名もここで</text>
+<rect x="432" y="230" width="116" height="104.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="432" y="230" width="116" height="3" fill="#1a47b8"/>
+<text x="442" y="253.9" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">03</text>
+<text x="442" y="276" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">インストーラを</text>
+<text x="442" y="296.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">作る</text>
+<text x="442" y="316.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">MSI、pkg、dmg</text>
+<rect x="570" y="88.9" width="116" height="104.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="570" y="88.9" width="116" height="3" fill="#1a47b8"/>
+<text x="580" y="112.9" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">04</text>
+<text x="580" y="135" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">実際の</text>
+<text x="580" y="155.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">ソフトで確認</text>
+<text x="580" y="175.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">主要な制作ソフト</text>
+<rect x="708" y="363" width="116" height="66.2" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="708" y="363" width="116" height="3" fill="#1a47b8"/>
+<text x="718" y="387" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">05</text>
+<text x="718" y="409" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">PC に入れる</text>
+<rect x="846" y="363" width="116" height="66.2" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="846" y="363" width="116" height="3" fill="#1a47b8"/>
+<text x="856" y="387" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">06</text>
+<text x="856" y="409" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">一覧に出てくる</text>
+</svg>

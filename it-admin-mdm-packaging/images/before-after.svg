@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 467" width="1000" height="467" role="img" aria-label="パッケージ作りの、これまでとこれから">
+<title>パッケージ作りの、これまでとこれから</title>
+<desc>これまで：アプリを受け取る → 別の OS の端末を用意 → パッケージを作る → MDM に登録。パッケージを作るためだけに、環境の用意や委託の手間がかかる kompou を使うと：アプリを受け取る → 会社の設定を添える → 普段の PC で作る → MDM に登録。普段の PC 1 台で、両 OS 分を社内で作れる</desc>
+<rect width="1000" height="467" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">パッケージ作りの、これまでとこれから</text>
+<path d="M403.1 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="944" height="181.2" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<text x="97" y="160.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#3a4253" text-anchor="middle">これまで</text>
+<circle cx="253.5" cy="112" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="238.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
+<text x="253.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f" text-anchor="middle">アプリを受け取る</text>
+<circle cx="458.5" cy="112" r="26" fill="#f6e6e5" stroke="#e0b9b7"/><svg x="443.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#a8433f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M14 14l20 20"/></g></svg>
+<text x="458.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#a8433f" text-anchor="middle">別の OS の端末を用意</text>
+<text x="458.5" y="182.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#a8433f" text-anchor="middle">端末か VM、または外部委託</text>
+<path d="M289.5 112 L416.5 112" fill="none" stroke="#5f84e6" stroke-width="1.6" /><polygon points="422.5,112 415.3,108.5 415.3,115.5" fill="#5f84e6"/>
+<circle cx="663.5" cy="112" r="26" fill="#f6e6e5" stroke="#e0b9b7"/><svg x="648.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#a8433f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
+<text x="663.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#a8433f" text-anchor="middle">パッケージを作る</text>
+<text x="663.5" y="182.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#a8433f" text-anchor="middle">OS ごとに別の道具</text>
+<path d="M494.5 112 L621.5 112" fill="none" stroke="#5f84e6" stroke-width="1.6" /><polygon points="627.5,112 620.3,108.5 620.3,115.5" fill="#5f84e6"/>
+<circle cx="868.5" cy="112" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="853.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 35a8 8 0 0 1 0-16 11 11 0 0 1 21 3 7 7 0 0 1-1 13z"/></g></svg>
+<text x="868.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f" text-anchor="middle">MDM に登録</text>
+<path d="M699.5 112 L826.5 112" fill="none" stroke="#5f84e6" stroke-width="1.6" /><polygon points="832.5,112 825.3,108.5 825.3,115.5" fill="#5f84e6"/>
+<path d="M166 202.3 H956" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M166 218.3 l9 9 M175 218.3 l-9 9" fill="none" stroke="#a8433f" stroke-width="2" />
+<text x="192" y="226.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#a8433f">パッケージを作るためだけに、環境の用意や委託の手間がかかる</text>
+<rect x="28" y="265.2" width="944" height="181.2" fill="#14398f"/>
+<text x="97" y="350" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">kompou</text>
+<text x="97" y="373.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">を使うと</text>
+<circle cx="253.5" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="238.4" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
+<text x="253.5" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">アプリを受け取る</text>
+<circle cx="458.5" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="443.4" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="6"/><path d="M24 8v7M24 33v7M8 24h7M33 24h7M13 13l5 5M30 30l5 5M35 13l-5 5M18 30l-5 5"/></g></svg>
+<text x="458.5" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">会社の設定を添える</text>
+<text x="458.5" y="381.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#d9e2fa" text-anchor="middle">設定ファイルを置く</text>
+<path d="M289.5 311.2 L416.5 311.2" fill="none" stroke="#9db5f2" stroke-width="1.6" /><polygon points="422.5,311.2 415.3,307.7 415.3,314.7" fill="#9db5f2"/>
+<circle cx="663.5" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="648.4" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="11" width="28" height="19"/><path d="M5 36h38"/></g></svg>
+<text x="663.5" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">普段の PC で作る</text>
+<text x="663.5" y="381.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#d9e2fa" text-anchor="middle">MSI と pkg を 1 つの定義から</text>
+<path d="M494.5 311.2 L621.5 311.2" fill="none" stroke="#9db5f2" stroke-width="1.6" /><polygon points="627.5,311.2 620.3,307.7 620.3,314.7" fill="#9db5f2"/>
+<circle cx="868.5" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="853.4" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 35a8 8 0 0 1 0-16 11 11 0 0 1 21 3 7 7 0 0 1-1 13z"/></g></svg>
+<text x="868.5" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">MDM に登録</text>
+<text x="868.5" y="381.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#d9e2fa" text-anchor="middle">値は自動で書き出す</text>
+<path d="M699.5 311.2 L826.5 311.2" fill="none" stroke="#9db5f2" stroke-width="1.6" /><polygon points="832.5,311.2 825.3,307.7 825.3,314.7" fill="#9db5f2"/>
+<path d="M166 401.5 H956" fill="none" stroke="#4a66ad" stroke-width="1" />
+<path d="M166 422.5 l4 4.5 l7.5 -9" fill="none" stroke="#9db5f2" stroke-width="2" />
+<text x="192" y="426.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">普段の PC 1 台で、両 OS 分を社内で作れる</text>
+</svg>

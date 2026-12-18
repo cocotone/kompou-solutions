@@ -5,6 +5,8 @@
 - egui で作った画面付きのアプリを、Mac で Windows 向けにもビルドできること
 - Tauri のインストーラ作成機能がなくても、MSI / pkg / dmg を作れること
 
+![図：サンプルの中で起きること](./images/build.svg)
+
 ## 必要なもの
 
 - macOS

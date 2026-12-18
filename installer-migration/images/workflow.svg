@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 467" width="1000" height="467" role="img" aria-label="移行を進める順番">
+<title>移行を進める順番</title>
+<desc>1. 担当者：いまの MSI を用意（配布中の本物の版） 2. 手元の PC：定義に変換する（kompou import） 3. 手元の PC：作り直して比べる（kompou diff） 4. 担当者：違いと警告を見る（1 件ずつ判断する） 5. 手元の PC：次の版を作る（更新できるかを検査） 6. 検証用の Windows：更新を試す（設定が残るか）</desc>
+<rect width="1000" height="467" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">移行を進める順番</text>
+<path d="M204.7 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="944" height="132.1" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="89" cy="118.1" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="76.2" y="105.3" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 15 8 24l9 9M31 15l9 9-9 9M27 11l-6 26"/></g></svg>
+<text x="89" y="159.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">担当者</text>
+<rect x="28" y="198.1" width="944" height="132.1" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="89" cy="250.2" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="76.2" y="237.4" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="11" width="28" height="19"/><path d="M5 36h38"/></g></svg>
+<text x="89" y="291.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">手元の PC</text>
+<rect x="28" y="330.3" width="944" height="116" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="89" cy="364.3" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="76.2" y="351.5" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="32" height="22"/><path d="M24 9v22M8 20h32M17 39h14M24 31v8"/></g></svg>
+<text x="89" y="405.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">検証用の</text>
+<text x="89" y="425.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">Windows</text>
+<path d="M272 132.1 L281 132.1 L281 264.2 L288 264.2" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="294,264.2 286.8,260.7 286.8,267.7" fill="#3361d8"/>
+<path d="M410 264.2 L426 264.2" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="432,264.2 424.8,260.7 424.8,267.7" fill="#3361d8"/>
+<path d="M548 264.2 L557 264.2 L557 132.1 L564 132.1" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="570,132.1 562.8,128.6 562.8,135.5" fill="#3361d8"/>
+<path d="M686 132.1 L695 132.1 L695 264.2 L702 264.2" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="708,264.2 700.8,260.7 700.8,267.7" fill="#3361d8"/>
+<path d="M824 264.2 L833 264.2 L833 388.3 L840 388.3" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="846,388.3 838.8,384.8 838.8,391.7" fill="#3361d8"/>
+<rect x="156" y="80" width="116" height="104.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="156" y="80" width="116" height="3" fill="#1a47b8"/>
+<text x="166" y="104" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">01</text>
+<text x="166" y="126" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">いまの MSI</text>
+<text x="166" y="146.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">を用意</text>
+<text x="166" y="166.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">配布中の本物の版</text>
+<rect x="294" y="222.2" width="116" height="84" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="294" y="222.2" width="116" height="3" fill="#1a47b8"/>
+<text x="304" y="246.2" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">02</text>
+<text x="304" y="268.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">定義に変換する</text>
+<text x="304" y="288.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">kompou import</text>
+<rect x="432" y="212.1" width="116" height="104.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="432" y="212.1" width="116" height="3" fill="#1a47b8"/>
+<text x="442" y="236.1" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">03</text>
+<text x="442" y="258.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">作り直して</text>
+<text x="442" y="278.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">比べる</text>
+<text x="442" y="298.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">kompou diff</text>
+<rect x="570" y="80" width="116" height="104.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="570" y="80" width="116" height="3" fill="#1a47b8"/>
+<text x="580" y="104" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">04</text>
+<text x="580" y="126" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">違いと</text>
+<text x="580" y="146.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">警告を見る</text>
+<text x="580" y="166.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">1 件ずつ判断する</text>
+<rect x="708" y="213.3" width="116" height="101.8" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="708" y="213.3" width="116" height="3" fill="#1a47b8"/>
+<text x="718" y="237.2" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">05</text>
+<text x="718" y="259.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">次の版を作る</text>
+<text x="718" y="279.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">更新できるかを</text>
+<text x="718" y="297.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">検査</text>
+<rect x="846" y="346.3" width="116" height="84" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="846" y="346.3" width="116" height="3" fill="#1a47b8"/>
+<text x="856" y="370.2" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">06</text>
+<text x="856" y="392.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">更新を試す</text>
+<text x="856" y="412.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">設定が残るか</text>
+</svg>

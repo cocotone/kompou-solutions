@@ -7,6 +7,8 @@
 - 前の版からアップグレードできる組み合わせかを、MSI を作るときに検査できること
 - インストーラの画面を、インストールせずに画像（SVG）で確かめられること
 
+![図：サンプルの中で起きること](./images/build.svg)
+
 ## 必要なもの
 
 - macOS または Linux（実行して確かめたのは macOS だけ）
@@ -33,6 +35,8 @@ cargo install cargo-xwin --locked
 3. 版番号を 1.1.0 にした MSI を、`--baseline` で 1.0.0 と比べながら作る
 
 インストーラの中身は [installer.ts](./installer.ts) に書いてあります。`greet.exe` を `C:\Program Files\Greet CLI` に置き、そのフォルダを PATH に追加します。
+
+![図：前の版から更新できるかを、作るときに確かめる](./images/upgrade-check.svg)
 
 ## 確認方法
 

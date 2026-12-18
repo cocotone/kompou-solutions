@@ -1,7 +1,7 @@
 # kompou solutions
 
 kompou は、**どの OS からでも Windows（MSI）と macOS（pkg）のネイティブインストーラを作れる**ツールです。
-このリポジトリは、kompou で解決できる課題をユースケースごとにまとめたものです。
+このリポジトリは、kompou で解決できる課題をユースケースごとにまとめたものです。kompou は無料で使えます（MIT ライセンスのオープンソース）。
 
 > **いまの状況（2026-12-19）**
 >
@@ -11,6 +11,10 @@ kompou は、**どの OS からでも Windows（MSI）と macOS（pkg）のネ�
 > - 金額や工数の `TODO（要確認）` は、根拠のある数字がないものです。何を調べれば埋まるかを書いてあります。
 
 ## ユースケース一覧
+
+![図：kompou が引き受けるところ。配りたいものを 1 つの定義にまとめると、1 台の PC で両 OS のインストーラができる](./images/overview.svg)
+
+![図：立場ごとの、役に立つユースケース。企業の情シス、ソフトの提供企業、個人・小規模チームの 3 つに分けている](./images/who.svg)
 
 ### 企業の IT 管理者（情シス）向け
 
@@ -43,7 +47,7 @@ kompou は、**どの OS からでも Windows（MSI）と macOS（pkg）のネ�
 
 ## 読み方
 
-- **導入を検討している方（営業・調達・管理職）**：各ユースケースの `README.md` だけ読めば、課題・効果・コストの違いが分かります。お客様向けの資料は `sales/` にあります。
+- **導入を検討している方（営業・調達・管理職）**：各ユースケースの `README.md` だけ読めば、課題・効果・コストの違いが分かります。お客様向けの資料は `sales/` にあります。ブラウザで読むときは、`README.md` の隣の `README.html` を開いてください（内容は同じです）。
 - **技術的に検証したい方（エンジニア）**：各ユースケースの `example/` に、実際にビルドできるサンプルがあります。先に [docs/setup.md](./docs/setup.md) を読んでください。
 
 | 文書 | 内容 |
@@ -57,12 +61,14 @@ kompou は、**どの OS からでも Windows（MSI）と macOS（pkg）のネ�
 
 ```
 kompou-solutions/
-├── README.md                  # この一覧
+├── README.md                  # この一覧（README.html はブラウザ用で、内容は同じ）
 ├── docs/                      # 調査結果、検証の記録、提案、準備の手順
 ├── scripts/build-all          # 全サンプルをまとめてビルドする
+├── scripts/docs/              # 図（SVG）と README.html を作る
 ├── templates/usecase/         # 新しいユースケースを追加するときのひな形
 └── <ユースケース名>/
-    ├── README.md              # 要約：課題 → 解決 → 効果
+    ├── README.md / .html      # 要約：課題 → 解決 → 効果
+    ├── images/                # README の図（SVG）
     ├── sales/one-pager.md     # 営業資料の元データ（Markdown）
     └── example/               # 動くサンプルと手順（build.sh、installer.ts）
 ```
@@ -73,3 +79,8 @@ kompou-solutions/
 2. `README.md` と `sales/one-pager.md` の `TODO` を埋めます。根拠のない数字は書かず、`TODO（要確認）` と、調べる内容を残します。
 3. `example/` に、動くサンプルと `build.sh` を置きます。`build.sh` は `scripts/lib.sh` の関数を使います。
 4. `scripts/build-all` の一覧と、このファイルの「ユースケース一覧」に 1 行ずつ追加します。
+5. `scripts/build-all --update-report` で、検証の記録を更新します。
+6. `scripts/docs/cases.mjs` に図の内容を書き、`README.md` に `![説明](./images/who.svg)` の形で入れます。
+7. `node scripts/docs/build.mjs` で、図と `README.html` を作ります。
+
+図と `README.html` は自動で作るファイルなので、直接編集しません。`README.md` か `cases.mjs` を直したら、7 をやり直します。

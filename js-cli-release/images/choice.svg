@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 494" width="1000" height="494" role="img" aria-label="この方法が向いているか">
+<title>この方法が向いているか</title>
+<desc>使う人は、全員が開発者ですか はい：npm のままで十分（利用者の PC に Node.js があるなら、インストーラは要らない）。Node.js 専用の部品を使っていますか はい：先に、まとめられるかを試す（そのままでは動かないことがある）。ファイルの大きさに制限がありますか はい：大きさを確かめてから決める（土台を含むので、小さなツールでも約 30 MB になった（サンプルの実測））。どれでもない場合：この方法が向いている</desc>
+<rect width="1000" height="494" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">この方法が向いているか</text>
+<path d="M264.2 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="400" height="72" fill="#14398f"/>
+<text x="48" y="106.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">使う人は、全員が開発者ですか</text>
+<rect x="520" y="66" width="452" height="72" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<circle cx="556" cy="102" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="543.2" y="89.2" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 15 8 24l9 9M31 15l9 9-9 9M27 11l-6 26"/></g></svg>
+<text x="590" y="93.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#14398f">npm のままで十分</text>
+<text x="590" y="116" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">利用者の PC に Node.js があるなら、インストーラは要らない</text>
+<path d="M432 102 L510 102" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="516,102 508.8,98.5 508.8,105.5" fill="#3361d8"/>
+<text x="474" y="91.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">はい</text>
+<path d="M88 140 L88 164" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="88,170 91.5,162.8 84.5,162.8" fill="#3361d8"/>
+<text x="102" y="158.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8">いいえ</text>
+<rect x="28" y="172" width="400" height="72" fill="#14398f"/>
+<text x="48" y="212.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Node.js 専用の部品を使っていますか</text>
+<rect x="520" y="172" width="452" height="72" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<circle cx="556" cy="208" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="543.2" y="195.2" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="11"/><path d="M29 29l11 11"/></g></svg>
+<text x="590" y="199.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#14398f">先に、まとめられるかを試す</text>
+<text x="590" y="222" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">そのままでは動かないことがある</text>
+<path d="M432 208 L510 208" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="516,208 508.8,204.5 508.8,211.5" fill="#3361d8"/>
+<text x="474" y="197.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">はい</text>
+<path d="M88 246 L88 270" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="88,276 91.5,268.8 84.5,268.8" fill="#3361d8"/>
+<text x="102" y="264.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8">いいえ</text>
+<rect x="28" y="278" width="400" height="89.2" fill="#14398f"/>
+<text x="48" y="327" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">ファイルの大きさに制限がありますか</text>
+<rect x="520" y="278" width="452" height="89.2" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<circle cx="556" cy="322.6" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="543.2" y="309.9" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7h15l8 8v26H13z"/><path d="M28 7v8h8M19 24h11M19 31h11"/></g></svg>
+<text x="590" y="305.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#14398f">大きさを確かめてから決める</text>
+<text x="590" y="328" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">土台を含むので、小さなツールでも約</text>
+<text x="590" y="347.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">30 MB になった（サンプルの実測）</text>
+<path d="M432 322.6 L510 322.6" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="516,322.6 508.8,319.1 508.8,326.1" fill="#3361d8"/>
+<text x="474" y="312.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">はい</text>
+<path d="M88 369.2 L88 393.2" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="88,399.2 91.5,392 84.5,392" fill="#3361d8"/>
+<text x="102" y="387.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8">いいえ</text>
+<rect x="28" y="401.2" width="944" height="69.9" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="436.2" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.2" y="423.4" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
+<text x="98" y="428.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#14398f">この方法が向いている</text>
+<text x="98" y="451.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">開発者以外の人や、会社の多くの PC に配る場合に効果がある</text>
+</svg>

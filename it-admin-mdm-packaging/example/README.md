@@ -7,6 +7,8 @@
 
 「他社から受け取ったアプリ」の代わりに、Go で作ったダミーの Vendor Viewer を使います。
 
+![図：サンプルの中で起きること](./images/build.svg)
+
 ## 必要なもの
 
 - macOS、Windows（Git Bash）、Linux のどれか（実行して確かめたのは macOS だけ）

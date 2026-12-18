@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 498" width="1000" height="498" role="img" aria-label="報告書で分かること、分からないこと">
+<title>報告書で分かること、分からないこと</title>
+<desc>置かれるファイル：いまの kompou で見えるかは場所と大きさが分かる、足りないときの確かめ方は-。自動起動などの設定：いまの kompou で見えるかは登録される場所と名前が分かる、足りないときの確かめ方は-。常駐するサービス：いまの kompou で見えるかは名前と、動かすアカウントが分かる、足りないときの確かめ方は-。ファイアウォール：いまの kompou で見えるかは処理があることだけ分かる、足りないときの確かめ方はポート番号を提供元に聞く。定期的に動くタスク：いまの kompou で見えるかは処理があることだけ分かる、足りないときの確かめ方は動かす内容を提供元に聞く。安全かどうか：いまの kompou で見えるかは分からない、足りないときの確かめ方はウイルス対策ソフトと検証機で確かめる</desc>
+<rect width="1000" height="498" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">報告書で分かること、分からないこと</text>
+<path d="M383.2 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="944" height="38" fill="#14398f"/>
+<text x="44" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">調べるもの</text>
+<text x="314" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">いまの kompou で見えるか</text>
+<text x="674" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">足りないときの確かめ方</text>
+<rect x="28" y="104" width="944" height="62" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="135" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="122.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7h15l8 8v26H13z"/><path d="M28 7v8h8M19 24h11M19 31h11"/></g></svg>
+<text x="96" y="139.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">置かれるファイル</text>
+<text x="340" y="139" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">場所と大きさが分かる</text>
+<path d="M314 135 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="674" y="139" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">-</text>
+<rect x="28" y="166" width="944" height="62" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="197" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="184.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="6"/><path d="M24 8v7M24 33v7M8 24h7M33 24h7M13 13l5 5M30 30l5 5M35 13l-5 5M18 30l-5 5"/></g></svg>
+<text x="96" y="201.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">自動起動などの設定</text>
+<text x="340" y="201" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">登録される場所と名前が分かる</text>
+<path d="M314 197 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="674" y="201" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">-</text>
+<rect x="28" y="228" width="944" height="62" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="259" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="246.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M24 14v10l7 5"/></g></svg>
+<text x="96" y="263.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">常駐するサービス</text>
+<text x="340" y="263" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">名前と、動かすアカウントが分かる</text>
+<path d="M314 259 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="674" y="263" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">-</text>
+<rect x="28" y="290" width="944" height="62" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="321" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="308.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M9 24h30M24 9c9 9 9 21 0 30M24 9c-9 9-9 21 0 30"/></g></svg>
+<text x="96" y="325.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">ファイアウォール</text>
+<text x="340" y="325" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">処理があることだけ分かる</text>
+<polygon points="320,314 327,327 313,327" fill="none" stroke="#9a6a00" stroke-width="1.8"/>
+<text x="674" y="325" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">ポート番号を提供元に聞く</text>
+<rect x="28" y="352" width="944" height="62" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="383" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="370.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M24 14v10l7 5"/></g></svg>
+<text x="96" y="387.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">定期的に動くタスク</text>
+<text x="340" y="387" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">処理があることだけ分かる</text>
+<polygon points="320,376 327,389 313,389" fill="none" stroke="#9a6a00" stroke-width="1.8"/>
+<text x="674" y="387" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">動かす内容を提供元に聞く</text>
+<rect x="28" y="414" width="944" height="62" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="445" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="432.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7l14 5v11c0 9-6 15-14 18-8-3-14-9-14-18V12z"/><path d="M17 24l5 5 9-10"/></g></svg>
+<text x="96" y="449.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">安全かどうか</text>
+<text x="340" y="449" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#a8433f">分からない</text>
+<path d="M314 441 l9 9 M323 441 l-9 9" fill="none" stroke="#a8433f" stroke-width="2" />
+<text x="674" y="449" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">ウイルス対策ソフトと検証機で確かめる</text>
+</svg>

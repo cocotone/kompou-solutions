@@ -1,0 +1,336 @@
+#!/usr/bin/env node
+// 図（SVG）と、README の隣に置く README.html を作る。
+//
+//   node scripts/docs/build.mjs           作り直す
+//   node scripts/docs/build.mjs --check   作り直しが必要なファイルと、抜けている図を調べる（書き換えない）
+//
+// 図の元データは cases.mjs、文章の元データは各 README.md。生成した SVG と HTML は直接編集しない。
+import fs from 'node:fs';
+import path from 'node:path';
+import * as figures from './svg.mjs';
+import { cases, root as rootFigures } from './cases.mjs';
+
+const HERE = import.meta.dirname;
+const ROOT = path.resolve(HERE, '../..');
+const CHECK = process.argv.includes('--check');
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const exists = (p) => fs.existsSync(path.join(ROOT, p));
+const esc = figures.esc;
+const problems = [];
+const outputs = new Map(); // 書き出すファイル（リポジトリからの相対パス → 中身）
+
+// ---------- 図 ----------
+
+const svgPath = (dir, name) => name.startsWith('example/')
+  ? path.join(dir, 'example/images', `${name.slice(8)}.svg`)
+  : path.join(dir, 'images', `${name}.svg`);
+
+for (const [dir, figs] of [['', rootFigures], ...Object.entries(cases)]) {
+  for (const [name, [type, title, data]] of Object.entries(figs)) {
+    outputs.set(svgPath(dir, name), figures[type](title, data));
+  }
+}
+
+// ---------- Markdown の変換（この README 群で使う書き方だけに対応） ----------
+
+// GitHub の見出しの id と同じ付け方
+const slug = (s) => s.replace(/`/g, '').trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}\p{Pc}\- ]/gu, '').replace(/ /g, '-');
+
+// README があるフォルダや README.md へのリンクは、隣の README.html に向ける
+function link(href, dir) {
+  if (/^(https?:|#)/.test(href)) return href;
+  const [file, hash] = href.split('#');
+  const target = path.join(dir, file);
+  if (!exists(target)) problems.push(`${path.join(dir, 'README.md')}：リンク先がない ${href}`);
+  let out = file;
+  if (/(^|\/)README\.md$/.test(file)) out = file.replace(/\.md$/, '.html');
+  else if (file.endsWith('/') && exists(path.join(target, 'README.md'))) out = `${file}README.html`;
+  return out + (hash ? `#${hash}` : '');
+}
+
+const TODO = '<span class="todo">要確認</span>';
+function inline(s, dir) {
+  const keep = [];
+  const hold = (html) => `\u0000${keep.push(html) - 1}\u0000`;
+  s = s.replace(/`([^`]+)`/g, (_, c) => hold(c === 'TODO（要確認）' ? TODO.replace('todo', 'todo in') : `<code>${esc(c)}</code>`));
+  s = esc(s)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, href) => hold(`<a href="${link(href, dir)}">`) + t + hold('</a>'))
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/TODO（要確認）：?/g, TODO)
+    .replace(/の表の TODO を/g, `の表の「要確認」を`);
+  while (/\u0000\d+\u0000/.test(s)) s = s.replace(/\u0000(\d+)\u0000/g, (_, i) => keep[i]);
+  return s;
+}
+
+function figure(src, alt, dir) {
+  const file = path.join(dir, src);
+  const svg = outputs.get(file);
+  if (!svg) { problems.push(`${path.join(dir, 'README.md')}：cases.mjs にない図 ${src}`); return ''; }
+  used.add(file);
+  return `<figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="${esc(alt)}">\n${svg.trim()}\n</div></figure>`;
+}
+const used = new Set();
+
+function table(rows, dir) {
+  const cells = (r) => r.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+  const head = cells(rows[0]);
+  const right = cells(rows[1]).map((c) => /^-+:$/.test(c));
+  const cls = head.map((h, i) => [/^kompou (導入後|を使うと)/.test(h) && 'hi', right[i] && 'r'].filter(Boolean).join(' '));
+  const at = (i) => (cls[i] ? ` class="${cls[i]}"` : '');
+  return `<div class="tbl scroll" tabindex="0"><table>
+<thead><tr>${head.map((h, i) => `<th scope="col"${at(i)}>${inline(h, dir)}</th>`).join('')}</tr></thead>
+<tbody>
+${rows.slice(2).map((r) => `<tr>${cells(r).map((c, i) => `<td${at(i)}${i && head[i] ? ` data-l="${esc(head[i])}"` : ''}>${inline(c, dir)}</td>`).join('')}</tr>`).join('\n')}
+</tbody></table></div>`;
+}
+
+function blocks(lines, dir) {
+  const out = [];
+  let i = 0;
+  const take = (re) => { const a = []; while (i < lines.length && re.test(lines[i])) a.push(lines[i++]); return a; };
+  while (i < lines.length) {
+    const l = lines[i];
+    let m;
+    if (!l.trim()) { i++; continue; }
+    if (l.startsWith('```')) {
+      const code = []; i++;
+      while (i < lines.length && !lines[i].startsWith('```')) code.push(lines[i++]);
+      i++;
+      out.push(`<pre class="term" tabindex="0"><code>${esc(code.join('\n'))}</code></pre>`);
+    } else if ((m = l.match(/^(#{2,4}) (.+)$/))) {
+      out.push(`<h${m[1].length} id="${slug(m[2])}">${inline(m[2], dir)}</h${m[1].length}>`); i++;
+    } else if ((m = l.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) {
+      out.push(figure(m[2], m[1], dir)); i++;
+    } else if (l.startsWith('|')) {
+      out.push(table(take(/^\|/), dir));
+    } else if (l.startsWith('>')) {
+      out.push(`<div class="notice">${blocks(take(/^>/).map((q) => q.replace(/^> ?/, '')), dir)}</div>`);
+    } else if (l.startsWith('- ')) {
+      out.push(`<ul>${take(/^- /).map((v) => `<li>${inline(v.slice(2), dir)}</li>`).join('')}</ul>`);
+    } else if (/^\d+\. /.test(l)) {
+      out.push(`<ol>${take(/^\d+\. /).map((v) => `<li>${inline(v.replace(/^\d+\. /, ''), dir)}</li>`).join('')}</ol>`);
+    } else if (/^(\s|<|#|\* )/.test(l)) {
+      throw new Error(`${dir || '.'}/README.md：対応していない書き方「${l}」`);
+    } else {
+      out.push(`<p>${take(/^(?!```|#|\||>|- |\d+\. |!\[)\S/).map((v) => inline(v, dir)).join('')}</p>`);
+    }
+  }
+  return out.join('\n');
+}
+
+// ---------- ページ ----------
+
+const EN = {
+  対象: 'Who', 課題: 'Issue', 従来の方法とコスト: 'Before', 'kompou での方法': 'Solution', 効果: 'Benefit',
+  配布先ごとの条件: 'Conditions', 導入前に決めること: 'Decisions', 技術的な検証: 'Evidence', 関連資料: 'Related',
+  このサンプルで確かめられること: 'Overview', 必要なもの: 'Requirements', 手順: 'Steps', 確認方法: 'Check',
+  配るもの: 'Contents', 中身: 'Contents', 証明書について: 'Certificate', 入れる場所: 'Locations', 流れ: 'Flow',
+  'CI の費用を見積もる': 'Cost', 組み込むときの注意: 'Notes', 起動のしかた: 'Launch', つまずいた点: 'Pitfalls',
+  'ほかの GUI ライブラリの結果': 'Libraries', この方法の限界: 'Limits', '実際に公開されている MSI での結果': 'Result',
+  ユースケース一覧: 'Use Cases', 読み方: 'Guide', ディレクトリ構成: 'Structure', ユースケースを追加するには: 'Contribute',
+};
+
+const css = fs.readFileSync(path.join(HERE, 'page.css'), 'utf8');
+const corpSymbol = fs.readFileSync(path.join(HERE, 'assets/cocotone-logo.symbol.svg'), 'utf8').trim();
+const kompouLogo = fs.readFileSync(path.join(HERE, 'assets/kompou-logo.svg'), 'utf8');
+const kompouDefs = kompouLogo.match(/<defs>[\s\S]*?<\/defs>/)[0];
+const kompouBody = kompouLogo.replace(/^[\s\S]*?<\/defs>/, '').replace(/<\/svg>\s*$/, '').trim();
+const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@500;700;900&family=Orbitron:wght@500;600;700&display=swap';
+
+// 長い題名は、読点や助詞の後でだけ改行する
+const phrases = (s) => s.split(/(?<=、)|(?<=[^、]{6}[をに])(?=[^、]{4})/).map((p) => `<span>${p}</span>`).join('');
+
+// ルートの README の一覧から、ユースケースの題名と一言を取る
+const list = [...read('README.md').matchAll(/^\| \[([^\]]+)\]\(\.\/([a-z0-9-]+)\/\)[^|]*\| ([^|]+) \|$/gm)].map(([, title, dir, gain]) => ({ dir, title, gain }));
+for (const dir of Object.keys(cases)) if (!list.some((c) => c.dir === dir)) problems.push(`README.md：一覧に ${dir} がない`);
+
+// docs/build-report.md の表から、作った記録を取る
+const report = read('docs/build-report.md');
+const measured = report.match(/計測日：(\S+)/)[1];
+const packages = [...report.matchAll(/^\| ([a-z0-9-]+) \| (MSI|pkg|dmg) \| (\S+) \| (\S+) \| (\S+) \| ([^|]+) \| `([^`]+)` \| ([^|]+) \|$/gm)]
+  .map(([, dir, type, host, result, time, size, file, note]) => ({ dir, type, host, result, time: Number(time), size, file, note }));
+
+function seal(rows) {
+  return rows.length && rows.every((r) => r.result === '成功') ? '<div class="seal"><b>作成<br>成功</b><small>BUILD OK</small></div>' : '';
+}
+const card = (en, title, mark, items) => `<aside class="record" aria-label="${title}">
+<div class="head"><div><div class="en">${en}</div><div class="title">${title}</div></div>${mark}</div>
+<dl>${items.map(([k, v, c]) => `<dt>${k}</dt><dd${c ? ` class="${c}"` : ''}>${v}</dd>`).join('')}</dl>
+</aside>`;
+
+function recordFor(dir, kind) {
+  if (kind === 'root') {
+    return card('Build Record', '作成の記録', seal(packages), [
+      ['サンプル', `${list.length} 件すべて作成`],
+      ['環境', `Mac 1 台<small>kompou 1.3.0（公開前）、${measured}</small>`],
+      ['kompou の料金', '無料<small>MIT ライセンスのオープンソース</small>'],
+      ['実機への導入', '未検証<small>Windows と Mac で、これから確かめる</small>', 'yet'],
+    ]);
+  }
+  const rows = packages.filter((p) => p.dir === dir);
+  if (!rows.length) problems.push(`docs/build-report.md：${dir} の記録がない`);
+  if (kind === 'example') {
+    return card('Output', '作れるもの', seal(rows), [
+      ['実行', '<code>./build.sh</code>'],
+      ['成果物', rows.map((r) => `<div class="files">${esc(r.file)}<span>${r.size}</span></div>`).join('')],
+    ]);
+  }
+  const types = ['MSI', 'pkg', 'dmg'].filter((t) => rows.some((r) => r.type === t));
+  const times = rows.map((r) => r.time).filter((t) => !Number.isNaN(t));
+  const slow = Math.max(...times);
+  return card('Build Record', '作成の記録', seal(rows), [
+    ['作った形式', `${types.join(' / ')}<small>Windows 用${types.length > 1 ? 'と Mac 用' : ''}、計 ${rows.length} 個</small>`],
+    ...(times.length ? [['作成の時間', `${slow < 1 ? '1 つあたり 1 秒未満' : `1 つあたり最長 ${slow.toFixed(1)} 秒`}<small>インストーラの作成だけ。プログラムのビルドは含まない</small>`]] : []),
+    ['環境', `Mac 1 台<small>kompou 1.3.0（公開前）、${measured}</small>`],
+    ['実機への導入', '未検証<small>確認の手順はサンプルに用意</small>', 'yet'],
+  ]);
+}
+
+function page(dir, kind, caseDir) {
+  const src = read(path.join(dir, 'README.md'));
+  const lines = src.split('\n');
+  const h1 = lines[0].replace(/^# /, '');
+  const firstH2 = lines.findIndex((l) => l.startsWith('## '));
+  const intro = lines.slice(1, firstH2);
+  const up = path.relative(dir || '.', '.') || '.';
+  const item = list.find((c) => c.dir === caseDir);
+
+  // 章に分ける
+  const sections = [];
+  let fence = false;
+  for (const l of lines.slice(firstH2)) {
+    if (l.startsWith('```')) fence = !fence;
+    if (!fence && l.startsWith('## ')) sections.push({ title: l.slice(3), lines: [] });
+    else sections.at(-1).lines.push(l);
+  }
+  for (const s of sections) if (!EN[s.title]) problems.push(`${path.join(dir, 'README.md')}：見出し「${s.title}」の英字がない（build.mjs の EN に足す）`);
+
+  // 表紙
+  const one = intro.filter((l) => /^> /.test(l)).length === 1; // 一言だけの引用はリード文にする
+  const introHtml = one
+    ? `<p class="lead">${inline(intro.find((l) => l.startsWith('> ')).slice(2), dir)}</p>`
+      + blocks(intro.filter((l) => !l.startsWith('> ')), dir).replace(/<p>/g, '<p class="lead">')
+    : blocks(intro.filter((l) => !l.startsWith('>')), dir).replace(/<p>/g, '<p class="lead">');
+  const notice = one ? '' : blocks(intro.filter((l) => l.startsWith('>')), dir);
+  const who = src.match(/^- \*\*誰が\*\*：(.+)$/m);
+  const kicker = kind === 'root' ? 'どの OS からでも、Windows と Mac のインストーラを' : kind === 'example' ? `サンプルと手順 ／ ${esc(item.title)}` : `対象：${esc(who[1])}`;
+  const title = h1.replace(/^サンプル：/, '');
+  const btn = (href, label, primary) => `<a class="btn${primary ? ' primary' : ''}" href="${href}">${label}</a>`;
+  const btns = kind === 'root' ? [btn('#ユースケース一覧', 'ユースケースを見る', 1), btn('https://cocotone.github.io/kompou/', 'kompou の公式サイト')]
+    : kind === 'example' ? [btn('#手順', '手順を見る', 1), btn('../README.html', 'ユースケースの概要')]
+      : [btn('#kompou-での方法', '解決のしかたを見る', 1), btn('./example/README.html', 'サンプルと手順')];
+
+  const nav = [[`${up}/README.html`, '一覧', kind === 'root']];
+  if (kind !== 'root') {
+    const base = kind === 'example' ? '..' : '.';
+    nav.push([`${base}/README.html`, '概要', kind === 'case'], [`${base}/example/README.html`, 'サンプル', kind === 'example'], [`${base}/sales/one-pager.md`, '営業資料']);
+  } else nav.push(['./docs/build-report.md', '検証の記録'], ['./docs/findings.md', '調査結果'], ['./docs/setup.md', '準備']);
+
+  const no = (i) => String(i + 1).padStart(2, '0');
+  const body = sections.map((s, i) => `<section id="${slug(s.title)}"${i % 2 ? '' : ' class="band"'}>
+<div class="wrap">
+<div class="head2"><div class="num"><b>${no(i)}</b>${EN[s.title] ?? ''}</div><h2>${phrases(inline(s.title, dir))}</h2></div>
+<div class="body">
+${i === 0 && notice ? `${notice}\n` : ''}${blocks(s.lines, dir)}
+</div>
+</div>
+</section>`).join('\n');
+
+  // 同じ一覧の、前後のユースケース
+  let more = '';
+  if (kind !== 'root') {
+    const at = list.indexOf(item);
+    const near = [list[(at + list.length - 1) % list.length], list[(at + 1) % list.length]];
+    const tail = kind === 'example' ? 'example/README.html' : 'README.html';
+    more = `<section class="more-sec${sections.length % 2 ? '' : ' band'}"><div class="wrap">
+<div class="head2"><div class="num">More</div><h2>ほかのユースケース</h2></div>
+<div class="more">${near.map((c, i) => `<a href="${up}/${c.dir}/${tail}"><div class="k">${i ? 'NEXT' : 'PREV'}</div><b>${esc(c.title)}</b><span>${esc(c.gain)}</span></a>`).join('')}<a href="${up}/README.html"><div class="k">ALL</div><b>すべてのユースケース</b><span>${list.length} 件の一覧に戻る</span></a></div>
+</div></section>`;
+  }
+  const label = { root: 'ソリューション集', case: 'ユースケース', example: 'サンプル' }[kind];
+  const desc = esc((one ? intro.find((l) => l.startsWith('> ')).slice(2) : kind === 'root' ? 'kompou で解決できる課題を、ユースケースごとに図と動くサンプルでまとめた資料です。' : `${item.title}：サンプルの手順と確認方法`).replace(/[`*]/g, ''));
+
+  return `<!doctype html>
+<!-- README.md から scripts/docs/build.mjs で生成。直接編集しない -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(h1.replace(/`/g, ''))} | ${kind === 'root' ? 'COCOTONE' : 'kompou solutions'}</title>
+<meta name="description" content="${desc}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="${FONTS.replace(/&/g, '&amp;')}" rel="stylesheet">
+<style>
+${css}</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">${kompouDefs}${corpSymbol}<symbol id="kompou-logo" viewBox="0 0 635 171">${kompouBody}</symbol></svg>
+<header class="top"><div class="wrap">
+<a class="logo" href="https://www.cocotone.jp/" aria-label="株式会社COCOTONE"><svg viewBox="0 0 182 26" aria-hidden="true"><use href="#cctn-logo"/></svg></a>
+<a class="prod" href="https://cocotone.github.io/kompou/" aria-label="kompou の公式サイト"><svg viewBox="0 0 635 171" aria-hidden="true"><use href="#kompou-logo"/></svg></a><span class="doclabel">${label}</span>
+<nav aria-label="資料の切り替え">${nav.map(([h, t, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+</div></header>
+<main>
+<div class="hero">
+<div class="orbs" aria-hidden="true"><i style="width:760px;height:760px;right:-220px;top:-260px"></i><i class="w" style="width:200px;height:200px;right:43%;top:56%"></i><i style="width:420px;height:420px;left:-180px;bottom:-200px"></i></div>
+<div class="wrap">
+<div class="cols">
+<div>
+<div class="kicker">${kicker}</div>
+<h1>${phrases(inline(title, dir))}</h1>
+${introHtml}
+<div class="btns">${btns.join('')}</div>
+</div>
+${recordFor(caseDir, kind)}
+</div>
+<nav class="chips" aria-label="この資料の内容">${sections.map((s, i) => `<a href="#${slug(s.title)}"><b>${no(i)}</b>${inline(s.title, dir)}</a>`).join('')}</nav>
+</div>
+</div>
+${body}
+${more}
+</main>
+<footer><div class="wrap">
+<div><p>画面と出力の例は、サンプルのものです。「要確認」は、根拠のある数字がまだない項目です。</p>
+<p>Windows は Microsoft グループの商標です。Mac と macOS は Apple Inc. の商標です。</p></div>
+<div class="corp"><a class="logo" href="https://www.cocotone.jp/" aria-label="株式会社COCOTONE"><svg viewBox="0 0 182 26" aria-hidden="true"><use href="#cctn-logo"/></svg></a><span>株式会社COCOTONE</span><small>© 2026 COCOTONE, Inc.</small></div>
+</div></footer>
+</body>
+</html>
+`;
+}
+
+outputs.set('README.html', page('', 'root'));
+for (const dir of Object.keys(cases)) {
+  outputs.set(path.join(dir, 'README.html'), page(dir, 'case', dir));
+  outputs.set(path.join(dir, 'example/README.html'), page(path.join(dir, 'example'), 'example', dir));
+}
+
+// ---------- 確認と書き出し ----------
+
+// 作ったのに、どの README にも載っていない図
+for (const p of outputs.keys()) if (p.endsWith('.svg') && !used.has(p)) problems.push(`README に載っていない図：${p}`);
+// ページ内のリンク（#…）の行き先
+for (const [p, html] of outputs) {
+  if (!p.endsWith('.html')) continue;
+  for (const [, href] of html.matchAll(/ href="([^"]+)"/g)) {
+    if (/^https?:/.test(href)) continue;
+    const [file, hash] = href.split('#');
+    const target = file ? path.join(path.dirname(p), file) : p;
+    if (file && !outputs.has(target) && !exists(target)) problems.push(`${p}：リンク先がない ${href}`);
+    if (hash && outputs.has(target) && !outputs.get(target).includes(` id="${hash}"`)) problems.push(`${p}：見出しがない ${href}`);
+  }
+}
+
+let changed = 0;
+for (const [p, text] of outputs) {
+  if (exists(p) && read(p) === text) continue;
+  changed++;
+  if (CHECK) { problems.push(`作り直しが必要：${p}`); continue; }
+  fs.mkdirSync(path.dirname(path.join(ROOT, p)), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, p), text);
+}
+
+const count = (ext) => [...outputs.keys()].filter((p) => p.endsWith(ext)).length;
+console.log(`図 ${count('.svg')} 枚、ページ ${count('.html')} 件${CHECK ? 'を確認' : `（書き換え ${changed} 件）`}`);
+if (problems.length) { console.error(problems.join('\n')); process.exit(1); }

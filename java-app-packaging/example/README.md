@@ -7,6 +7,8 @@
 
 利用者の PC に Java が入っていなくても動く形にします。
 
+![図：サンプルの中で起きること](./images/build.svg)
+
 ## 必要なもの
 
 - macOS または Linux（実行して確かめたのは macOS だけ。Linux では macOS 用の実行環境を作るために、macOS 用の jmods も要る）
