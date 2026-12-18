@@ -1,0 +1,4 @@
+# /ignore:4099：Microsoft のライブラリのデバッグ情報が手元にない、という無害な警告を出さない。
+# C ランタイムの静的リンクは Tauri が行う。ここで crt-static を足すと、二重の指定になりリンクに失敗する
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "link-arg=/ignore:4099"]

@@ -1,0 +1,8 @@
+{
+  "name": "slugify",
+  "version": "1.0.0",
+  "description": "Turns text into a URL slug",
+  "upgradeCode": "{24FF7E1B-24A0-4424-8F32-5E1DF15B6DFC}",
+  "identifier": "com.example.slugify",
+  "manufacturer": "kompou-solutions samples"
+}
