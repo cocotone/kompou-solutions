@@ -41,4 +41,4 @@ TODO：図 `images/before-after.svg`（これまでとこれから）と `images
 
 ## 関連資料
 
-- 営業資料の元データ：[sales/one-pager.md](./sales/one-pager.md)
+- 営業資料：[TODO：営業資料の題名](./sales/one-pager.md)

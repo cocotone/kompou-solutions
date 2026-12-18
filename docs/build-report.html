@@ -1,0 +1,487 @@
+<!doctype html>
+<!-- build-report.md から scripts/docs/build.mjs で生成。直接編集しない -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ビルド検証の記録 | kompou solutions</title>
+<meta name="description" content="kompou のサンプルで、何を確かめ、何が未検証かの記録です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=Noto+Sans+JP:wght@500;700;900&amp;family=Orbitron:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+/* 生成する HTML のスタイル。
+   色、書体、余白、部品の形は、kompou の公式サイト（kompou-site の cocotone.css と「導入資料」）に合わせている。
+   角丸は使わず、細い罫線と柔らかい影でまとめる。色は kompou の青。ティールは COCOTONE のロゴだけに使う */
+:root{
+  --bg:#ffffff; --band:#f3f5fb; --card:#ffffff; --gray:#eceff8;
+  --blue:#1a47b8; --blue-deep:#14398f; --blue-mid:#3361d8; --blue-soft:#5f84e6; --blue-pale:#c9d6f7; --blue-wash:#e8eefd;
+  --corp:#096d7c;
+  --text:#1b1b1b; --sub:#3a4253; --faint:#5a6375; --line:#d5dcec; --edge:#e0e5f0;
+  --no:#a8433f; --no-wash:#f6e6e5;
+  --shadow:0 10px 30px rgba(20,57,143,.07);
+  --sans:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  --serif:"Inter","Helvetica Neue","Arial",sans-serif;
+  --tech:"Orbitron","Eurostile","Arial",sans-serif;
+  --mono:"Cascadia Mono","Cascadia Code",Consolas,"SFMono-Regular",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;font-weight:500;line-height:1.95;letter-spacing:.05em;font-feature-settings:"palt" 1}
+h1,h2,h3{font-weight:700;line-height:1.6;margin:0;letter-spacing:.1em;color:var(--blue)}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,.scroll:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+svg{display:block}
+code{font-family:var(--mono);font-size:.9em;letter-spacing:0;background:var(--blue-wash);color:var(--blue-deep);padding:.05em .4em;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px;position:relative}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ヘッダー */
+.top{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:rgba(255,255,255,.94)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding-top:18px;padding-bottom:18px}
+.logo{color:var(--corp);display:block;line-height:0}
+.logo svg{width:150px;height:auto}
+.prod{display:flex;align-items:center;padding-left:20px;border-left:1px solid var(--line);line-height:0}
+.prod svg{width:112px;height:auto}
+.doclabel{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--blue);border:1px solid var(--blue);padding:1px 9px;margin-left:-6px;white-space:nowrap}
+.top nav{margin-left:auto;display:flex;gap:26px;font-size:13.5px;font-weight:700;letter-spacing:.12em;color:var(--blue);white-space:nowrap}
+.top nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav a[aria-current]{border-bottom-color:var(--blue)}
+
+/* 背景の淡い円 */
+.orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.orbs i{position:absolute;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--gray) 0,transparent 68%);opacity:.7}
+.orbs i.w{background:var(--card);box-shadow:0 20px 60px rgba(20,57,143,.07);opacity:1}
+
+/* 表紙 */
+.hero{position:relative;padding:76px 0 84px}
+.hero .wrap{z-index:1}
+.hero .cols{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero .cols>*{min-width:0}
+.kicker{font-size:14px;color:var(--blue);letter-spacing:.14em;font-weight:700}
+.hero h1{font-size:clamp(25px,3.2vw,37px);margin-top:16px;line-height:1.6}
+.hero h1 span,.head2 h2 span{display:inline-block}
+/* 対応するブラウザでは、文節の切れ目で改行する */
+h1,h2,h3,th,td{word-break:auto-phrase}
+.hero h1 span{text-wrap:balance}
+.lead{margin-top:20px;color:var(--sub);max-width:34em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;text-decoration:none;font-size:14px;letter-spacing:.12em;padding:13px 28px;border:1px solid var(--blue);color:var(--blue);background:#fff;transition:background .2s,color .2s}
+.btn.primary{background:var(--blue);color:#fff}
+.btn:hover,.btn.primary:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+
+/* 作成の記録 */
+.record{position:relative;background:var(--card);padding:32px 32px 24px;box-shadow:var(--shadow);border:1px solid var(--edge)}
+.record::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--blue)}
+.record .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.record .title{font-size:18px;font-weight:700;letter-spacing:.16em;color:var(--blue)}
+.record .en{font-family:var(--serif);font-weight:600;font-size:16px;color:var(--blue);letter-spacing:.04em}
+.seal{flex:none;width:84px;height:84px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);display:grid;place-content:center;text-align:center;transform:rotate(-8deg);position:relative}
+.seal::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid var(--blue-soft);opacity:.7}
+.seal b{font-size:15px;letter-spacing:.12em;line-height:1.3;display:block}
+.seal small{font-family:var(--tech);font-weight:600;font-size:8.5px;letter-spacing:.12em;display:block;line-height:1.6}
+.record dl{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;font-size:14.5px;line-height:1.75}
+.record dt,.record dd{margin:0;padding:10px 0;border-top:1px solid var(--line);min-width:0}
+.record dt{color:var(--faint);padding-right:24px;white-space:nowrap}
+.record dd{font-weight:700}
+.record dd small{display:block;font-weight:500;color:var(--faint);font-size:12.5px;line-height:1.7}
+.record dd.yet{color:var(--no)}
+.record .files{font-family:var(--mono);font-size:12.5px;letter-spacing:0;font-weight:600;overflow-wrap:anywhere;color:var(--blue-deep)}
+.record .files span{color:var(--faint);font-weight:500;margin-left:8px;white-space:nowrap}
+
+/* この資料の内容 */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:52px}
+.chips a{font-size:13px;font-weight:700;letter-spacing:.08em;line-height:1.7;color:var(--blue);text-decoration:none;border:1px solid var(--blue);padding:6px 16px;background:#fff;transition:background .2s,color .2s}
+.chips a b{font-family:var(--tech);font-size:10.5px;letter-spacing:.16em;margin-right:8px;font-weight:600}
+.chips a:hover{background:var(--blue);color:#fff}
+
+/* 章 */
+section{position:relative;padding:84px 0;overflow:hidden}
+.band{background:var(--band)}
+.head2{margin-bottom:40px}
+.num{display:flex;align-items:flex-end;gap:18px;font-family:var(--serif);font-weight:600;color:var(--blue);font-size:clamp(32px,4vw,46px);line-height:1;letter-spacing:-.005em;margin:0 calc(50% - 50vw) 26px 0}
+.num b{font-family:var(--tech);font-weight:700;font-size:13px;letter-spacing:.2em;padding-bottom:.5em}
+.num::after{content:"";flex:1;height:1px;background:var(--blue-soft);margin-bottom:.16em;min-width:40px}
+.head2 h2{font-size:clamp(21px,2.6vw,28px)}
+
+/* 本文 */
+.body>*{margin-top:0}
+.body>*+*{margin-top:26px}
+.body>p,.body>ul,.body>ol{max-width:46em;color:var(--sub)}
+.body strong{color:var(--blue-deep);font-weight:700}
+.body a{color:var(--blue);text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--blue-soft)}
+.body a:hover{color:var(--blue-deep);text-decoration-color:currentColor}
+.body h3{font-size:19px;padding-left:16px;border-left:3px solid var(--blue)}
+.body *+h3{margin-top:52px}
+.body ul,.body ol{list-style:none;margin-bottom:0;padding:0;display:grid;gap:12px}
+.body ul>li{padding-left:24px;position:relative}
+.body ul>li::before{content:"";position:absolute;left:0;top:.95em;width:12px;height:1px;background:var(--blue)}
+.body ol{counter-reset:n}
+.body ol>li{counter-increment:n;padding-left:44px;position:relative}
+.body ol>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--tech);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--blue)}
+.todo{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.08em;color:var(--no);background:var(--no-wash);padding:1px 8px;margin-right:8px;white-space:nowrap}
+.todo.in{margin-right:4px}
+.notice{position:relative;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:26px 30px;color:var(--sub);font-size:15px}
+.notice::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue)}
+.notice>*+*{margin-top:12px}
+.term{margin-bottom:0;padding:18px 22px;background:var(--card);border:1px solid var(--edge);border-left:2px solid var(--blue);font-family:var(--mono);font-size:13px;line-height:1.8;letter-spacing:0;color:var(--text);white-space:pre;overflow-x:auto;font-feature-settings:normal}
+section:not(.band) .term{background:var(--band)}
+.term code{background:none;color:inherit;padding:0;font-size:inherit;overflow-wrap:normal}
+
+/* 表 */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.8}
+th{background:var(--blue-deep);color:#fff;font-size:13px;font-weight:700;letter-spacing:.1em;text-align:left;padding:11px 20px;white-space:nowrap}
+td{padding:15px 20px;border-top:1px solid var(--line);vertical-align:top;color:var(--sub)}
+td:first-child{font-weight:700;color:var(--blue-deep)}
+th.hi{background:var(--blue)}
+td.hi{background:#f6f8fe;color:var(--text)}
+.r{text-align:right}
+td code{white-space:normal}
+
+/* 列の多い表は、字を小さくして横にスクロールさせる */
+.wide table{font-size:12.5px;line-height:1.7;letter-spacing:0}
+.wide th{font-size:12px;letter-spacing:0;padding:10px 9px}
+.wide td{padding:9px}
+.wide td:not(:last-child){white-space:nowrap}
+.wide td:last-child{min-width:13em}
+.wide td code{white-space:nowrap;background:none;padding:0}
+
+/* 図 */
+.fig{margin:0;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:20px 16px 18px}
+.body>*+.fig{margin-top:40px}
+.body>.fig+*{margin-top:40px}
+.fig svg{width:100%;min-width:820px;height:auto}
+.hint{display:none;font-size:12.5px;color:var(--faint);letter-spacing:.04em;margin:0 0 8px}
+
+/* ほかのユースケース */
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.more a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:22px 24px 20px;position:relative;transition:box-shadow .3s}
+.more a:hover{box-shadow:0 18px 44px rgba(20,57,143,.13)}
+.more a::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--blue)}
+.more .k{font-family:var(--tech);font-weight:600;font-size:11.5px;letter-spacing:.18em;color:var(--blue)}
+.more b{display:block;margin-top:4px;font-size:16px;color:var(--blue);letter-spacing:.06em;line-height:1.6}
+.more span{display:block;margin-top:6px;font-size:13px;color:var(--sub);line-height:1.7}
+
+footer{background:var(--band);color:var(--blue);font-size:13px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:40px;padding-bottom:44px}
+footer p{max-width:600px;color:var(--faint);line-height:1.9}
+footer p+p{margin-top:8px}
+footer .corp{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right;color:var(--corp);letter-spacing:.1em}
+footer .corp .logo svg{width:130px}
+footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em}
+
+@media (max-width:980px){.hero .cols{grid-template-columns:1fr;gap:44px}}
+@media (max-width:900px){.hint{display:block}.doclabel{display:none}.more{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .top{position:static}
+  .top .wrap{flex-wrap:wrap;gap:12px 16px;padding-top:14px;padding-bottom:12px}
+  .top nav{margin-left:0;width:100%;gap:22px;overflow-x:auto}
+  .logo svg{width:126px}.prod{padding-left:16px}.prod svg{width:98px}
+  html{scroll-padding-top:16px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hero{padding:48px 0 56px}
+  section{padding:60px 0}
+  .record{padding:26px 18px 18px}
+  .notice{padding:20px 20px}
+  .fig{padding:14px 12px 12px}
+  /* 表は、1 行を 1 つのまとまりにして縦に並べる */
+  .tbl:not(.wide) :is(table,tbody,tr,td){display:block}
+  .tbl:not(.wide) thead{display:none}
+  .tbl:not(.wide) tr{padding:14px 18px;border-top:1px solid var(--line)}
+  .tbl:not(.wide) tr:first-child{border-top:0}
+  .tbl:not(.wide) td{padding:3px 0;border:0;text-align:left;background:none}
+  .tbl:not(.wide) td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--blue);margin-top:4px}
+  footer .corp{align-items:flex-start;text-align:left}
+}
+/* 印刷：A4 の縦。営業資料が 2 ページほどに収まるように詰める */
+@page{size:A4;margin:11mm 10mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{zoom:.66;line-height:1.75}
+  .top{position:static}
+  .top .wrap{padding-top:0;padding-bottom:14px}
+  .doclabel{display:inline-block}
+  .top nav,.btns,.chips,.orbs,.hint,.more-sec{display:none}
+  .wrap{padding:0 20px;max-width:none}
+  .hero{padding:24px 0}
+  .hero .cols{grid-template-columns:1.1fr .9fr;gap:36px}
+  .hero h1{font-size:30px}
+  .record{padding:20px 24px 12px}
+  .record dl{margin-top:10px}
+  .record dt,.record dd{padding-top:6px;padding-bottom:6px}
+  section{padding:22px 0;overflow:visible}
+  .head2{margin-bottom:14px;break-inside:avoid;break-after:avoid}
+  .num{font-size:26px;margin:0 0 8px}
+  .head2 h2{font-size:20px}
+  .body>p,.body>ul,.body>ol{max-width:none}
+  .body>*+*,.body>*+.fig,.body>.fig+*{margin-top:16px}
+  .body *+h3{margin-top:26px}
+  .body ul,.body ol{gap:6px}
+  .body h3{break-after:avoid}
+  .scroll{overflow:visible}
+  .fig{padding:6px 100px}
+  .fig svg{min-width:0}
+  .fig,.tbl:not(.wide),.record,.notice,.term,li,tr{break-inside:avoid}
+  .fig,.tbl,.record,.notice{box-shadow:none}
+  .term{white-space:pre-wrap}
+  th{padding:8px 16px}td{padding:9px 16px}
+  .wide th,.wide td{padding:5px 8px}
+  footer .wrap{padding-top:16px;padding-bottom:16px;flex-wrap:nowrap}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+    <linearGradient id="l-body" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(-15 .5 .5)">
+    <stop offset="0" stop-color="#4A74E4"/><stop offset="1" stop-color="#3361D8"/>
+    </linearGradient>
+    <linearGradient id="l-lid" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(-15 .5 .5)">
+    <stop offset="0" stop-color="#5F84E6"/><stop offset="1" stop-color="#4A74E4"/>
+    </linearGradient>
+    <linearGradient id="l-tape" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E8EEFD"/><stop offset="1" stop-color="#C9D6F7"/>
+    </linearGradient>
+    <filter id="l-shadow" x="-10%" y="-20%" width="120%" height="160%">
+    <feDropShadow dx="0" dy="0.5" stdDeviation="0.6" flood-color="#14398F" flood-opacity="0.45"/>
+    </filter>
+    <filter id="l-ground" x="-20%" y="-20%" width="140%" height="160%">
+    <feDropShadow dx="0" dy="0.75" stdDeviation="0.75" flood-color="#000" flood-opacity="0.22"/>
+    </filter>
+  </defs><symbol id="cctn-logo" viewBox="0 0 182 26" fill="currentColor"><g transform="translate(0.252 0.24)"><g transform="translate(0 0)"><path d="M106.34,14.071a2.879,2.879,0,0,1-3.031,2.821H99.73a2.877,2.877,0,0,1-3.03-2.821V9.76a2.878,2.878,0,0,1,3.03-2.821h3.578A2.879,2.879,0,0,1,106.34,9.76Zm-3.031-9.885H99.73c-3.948,0-6.542,2.3-6.542,5.128v5.2c0,2.827,2.594,5.128,6.542,5.128h3.578c3.948,0,6.542-2.3,6.542-5.128v-5.2c0-2.827-2.594-5.128-6.542-5.128" transform="translate(32.925 1.365)" /><path d="M79.174,14.071a2.879,2.879,0,0,1-3.031,2.821H72.564a2.877,2.877,0,0,1-3.03-2.821V9.76a2.878,2.878,0,0,1,3.03-2.821h3.578A2.879,2.879,0,0,1,79.174,9.76ZM76.142,4.186H72.564c-3.948,0-6.542,2.3-6.542,5.128v5.2c0,2.827,2.594,5.128,6.542,5.128h3.578c3.948,0,6.542-2.3,6.542-5.128v-5.2c0-2.827-2.594-5.128-6.542-5.128" transform="translate(23.327 1.365)" /><path d="M129.5,7.012h8.809V4.259H129.5c-3.948,0-6.542,2.3-6.542,5.13v5.006c0,2.829,2.594,5.13,6.542,5.13h8.809V16.771H129.5a2.879,2.879,0,0,1-3.031-2.821v-.683h11.783V10.515H126.466V9.833A2.879,2.879,0,0,1,129.5,7.012" transform="translate(43.442 1.389)" /><path d="M53.238,9.388V14.4c0,2.827,2.594,5.128,6.542,5.128h7.886V16.646H59.907a2.879,2.879,0,0,1-3.03-2.821V9.959a2.879,2.879,0,0,1,3.03-2.821h7.759V4.26H59.78c-3.948,0-6.542,2.3-6.542,5.128" transform="translate(18.81 1.389)" /><path d="M51.861,14.071a2.879,2.879,0,0,1-3.031,2.821H45.252a2.878,2.878,0,0,1-3.031-2.821V9.76a2.879,2.879,0,0,1,3.031-2.821h3.577A2.879,2.879,0,0,1,51.861,9.76ZM48.829,4.186H45.252c-3.949,0-6.543,2.3-6.543,5.128v5.2c0,2.827,2.594,5.128,6.543,5.128h3.577c3.948,0,6.542-2.3,6.542-5.128v-5.2c0-2.827-2.594-5.128-6.542-5.128" transform="translate(13.677 1.365)" /><path d="M25.925,9.388V14.4c0,2.827,2.594,5.128,6.542,5.128h7.886V16.646H32.594a2.879,2.879,0,0,1-3.03-2.821V9.959a2.879,2.879,0,0,1,3.03-2.821h7.759V4.26H32.467c-3.948,0-6.542,2.3-6.542,5.128" transform="translate(9.16 1.389)" /><path d="M121.5,16.491c0,.158-.322.217-.411.077L114.715,5.89a3.754,3.754,0,0,0-3.207-1.678c-2.738,0-3.6,1.04-3.6,2.985V19.476h3.512V7.323c0-.159.321-.219.41-.077l6.378,10.676a3.752,3.752,0,0,0,3.209,1.679c2.736,0,3.6-1.04,3.6-2.985V4.337H121.5Z" transform="translate(38.125 1.374)" /><path d="M79.627,7.19h6.384V19.444H89.65V7.19h6.385V4.312H79.627Z" transform="translate(28.134 1.406)" /><path d="M11.637,5.913A7.771,7.771,0,0,1,13.882.453H5.572A5.252,5.252,0,0,0,0,5.913a5.252,5.252,0,0,0,5.572,5.46h8.311a7.771,7.771,0,0,1-2.245-5.46" transform="translate(0 0.147)" /><path d="M16.875,8.861a2.8,2.8,0,1,1,2.86-2.8,2.831,2.831,0,0,1-2.86,2.8m0-8.861A6.123,6.123,0,0,0,10.69,6.061a6.186,6.186,0,0,0,12.369,0A6.123,6.123,0,0,0,16.875,0" transform="translate(3.777 0)" /><path d="M11.914,16.2a7.771,7.771,0,0,1-2.245,5.46H17.98a5.253,5.253,0,0,0,5.572-5.46,5.253,5.253,0,0,0-5.572-5.46H9.669a7.771,7.771,0,0,1,2.245,5.46" transform="translate(3.416 3.502)" /><path d="M6.281,13.543a2.8,2.8,0,1,1-2.86,2.8,2.831,2.831,0,0,1,2.86-2.8m0,8.861a6.061,6.061,0,1,0,0-12.12,6.061,6.061,0,1,0,0,12.12" transform="translate(0.034 3.354)" /></g></g></symbol><symbol id="kompou-logo" viewBox="0 0 635 171"><g transform="translate(-14.04 -27.26) scale(4.40833)">
+  <g filter="url(#l-ground)">
+  <rect x="6" y="15" width="36" height="27" rx="2" fill="url(#l-body)"/>
+  <path d="M21,15 H27 V23.5 L21,25 Z" fill="url(#l-tape)"/>
+  <rect x="29" y="31" width="9" height="7" rx="1" fill="#E8EEFD"/>
+  <rect x="31" y="33" width="5" height="1" rx="0.5" fill="#4A74E4"/>
+  <rect x="31" y="35" width="3" height="1" rx="0.5" fill="#4A74E4"/>
+  <g filter="url(#l-shadow)">
+  <rect x="5" y="8" width="38" height="10" rx="2" fill="url(#l-lid)"/>
+  <rect x="21" y="8" width="6" height="10" fill="url(#l-tape)"/>
+  </g>
+  </g>
+  </g>
+  <g transform="translate(199.52 6.28) scale(1)"><g fill="#1B1B1B"><path transform="translate(-7.02 100) scale(0.056818 -0.056818)" d="M312.1 349.3V682.2Q363.4 742.7 414.9 802.2Q466.3 861.8 517.9 921.5Q569.5 981.2 621.4 1041.1L1017.3 1490H1342.8L711.4 780H692ZM123.5 0V1490H388.5V1042.6V686V558.7V0ZM1045.2 0 565.8 705.2 726.2 908.4 1352.8 0Z"/><path transform="translate(133.89 100) scale(0.056818 -0.056818)" d="M111.6 0V1056H356.1V825.6H337.2Q366.1 909.8 416.8 965.7Q467.4 1021.6 533.9 1049.5Q600.3 1077.4 673.8 1077.4Q795.6 1077.4 883.9 1007.5Q972.2 937.5 991.8 825.6H959.3Q980.1 901 1030.6 957.6Q1081 1014.2 1153.9 1045.8Q1226.9 1077.4 1313.9 1077.4Q1413.9 1077.4 1494.1 1034Q1574.3 990.6 1620.9 905.9Q1667.6 821.3 1667.6 697V0H1414.8V661Q1414.8 765.3 1357.4 814.2Q1300 863.1 1219.3 863.1Q1155.7 863.1 1109.4 835.8Q1063.1 808.4 1037.8 760.1Q1012.4 711.8 1012.4 648.2V0H766.8V672.6Q766.8 759.3 713 811.2Q659.2 863.1 575.1 863.1Q518.5 863.1 470.4 836.4Q422.4 809.8 393.4 757.9Q364.4 706 364.4 630.3V0Z"/><path transform="translate(234.17 100) scale(0.056818 -0.056818)" d="M111.6 -418V1056H360.4V908.6H363.5Q396.4 965.1 445 1002.5Q493.6 1039.9 554.5 1058.7Q615.4 1077.4 683.4 1077.4Q819.6 1077.4 922.1 1008.1Q1024.6 938.7 1081.9 815Q1139.3 691.4 1139.3 528.7Q1139.3 364.6 1082.5 240.7Q1025.6 116.8 923 47.7Q820.4 -21.4 682 -21.4Q613.3 -21.4 554.1 -1.4Q494.9 18.6 447.5 58.6Q400.1 98.6 367.1 158.6H364.4V-418ZM622.5 189.5Q701.2 189.5 759.7 228.9Q818.2 268.4 851 344.1Q883.8 419.9 883.8 528.7Q883.8 638.2 851 713.6Q818.2 789 759.7 828.4Q701.2 867.8 622.5 867.8Q540.4 867.8 479 825.9Q417.6 783.9 384 707.8Q350.4 631.8 350.4 528.7Q350.4 426.3 384 349.9Q417.6 273.5 479 231.5Q540.4 189.5 622.5 189.5Z"/><path transform="translate(367.19 100) scale(0.056818 -0.056818)" d="M488.1 -21.4Q378.1 -21.4 292.9 26.5Q207.6 74.4 159.6 167.8Q111.6 261.1 111.6 396.4V1056H364.4V436.5Q364.4 320.4 420.5 260.2Q476.6 200.1 577.3 200.1Q643.5 200.1 695.7 227.1Q747.9 254.2 778 311.6Q808.2 369.1 808.2 458.9V1056H1061V0H812.5V268.6H862Q811 128 718.5 53.3Q626 -21.4 488.1 -21.4Z"/></g><g fill="#1A47B8"><path transform="translate(68.38 100) scale(0.056818 -0.056818)" d="M583.6 -24Q428.6 -24 311.1 45.4Q193.6 114.8 128.1 238.8Q62.6 362.8 62.6 526.7Q62.6 691.2 128.1 815.7Q193.6 940.2 311.1 1010.1Q428.6 1080 583.6 1080Q739.6 1080 856.6 1010.1Q973.6 940.2 1039.1 815.7Q1104.6 691.2 1104.6 526.7Q1104.6 362.8 1039.1 238.8Q973.6 114.8 856.6 45.4Q739.6 -24 583.6 -24ZM583.6 186.9Q664.9 186.9 724.4 228Q783.8 269 816.4 345.6Q849 422.1 849 526.7Q849 633 816.4 709.3Q783.8 785.7 724.4 827.4Q664.9 869.1 583.6 869.1Q503.3 869.1 443.3 827.7Q383.4 786.3 350.8 709.6Q318.2 633 318.2 526.7Q318.2 421.5 350.8 345.3Q383.4 269 443 228Q502.7 186.9 583.6 186.9Z"/><path transform="translate(301.67 100) scale(0.056818 -0.056818)" d="M583.6 -24Q428.6 -24 311.1 45.4Q193.6 114.8 128.1 238.8Q62.6 362.8 62.6 526.7Q62.6 691.2 128.1 815.7Q193.6 940.2 311.1 1010.1Q428.6 1080 583.6 1080Q739.6 1080 856.6 1010.1Q973.6 940.2 1039.1 815.7Q1104.6 691.2 1104.6 526.7Q1104.6 362.8 1039.1 238.8Q973.6 114.8 856.6 45.4Q739.6 -24 583.6 -24ZM583.6 186.9Q664.9 186.9 724.4 228Q783.8 269 816.4 345.6Q849 422.1 849 526.7Q849 633 816.4 709.3Q783.8 785.7 724.4 827.4Q664.9 869.1 583.6 869.1Q503.3 869.1 443.3 827.7Q383.4 786.3 350.8 709.6Q318.2 633 318.2 526.7Q318.2 421.5 350.8 345.3Q383.4 269 443 228Q502.7 186.9 583.6 186.9Z"/></g></g>
+  <text x="200.52" y="157.89" fill="#5C5C5C" font-family="'Segoe UI Variable Text', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18">Windows Installer packages from TypeScript</text></symbol></svg>
+<header class="top"><div class="wrap">
+<a class="logo" href="https://www.cocotone.jp/" aria-label="株式会社COCOTONE"><svg viewBox="0 0 182 26" aria-hidden="true"><use href="#cctn-logo"/></svg></a>
+<a class="prod" href="https://cocotone.github.io/kompou/" aria-label="kompou の公式サイト"><svg viewBox="0 0 635 171" aria-hidden="true"><use href="#kompou-logo"/></svg></a><span class="doclabel">検証の記録</span>
+<nav aria-label="資料の切り替え"><a href="../README.html">一覧</a><a href="../docs/build-report.html" aria-current="page">検証の記録</a><a href="../docs/findings.md">調査結果</a><a href="../docs/setup.md">準備</a></nav>
+</div></header>
+<main>
+<div class="hero">
+<div class="orbs" aria-hidden="true"><i style="width:760px;height:760px;right:-220px;top:-260px"></i><i class="w" style="width:200px;height:200px;right:43%;top:56%"></i><i style="width:420px;height:420px;left:-180px;bottom:-200px"></i></div>
+<div class="wrap">
+<div class="cols">
+<div>
+<div class="kicker">何を確かめ、何がまだか</div>
+<h1><span>ビルド検証の記録</span></h1>
+<p class="lead">計測日：2026-12-19</p>
+<div class="btns"><a class="btn primary" href="#結果">結果を見る</a><a class="btn" href="#未検証の項目">未検証の項目</a></div>
+</div>
+<aside class="record" aria-label="検証の記録">
+<div class="head"><div><div class="en">Build Record</div><div class="title">検証の記録</div></div><div class="seal"><b>作成<br>成功</b><small>BUILD OK</small></div></div>
+<dl><dt>サンプル</dt><dd>14 件</dd><dt>インストーラ</dt><dd>46 個中 46 個が成功<small>MSI 21、pkg 14、dmg 11</small></dd><dt>環境</dt><dd>Mac 1 台<small>kompou 1.3.0（公開前）、2026-12-19</small></dd><dt>実機への導入</dt><dd class="yet">未検証<small>Windows と Mac で、これから確かめる</small></dd></dl>
+</aside>
+</div>
+<nav class="chips" aria-label="この資料の内容"><a href="#結論"><b>01</b>結論</a><a href="#環境"><b>02</b>環境</a><a href="#結果"><b>03</b>結果</a><a href="#追加で確かめたこと"><b>04</b>追加で確かめたこと</a><a href="#失敗の原因と切り分け"><b>05</b>失敗の原因と切り分け</a><a href="#未検証の項目"><b>06</b>未検証の項目</a><a href="#表を更新するには"><b>07</b>表を更新するには</a></nav>
+</div>
+</div>
+<section id="結論" class="band">
+<div class="wrap">
+<div class="head2"><div class="num"><b>01</b>Summary</div><h2><span>結論</span></h2></div>
+<div class="body">
+<ul><li>14 件のサンプルは、この Mac ですべてビルドできました。失敗とスキップは 0 件です。</li><li>インストーラ 1 つの作成は、最も長いもので約 4 秒でした。多くは 1 秒かかっていません。</li><li>確かめたのは「作れること」と「中身が想定どおりであること」です。<strong>Windows と Mac の実機へのインストールは、1 件も行っていません。</strong></li></ul>
+</div>
+</div>
+</section>
+<section id="環境">
+<div class="wrap">
+<div class="head2"><div class="num"><b>02</b>Environment</div><h2><span>環境</span></h2></div>
+<div class="body">
+<div class="tbl scroll" tabindex="0"><table>
+<thead><tr><th scope="col">項目</th><th scope="col">内容</th></tr></thead>
+<tbody>
+<tr><td>ホスト</td><td data-l="内容">macOS 27.3、Apple M4、メモリ 32 GB</td></tr>
+<tr><td>kompou</td><td data-l="内容">1.3.0（macOS universal 版。公開前の配布物）</td></tr>
+<tr><td>Rust</td><td data-l="内容">1.100.1、cargo-xwin 0.25.0、tauri-cli 2.10.0</td></tr>
+<tr><td>そのほか</td><td data-l="内容">Go 1.27.5、JDK 25.0.5.1（Temurin）、Deno 2.9.9、Swift 6.4.4</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</section>
+<section id="結果" class="band">
+<div class="wrap">
+<div class="head2"><div class="num"><b>03</b>Result</div><h2><span>結果</span></h2></div>
+<div class="body">
+<p><code>scripts/build-all</code> の出力です。全体で 3 分 6 秒かかりました。</p>
+<p><strong>数値の見方</strong></p>
+<ul><li>1 回だけ計測した値です。サンプルの生成物を消してから始めました。</li><li>ライブラリや Windows SDK のダウンロードは、含まれていません。Go は、前のビルドの結果を一部使い回しています。</li><li>「結果」の成功は、作成できて、備考の検査にも合格したことを示します。</li><li>所要時間が「-」のものは、まとめて作る工程の中で作ったため、個別の時間がありません。下の「パッケージング以外の工程」に合計があります。</li></ul>
+<h3 id="パッケージング">パッケージング</h3>
+<div class="tbl scroll wide" tabindex="0"><table>
+<thead><tr><th scope="col">ユースケース</th><th scope="col">ターゲット</th><th scope="col">ホスト OS</th><th scope="col">結果</th><th scope="col" class="r">所要時間（秒）</th><th scope="col" class="r">成果物のサイズ</th><th scope="col">成果物</th><th scope="col">備考</th></tr></thead>
+<tbody>
+<tr><td>windows-release-from-mac</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.13</td><td class="r" data-l="成果物のサイズ">708 KB</td><td data-l="成果物"><code>greet-1.0.0-x64.msi</code></td><td data-l="備考">inspect で読めた（1 ファイル）</td></tr>
+<tr><td>windows-release-from-mac</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.12</td><td class="r" data-l="成果物のサイズ">708 KB</td><td data-l="成果物"><code>greet-1.1.0-x64.msi</code></td><td data-l="備考">inspect で読めた（1 ファイル）</td></tr>
+<tr><td>internal-tools-and-configs</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.02</td><td class="r" data-l="成果物のサイズ">28 KB</td><td data-l="成果物"><code>it-settings-1.0.0.msi</code></td><td data-l="備考">inspect で読めた（6 ファイル）</td></tr>
+<tr><td>internal-tools-and-configs</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.02</td><td class="r" data-l="成果物のサイズ">15 KB</td><td data-l="成果物"><code>it-settings-1.0.0.pkg</code></td><td data-l="備考">pkgutil で展開できた（5 ファイル）</td></tr>
+<tr><td>internal-tools-and-configs</td><td data-l="ターゲット">dmg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.02</td><td class="r" data-l="成果物のサイズ">18 KB</td><td data-l="成果物"><code>it-settings-1.0.0.dmg</code></td><td data-l="備考">hdiutil の検証に合格</td></tr>
+<tr><td>it-admin-mdm-packaging</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.12</td><td class="r" data-l="成果物のサイズ">804 KB</td><td data-l="成果物"><code>VendorViewer-4.2.0.msi</code></td><td data-l="備考">inspect で読めた（2 ファイル）</td></tr>
+<tr><td>it-admin-mdm-packaging</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.22</td><td class="r" data-l="成果物のサイズ">1.4 MB</td><td data-l="成果物"><code>VendorViewer-4.2.0.pkg</code></td><td data-l="備考">pkgutil で展開できた（3 ファイル）</td></tr>
+<tr><td>it-admin-mdm-packaging</td><td data-l="ターゲット">dmg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.25</td><td class="r" data-l="成果物のサイズ">1.4 MB</td><td data-l="成果物"><code>VendorViewer-4.2.0.dmg</code></td><td data-l="備考">hdiutil の検証に合格</td></tr>
+<tr><td>ci-runner-consolidation</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.11</td><td class="r" data-l="成果物のサイズ">748 KB</td><td data-l="成果物"><code>relay-1.0.0.msi</code></td><td data-l="備考">inspect で読めた（1 ファイル）</td></tr>
+<tr><td>ci-runner-consolidation</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.21</td><td class="r" data-l="成果物のサイズ">1.4 MB</td><td data-l="成果物"><code>relay-1.0.0.pkg</code></td><td data-l="備考">pkgutil で展開できた（1 ファイル）</td></tr>
+<tr><td>ci-runner-consolidation</td><td data-l="ターゲット">dmg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.25</td><td class="r" data-l="成果物のサイズ">1.4 MB</td><td data-l="成果物"><code>relay-1.0.0.dmg</code></td><td data-l="備考">hdiutil の検証に合格</td></tr>
+<tr><td>split-build-and-packaging</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.04</td><td class="r" data-l="成果物のサイズ">140 KB</td><td data-l="成果物"><code>signboard.msi</code></td><td data-l="備考">inspect で読めた（1 ファイル）</td></tr>
+<tr><td>split-build-and-packaging</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.02</td><td class="r" data-l="成果物のサイズ">26 KB</td><td data-l="成果物"><code>signboard.pkg</code></td><td data-l="備考">pkgutil で展開できた（3 ファイル）</td></tr>
+<tr><td>split-build-and-packaging</td><td data-l="ターゲット">dmg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.03</td><td class="r" data-l="成果物のサイズ">29 KB</td><td data-l="成果物"><code>signboard.dmg</code></td><td data-l="備考">hdiutil の検証に合格</td></tr>
+<tr><td>saas-agent-distribution</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">-</td><td class="r" data-l="成果物のサイズ">1.2 MB</td><td data-l="成果物"><code>example-agent-1.0.0-acme.msi</code></td><td data-l="備考">中の設定が顧客と一致</td></tr>
+<tr><td>saas-agent-distribution</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">-</td><td class="r" data-l="成果物のサイズ">2.2 MB</td><td data-l="成果物"><code>example-agent-1.0.0-acme.pkg</code></td><td data-l="備考">取り出したエージェントが顧客の設定を読んだ</td></tr>
+<tr><td>saas-agent-distribution</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">-</td><td class="r" data-l="成果物のサイズ">1.2 MB</td><td data-l="成果物"><code>example-agent-1.0.0-globex.msi</code></td><td data-l="備考">中の設定が顧客と一致</td></tr>
+<tr><td>saas-agent-distribution</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">-</td><td class="r" data-l="成果物のサイズ">2.2 MB</td><td data-l="成果物"><code>example-agent-1.0.0-globex.pkg</code></td><td data-l="備考">取り出したエージェントが顧客の設定を読んだ</td></tr>
+<tr><td>saas-agent-distribution</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">-</td><td class="r" data-l="成果物のサイズ">1.2 MB</td><td data-l="成果物"><code>example-agent-1.0.0-initech.msi</code></td><td data-l="備考">中の設定が顧客と一致</td></tr>
+<tr><td>saas-agent-distribution</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">-</td><td class="r" data-l="成果物のサイズ">2.2 MB</td><td data-l="成果物"><code>example-agent-1.0.0-initech.pkg</code></td><td data-l="備考">取り出したエージェントが顧客の設定を読んだ</td></tr>
+<tr><td>tauri-app-release</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.40</td><td class="r" data-l="成果物のサイズ">2.5 MB</td><td data-l="成果物"><code>memo.msi</code></td><td data-l="備考">inspect で読めた（1 ファイル）</td></tr>
+<tr><td>tauri-app-release</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.52</td><td class="r" data-l="成果物のサイズ">3.9 MB</td><td data-l="成果物"><code>memo.pkg</code></td><td data-l="備考">pkgutil で展開できた（3 ファイル）</td></tr>
+<tr><td>tauri-app-release</td><td data-l="ターゲット">dmg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.62</td><td class="r" data-l="成果物のサイズ">3.9 MB</td><td data-l="成果物"><code>memo.dmg</code></td><td data-l="備考">hdiutil の検証に合格</td></tr>
+<tr><td>rust-gui-release</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.38</td><td class="r" data-l="成果物のサイズ">2.9 MB</td><td data-l="成果物"><code>palette.msi</code></td><td data-l="備考">inspect で読めた（1 ファイル）</td></tr>
+<tr><td>rust-gui-release</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.52</td><td class="r" data-l="成果物のサイズ">4.6 MB</td><td data-l="成果物"><code>palette.pkg</code></td><td data-l="備考">pkgutil で展開できた（2 ファイル）</td></tr>
+<tr><td>rust-gui-release</td><td data-l="ターゲット">dmg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.64</td><td class="r" data-l="成果物のサイズ">4.6 MB</td><td data-l="成果物"><code>palette.dmg</code></td><td data-l="備考">hdiutil の検証に合格</td></tr>
+<tr><td>java-app-packaging</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.83</td><td class="r" data-l="成果物のサイズ">18.2 MB</td><td data-l="成果物"><code>ledger.msi</code></td><td data-l="備考">inspect で読めた（94 ファイル）</td></tr>
+<tr><td>java-app-packaging</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.14</td><td class="r" data-l="成果物のサイズ">16.8 MB</td><td data-l="成果物"><code>ledger.pkg</code></td><td data-l="備考">pkgutil で展開できた（45 ファイル）</td></tr>
+<tr><td>java-app-packaging</td><td data-l="ターゲット">dmg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.57</td><td class="r" data-l="成果物のサイズ">16.7 MB</td><td data-l="成果物"><code>ledger.dmg</code></td><td data-l="備考">hdiutil の検証に合格</td></tr>
+<tr><td>js-cli-release</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">4.17</td><td class="r" data-l="成果物のサイズ">31.8 MB</td><td data-l="成果物"><code>csvstat.msi</code></td><td data-l="備考">inspect で読めた（1 ファイル）</td></tr>
+<tr><td>js-cli-release</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">2.74</td><td class="r" data-l="成果物のサイズ">28.5 MB</td><td data-l="成果物"><code>csvstat.pkg</code></td><td data-l="備考">pkgutil で展開できた（1 ファイル）</td></tr>
+<tr><td>js-cli-release</td><td data-l="ターゲット">dmg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">3.47</td><td class="r" data-l="成果物のサイズ">28.4 MB</td><td data-l="成果物"><code>csvstat.dmg</code></td><td data-l="備考">hdiutil の検証に合格</td></tr>
+<tr><td>ai-built-tools</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">-</td><td class="r" data-l="成果物のサイズ">156 KB</td><td data-l="成果物"><code>todo-count-1.0.0.msi</code></td><td data-l="備考">inspect で読めた（1 ファイル）</td></tr>
+<tr><td>ai-built-tools</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">-</td><td class="r" data-l="成果物のサイズ">319 KB</td><td data-l="成果物"><code>todo-count-1.0.0.pkg</code></td><td data-l="備考">pkgutil で展開できた（1 ファイル）</td></tr>
+<tr><td>ai-built-tools</td><td data-l="ターゲット">dmg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">-</td><td class="r" data-l="成果物のサイズ">324 KB</td><td data-l="成果物"><code>todo-count-1.0.0.dmg</code></td><td data-l="備考">hdiutil の検証に合格</td></tr>
+<tr><td>ai-built-tools</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">-</td><td class="r" data-l="成果物のサイズ">876 KB</td><td data-l="成果物"><code>slugify-1.0.0.msi</code></td><td data-l="備考">inspect で読めた（1 ファイル）</td></tr>
+<tr><td>ai-built-tools</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">-</td><td class="r" data-l="成果物のサイズ">1.6 MB</td><td data-l="成果物"><code>slugify-1.0.0.pkg</code></td><td data-l="備考">pkgutil で展開できた（1 ファイル）</td></tr>
+<tr><td>ai-built-tools</td><td data-l="ターゲット">dmg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">-</td><td class="r" data-l="成果物のサイズ">1.6 MB</td><td data-l="成果物"><code>slugify-1.0.0.dmg</code></td><td data-l="備考">hdiutil の検証に合格</td></tr>
+<tr><td>audio-plugin-release</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.02</td><td class="r" data-l="成果物のサイズ">24 KB</td><td data-l="成果物"><code>example-synth.msi</code></td><td data-l="備考">inspect で読めた（3 ファイル）</td></tr>
+<tr><td>audio-plugin-release</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.02</td><td class="r" data-l="成果物のサイズ">12 KB</td><td data-l="成果物"><code>example-synth.pkg</code></td><td data-l="備考">pkgutil で展開できた（5 ファイル）</td></tr>
+<tr><td>audio-plugin-release</td><td data-l="ターゲット">dmg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.02</td><td class="r" data-l="成果物のサイズ">17 KB</td><td data-l="成果物"><code>example-synth.dmg</code></td><td data-l="備考">hdiutil の検証に合格</td></tr>
+<tr><td>msi-inspection</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.02</td><td class="r" data-l="成果物のサイズ">24 KB</td><td data-l="成果物"><code>incoming-1.0.0.msi</code></td><td data-l="備考">inspect で読めた（1 ファイル）</td></tr>
+<tr><td>msi-inspection</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.03</td><td class="r" data-l="成果物のサイズ">1.3 MB</td><td data-l="成果物"><code>incoming-2.0.0.msi</code></td><td data-l="備考">inspect で読めた（1 ファイル）</td></tr>
+<tr><td>installer-migration</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.02</td><td class="r" data-l="成果物のサイズ">24 KB</td><td data-l="成果物"><code>legacy-3.2.0.msi</code></td><td data-l="備考">inspect で読めた（2 ファイル）</td></tr>
+<tr><td>installer-migration</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">-</td><td class="r" data-l="成果物のサイズ">24 KB</td><td data-l="成果物"><code>rebuilt.msi</code></td><td data-l="備考">元の MSI と違いなし</td></tr>
+<tr><td>installer-migration</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.02</td><td class="r" data-l="成果物のサイズ">24 KB</td><td data-l="成果物"><code>legacy-3.3.0.msi</code></td><td data-l="備考">inspect で読めた（2 ファイル）</td></tr>
+</tbody></table></div>
+<h3 id="ビルドなどパッケージング以外の工程">ビルドなど、パッケージング以外の工程</h3>
+<div class="tbl scroll wide" tabindex="0"><table>
+<thead><tr><th scope="col">ユースケース</th><th scope="col">工程</th><th scope="col">ホスト OS</th><th scope="col">結果</th><th scope="col" class="r">所要時間（秒）</th></tr></thead>
+<tbody>
+<tr><td>windows-release-from-mac</td><td data-l="工程">cargo xwin build（x86_64-pc-windows-msvc）</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.50</td></tr>
+<tr><td>it-admin-mdm-packaging</td><td data-l="工程">ダミーのアプリを用意</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.45</td></tr>
+<tr><td>ci-runner-consolidation</td><td data-l="工程">go build（Windows、macOS の Intel と Apple シリコン）</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.35</td></tr>
+<tr><td>split-build-and-packaging</td><td data-l="工程">Windows 版をビルド（CI では Windows の runner）</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.26</td></tr>
+<tr><td>split-build-and-packaging</td><td data-l="工程">macOS 版をビルド（CI では macOS の runner）</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.13</td></tr>
+<tr><td>saas-agent-distribution</td><td data-l="工程">エージェントをビルド</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.68</td></tr>
+<tr><td>saas-agent-distribution</td><td data-l="工程">顧客 3 社分の MSI と pkg をまとめて生成</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.59</td></tr>
+<tr><td>tauri-app-release</td><td data-l="工程">Windows 版をビルド（cargo-xwin）</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">39.42</td></tr>
+<tr><td>tauri-app-release</td><td data-l="工程">macOS 版をビルド（ユニバーサル）</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">44.45</td></tr>
+<tr><td>tauri-app-release</td><td data-l="工程">ビルド結果を集める</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.03</td></tr>
+<tr><td>rust-gui-release</td><td data-l="工程">Windows 版をビルド（cargo-xwin）</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">22.42</td></tr>
+<tr><td>rust-gui-release</td><td data-l="工程">macOS 版をビルド（Intel と Apple シリコン）</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">40.69</td></tr>
+<tr><td>rust-gui-release</td><td data-l="工程">.app を組み立てる</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.06</td></tr>
+<tr><td>java-app-packaging</td><td data-l="工程">javac と jar</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.40</td></tr>
+<tr><td>java-app-packaging</td><td data-l="工程">jlink：macOS 用の実行環境</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.22</td></tr>
+<tr><td>java-app-packaging</td><td data-l="工程">jlink：Windows 用の実行環境</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.26</td></tr>
+<tr><td>js-cli-release</td><td data-l="工程">deno compile（Windows x64、macOS Apple シリコン）</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.85</td></tr>
+<tr><td>ai-built-tools</td><td data-l="工程">to-installer.sh rust-tool（ビルドから 3 形式の作成まで）</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.02</td></tr>
+<tr><td>ai-built-tools</td><td data-l="工程">to-installer.sh go-tool（ビルドから 3 形式の作成まで）</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.43</td></tr>
+<tr><td>audio-plugin-release</td><td data-l="工程">ダミーのプラグインを用意</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.03</td></tr>
+<tr><td>msi-inspection</td><td data-l="工程">2.0.0 を審査（1.0.0 と比較）</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.02</td></tr>
+<tr><td>installer-migration</td><td data-l="工程">変換して作り直し、元と比べる</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.03</td></tr>
+<tr><td>installer-migration</td><td data-l="工程">次の版の定義を作る</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.01</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</section>
+<section id="追加で確かめたこと">
+<div class="wrap">
+<div class="head2"><div class="num"><b>04</b>More Checks</div><h2><span>追加で確かめたこと</span></h2></div>
+<div class="body">
+<div class="tbl scroll" tabindex="0"><table>
+<thead><tr><th scope="col">内容</th><th scope="col">結果</th></tr></thead>
+<tbody>
+<tr><td>顧客 100 社分のエージェント（MSI と pkg、計 200 個）の一括生成</td><td data-l="結果">4 つ同時で 14.4 秒、1 つずつで 54.7 秒</td></tr>
+<tr><td>kompou とは別の道具（pymsi）で MSI を読む</td><td data-l="結果">21 個すべて読めた</td></tr>
+<tr><td>同じ入力から 2 回作った pkg / dmg の比較（<code>SOURCE_DATE_EPOCH</code> を固定）</td><td data-l="結果">バイト単位で一致</td></tr>
+<tr><td>Apple シリコン版と Intel 版（Rosetta）の kompou で作った pkg の比較</td><td data-l="結果">バイト単位で一致</td></tr>
+<tr><td>WiX で作られた公開中の MSI（GitHub CLI）の変換と作り直し</td><td data-l="結果">成功。違いは、kompou の文書が動作に影響しないとしている種類だけ</td></tr>
+<tr><td>日本語の製品名</td><td data-l="結果">既定のままでは失敗し、<code>--culture ja-JP</code> を付けるか、エラーの案内どおりに文字コードと言語を指定すると成功</td></tr>
+<tr><td>kompou 1.2.0 で pkg を作る</td><td data-l="結果"><code>KOMPOU0005</code> で失敗（未対応のため）</td></tr>
+<tr><td>GitHub Actions のワークフロー 3 つの構文検査（actionlint）</td><td data-l="結果">指摘なし</td></tr>
+</tbody></table></div>
+<p>GUI ライブラリを、Mac から Windows 向けにビルドした結果です。</p>
+<div class="tbl scroll" tabindex="0"><table>
+<thead><tr><th scope="col">ライブラリ</th><th scope="col">結果</th></tr></thead>
+<tbody>
+<tr><td>Tauri 2、egui / eframe 0.38</td><td data-l="結果">成功。MSI まで作成</td></tr>
+<tr><td>Iced 0.14</td><td data-l="結果">成功（ビルドだけ）</td></tr>
+<tr><td>GPUI 0.3</td><td data-l="結果">デバッグビルドは成功、<strong>リリースビルドは失敗</strong></td></tr>
+</tbody></table></div>
+</div>
+</div>
+</section>
+<section id="失敗の原因と切り分け" class="band">
+<div class="wrap">
+<div class="head2"><div class="num"><b>05</b>Failures</div><h2><span>失敗の原因と切り分け</span></h2></div>
+<div class="body">
+<div class="tbl scroll" tabindex="0"><table>
+<thead><tr><th scope="col">起きたこと</th><th scope="col">原因</th><th scope="col">対応</th></tr></thead>
+<tbody>
+<tr><td>GPUI のリリースビルドが止まる</td><td data-l="原因">GPUI 側の制約。シェーダーの変換に、Windows 専用の <code>fxc.exe</code> を使う</td><td data-l="対応">Windows で変換したファイルを渡す方法がある（未検証）</td></tr>
+<tr><td>Mac で <code>--validate</code> が失敗する（<code>KOMPOU5003</code>）</td><td data-l="原因">kompou 側の制約。ICE 検証は Windows の機能を使う</td><td data-l="対応">Windows で検証する。<a href="./proposals.md#10-macos--linux-でも-ice-に相当する検査をする">提案 10</a></td></tr>
+<tr><td>ファイアウォールのポート番号が <code>inspect</code> に出ない</td><td data-l="原因">kompou 側の制約</td><td data-l="対応">処理の名前で気づけるところまでを検査。<a href="./proposals.md#6-inspect-と-diff-で危険な設定の中身まで表示する">提案 6</a></td></tr>
+<tr><td>Tauri の Windows 版がリンクで失敗</td><td data-l="原因">サンプル側の問題。<code>+crt-static</code> の指定が Tauri の設定とぶつかった</td><td data-l="対応">指定を外した</td></tr>
+<tr><td>egui の Windows 版が <code>File exists</code> で失敗</td><td data-l="原因">手順の問題。<code>cargo-xwin</code> を 2 つ同時に動かした</td><td data-l="対応">1 つずつ動かす。<code>build-all</code> は順番に実行する</td></tr>
+<tr><td>Java の Windows 用の実行環境が作れない</td><td data-l="原因">JDK の配布物に jmods が含まれていない</td><td data-l="対応">別に配布されている jmods を使う</td></tr>
+<tr><td>最初の計測で、数秒の処理に約 300 秒かかった</td><td data-l="原因">計測の問題。Mac がスリープしていた</td><td data-l="対応">スリープ中は進まない時計に変え、スリープを防いで測り直した</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</section>
+<section id="未検証の項目">
+<div class="wrap">
+<div class="head2"><div class="num"><b>06</b>Not Yet</div><h2><span>未検証の項目</span></h2></div>
+<div class="body">
+<div class="tbl scroll" tabindex="0"><table>
+<thead><tr><th scope="col">項目</th><th scope="col">必要なもの</th><th scope="col">手順</th></tr></thead>
+<tbody>
+<tr><td>Windows でのインストール、アップグレード、アンインストール、ICE 検証</td><td data-l="必要なもの">Windows の検証機か VM</td><td data-l="手順"><a href="./setup.md#実機での確認">実機での確認</a></td></tr>
+<tr><td>macOS での pkg のインストールとアンインストール</td><td data-l="必要なもの">検証用の Mac か VM</td><td data-l="手順">同上</td></tr>
+<tr><td>Windows、Linux 上での作成（特に「Windows で pkg を作る」）</td><td data-l="必要なもの">各 OS と、その OS 用の kompou 1.3.0</td><td data-l="手順">各 <code>example/README.md</code></td></tr>
+<tr><td>GitHub Actions での実行</td><td data-l="必要なもの">kompou 1.3.0 の公開、GitHub のリポジトリ</td><td data-l="手順"><a href="../ci-runner-consolidation/example/README.html">ci-runner-consolidation</a></td></tr>
+<tr><td>本物の証明書での署名と、Apple の公証</td><td data-l="必要なもの">コード署名証明書、Developer ID、jsign、rcodesign</td><td data-l="手順"><a href="../split-build-and-packaging/example/README.html">split-build-and-packaging</a></td></tr>
+<tr><td>Intune、Jamf Pro、Configuration Manager での配布</td><td data-l="必要なもの">各 MDM のテスト環境</td><td data-l="手順"><a href="../it-admin-mdm-packaging/example/README.html">it-admin-mdm-packaging</a></td></tr>
+<tr><td>本物のオーディオプラグイン、顧客の環境でのエージェントの動作</td><td data-l="必要なもの">実際の製品</td><td data-l="手順">各 <code>example/README.md</code></td></tr>
+</tbody></table></div>
+</div>
+</div>
+</section>
+<section id="表を更新するには" class="band">
+<div class="wrap">
+<div class="head2"><div class="num"><b>07</b>Update</div><h2><span>表を更新するには</span></h2></div>
+<div class="body">
+<pre class="term" tabindex="0"><code>caffeinate -s scripts/build-all --update-report</code></pre>
+<p>更新されるのは「結果」の表だけです。環境や結論は手で直してください。そのあと <code>node scripts/docs/build.mjs</code> で、この文書の HTML と各ページの「作成の記録」を作り直します。</p>
+</div>
+</div>
+</section>
+
+</main>
+<footer><div class="wrap">
+<div><p>画面と出力の例は、サンプルのものです。「要確認」は、根拠のある数字がまだない項目です。</p>
+<p>Windows は Microsoft グループの商標です。Mac と macOS は Apple Inc. の商標です。</p></div>
+<div class="corp"><a class="logo" href="https://www.cocotone.jp/" aria-label="株式会社COCOTONE"><svg viewBox="0 0 182 26" aria-hidden="true"><use href="#cctn-logo"/></svg></a><span>株式会社COCOTONE</span><small>© 2026 COCOTONE, Inc.</small></div>
+</div></footer>
+</body>
+</html>

@@ -64,5 +64,5 @@ Mac 用（pkg / dmg）の作成は、公開前の kompou 1.3.0 の試験的な�
 
 ## 関連資料
 
-- 営業資料の元データ：[sales/one-pager.md](./sales/one-pager.md)
+- 営業資料：[MDM で配布するパッケージを、普段の PC のまま作る](./sales/one-pager.md)
 - 届いた MSI を配る前に調べる：[届いた MSI を、入れる前に調べる](../msi-inspection/)

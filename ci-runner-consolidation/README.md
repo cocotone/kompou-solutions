@@ -63,5 +63,5 @@ Mac 用（pkg / dmg）の作成は、公開前の kompou 1.3.0 の試験的な�
 
 ## 関連資料
 
-- 営業資料の元データ：[sales/one-pager.md](./sales/one-pager.md)
+- 営業資料：[インストーラ作成のための CI コストを減らす](./sales/one-pager.md)
 - ビルドに macOS の runner が必要な場合：[ビルドとパッケージングを分ける](../split-build-and-packaging/)

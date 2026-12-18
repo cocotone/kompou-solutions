@@ -52,5 +52,5 @@ Rust のサンプルを、Mac だけで MSI にできました。MSI の作成�
 
 ## 関連資料
 
-- 営業資料の元データ：[sales/one-pager.md](./sales/one-pager.md)
+- 営業資料：[Mac だけで、Windows 版をインストーラ付きでリリース](./sales/one-pager.md)
 - Tauri のアプリの場合：[Tauri アプリを Mac だけで MSI 付きリリース](../tauri-app-release/)

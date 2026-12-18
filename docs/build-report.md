@@ -162,4 +162,4 @@ GUI ライブラリを、Mac から Windows 向けにビルドした結果です
 caffeinate -s scripts/build-all --update-report
 ```
 
-更新されるのは「結果」の表だけです。環境や結論は手で直してください。
+更新されるのは「結果」の表だけです。環境や結論は手で直してください。そのあと `node scripts/docs/build.mjs` で、この文書の HTML と各ページの「作成の記録」を作り直します。

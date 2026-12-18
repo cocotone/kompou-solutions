@@ -55,4 +55,4 @@ Mac 用（pkg / dmg）の作成は、公開前の kompou 1.3.0 の試験的な�
 
 ## 関連資料
 
-- 営業資料の元データ：[sales/one-pager.md](./sales/one-pager.md)
+- 営業資料：[インストーラ作りと署名を 1 か所に集める](./sales/one-pager.md)

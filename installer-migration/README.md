@@ -56,4 +56,4 @@ WiX 以外の道具で作った MSI と、実機での更新は未検証です�
 
 ## 関連資料
 
-- 営業資料の元データ：[sales/one-pager.md](./sales/one-pager.md)
+- 営業資料：[古いインストーラの作り方を、いまの製品から引き継ぐ](./sales/one-pager.md)

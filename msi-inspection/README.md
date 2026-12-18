@@ -51,4 +51,4 @@ MSI を読み取り、入るファイル、レジストリ、常駐プログラ�
 
 ## 関連資料
 
-- 営業資料の元データ：[sales/one-pager.md](./sales/one-pager.md)
+- 営業資料：[そのインストーラが何をするか、入れる前に分かる](./sales/one-pager.md)

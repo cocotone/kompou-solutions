@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// 図（SVG）と、README の隣に置く README.html を作る。
+// 図（SVG）と、Markdown の隣に置く HTML を作る。
+// 対象は、各 README.md、営業資料（sales/one-pager.md）、検証の記録（docs/build-report.md）。
 //
 //   node scripts/docs/build.mjs           作り直す
 //   node scripts/docs/build.mjs --check   作り直しが必要なファイルと、抜けている図を調べる（書き換えない）
 //
-// 図の元データは cases.mjs、文章の元データは各 README.md。生成した SVG と HTML は直接編集しない。
+// 図の元データは cases.mjs、文章の元データは各 Markdown。生成した SVG と HTML は直接編集しない。
 import fs from 'node:fs';
 import path from 'node:path';
 import * as figures from './svg.mjs';
@@ -31,20 +32,27 @@ for (const [dir, figs] of [['', rootFigures], ...Object.entries(cases)]) {
   }
 }
 
-// ---------- Markdown の変換（この README 群で使う書き方だけに対応） ----------
+// HTML を作る Markdown。[ファイル, 種類, ユースケース]
+const PAGES = [['README.md', 'root'], ['docs/build-report.md', 'report'],
+  ...Object.keys(cases).flatMap((d) => [[`${d}/README.md`, 'case', d], [`${d}/example/README.md`, 'example', d], [`${d}/sales/one-pager.md`, 'sales', d]])];
+const hasPage = new Set(PAGES.map(([f]) => f));
+const toHtml = (f) => f.replace(/\.md$/, '.html');
+let current = ''; // いま変換しているファイル（エラーの表示用）
+
+// ---------- Markdown の変換（この資料群で使う書き方だけに対応） ----------
 
 // GitHub の見出しの id と同じ付け方
 const slug = (s) => s.replace(/`/g, '').trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}\p{Pc}\- ]/gu, '').replace(/ /g, '-');
 
-// README があるフォルダや README.md へのリンクは、隣の README.html に向ける
+// HTML を作る Markdown と、その README があるフォルダへのリンクは、HTML に向ける
 function link(href, dir) {
   if (/^(https?:|#)/.test(href)) return href;
   const [file, hash] = href.split('#');
   const target = path.join(dir, file);
-  if (!exists(target)) problems.push(`${path.join(dir, 'README.md')}：リンク先がない ${href}`);
+  if (!exists(target)) problems.push(`${current}：リンク先がない ${href}`);
   let out = file;
-  if (/(^|\/)README\.md$/.test(file)) out = file.replace(/\.md$/, '.html');
-  else if (file.endsWith('/') && exists(path.join(target, 'README.md'))) out = `${file}README.html`;
+  if (hasPage.has(target)) out = toHtml(file);
+  else if (file.endsWith('/') && hasPage.has(path.join(target, 'README.md'))) out = `${file}README.html`;
   return out + (hash ? `#${hash}` : '');
 }
 
@@ -54,7 +62,10 @@ function inline(s, dir) {
   const hold = (html) => `\u0000${keep.push(html) - 1}\u0000`;
   s = s.replace(/`([^`]+)`/g, (_, c) => hold(c === 'TODO（要確認）' ? TODO.replace('todo', 'todo in') : `<code>${esc(c)}</code>`));
   s = esc(s)
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, href) => hold(`<a href="${link(href, dir)}">`) + t + hold('</a>'))
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, href) => {
+      const to = link(href, dir);
+      return hold(`<a href="${to}">`) + (t.endsWith('.md') && to.endsWith('.html') ? toHtml(t) : t) + hold('</a>');
+    })
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/TODO（要確認）：?/g, TODO)
     .replace(/の表の TODO を/g, `の表の「要確認」を`);
@@ -65,7 +76,7 @@ function inline(s, dir) {
 function figure(src, alt, dir) {
   const file = path.join(dir, src);
   const svg = outputs.get(file);
-  if (!svg) { problems.push(`${path.join(dir, 'README.md')}：cases.mjs にない図 ${src}`); return ''; }
+  if (!svg) { problems.push(`${current}：cases.mjs にない図 ${src}`); return ''; }
   used.add(file);
   return `<figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="${esc(alt)}">\n${svg.trim()}\n</div></figure>`;
 }
@@ -75,9 +86,9 @@ function table(rows, dir) {
   const cells = (r) => r.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
   const head = cells(rows[0]);
   const right = cells(rows[1]).map((c) => /^-+:$/.test(c));
-  const cls = head.map((h, i) => [/^kompou (導入後|を使うと)/.test(h) && 'hi', right[i] && 'r'].filter(Boolean).join(' '));
+  const cls = head.map((h, i) => [/^(kompou )?導入後$/.test(h) && 'hi', right[i] && 'r'].filter(Boolean).join(' '));
   const at = (i) => (cls[i] ? ` class="${cls[i]}"` : '');
-  return `<div class="tbl scroll" tabindex="0"><table>
+  return `<div class="tbl scroll${head.length > 4 ? ' wide' : ''}" tabindex="0"><table>
 <thead><tr>${head.map((h, i) => `<th scope="col"${at(i)}>${inline(h, dir)}</th>`).join('')}</tr></thead>
 <tbody>
 ${rows.slice(2).map((r) => `<tr>${cells(r).map((c, i) => `<td${at(i)}${i && head[i] ? ` data-l="${esc(head[i])}"` : ''}>${inline(c, dir)}</td>`).join('')}</tr>`).join('\n')}
@@ -91,7 +102,7 @@ function blocks(lines, dir) {
   while (i < lines.length) {
     const l = lines[i];
     let m;
-    if (!l.trim()) { i++; continue; }
+    if (!l.trim() || /^<!-- .* -->$/.test(l)) { i++; continue; }
     if (l.startsWith('```')) {
       const code = []; i++;
       while (i < lines.length && !lines[i].startsWith('```')) code.push(lines[i++]);
@@ -110,7 +121,7 @@ function blocks(lines, dir) {
     } else if (/^\d+\. /.test(l)) {
       out.push(`<ol>${take(/^\d+\. /).map((v) => `<li>${inline(v.replace(/^\d+\. /, ''), dir)}</li>`).join('')}</ol>`);
     } else if (/^(\s|<|#|\* )/.test(l)) {
-      throw new Error(`${dir || '.'}/README.md：対応していない書き方「${l}」`);
+      throw new Error(`${current}：対応していない書き方「${l}」`);
     } else {
       out.push(`<p>${take(/^(?!```|#|\||>|- |\d+\. |!\[)\S/).map((v) => inline(v, dir)).join('')}</p>`);
     }
@@ -128,6 +139,10 @@ const EN = {
   'CI の費用を見積もる': 'Cost', 組み込むときの注意: 'Notes', 起動のしかた: 'Launch', つまずいた点: 'Pitfalls',
   'ほかの GUI ライブラリの結果': 'Libraries', この方法の限界: 'Limits', '実際に公開されている MSI での結果': 'Result',
   ユースケース一覧: 'Use Cases', 読み方: 'Guide', ディレクトリ構成: 'Structure', ユースケースを追加するには: 'Contribute',
+  こんなお客様に: 'For You', お困りごと: 'Issue', 'kompou で解決': 'Solution', 導入前と導入後: 'Before / After',
+  期待できる効果: 'Benefit', 検証の状況: 'Evidence', 次のステップ: 'Next Step',
+  結論: 'Summary', 環境: 'Environment', 結果: 'Result', 追加で確かめたこと: 'More Checks',
+  失敗の原因と切り分け: 'Failures', 未検証の項目: 'Not Yet', 表を更新するには: 'Update',
 };
 
 const css = fs.readFileSync(path.join(HERE, 'page.css'), 'utf8');
@@ -167,6 +182,16 @@ function recordFor(dir, kind) {
       ['実機への導入', '未検証<small>Windows と Mac で、これから確かめる</small>', 'yet'],
     ]);
   }
+  if (kind === 'report') {
+    const ok = packages.filter((p) => p.result === '成功').length;
+    const n = (t) => packages.filter((p) => p.type === t).length;
+    return card('Build Record', '検証の記録', seal(packages), [
+      ['サンプル', `${new Set(packages.map((p) => p.dir)).size} 件`],
+      ['インストーラ', `${packages.length} 個中 ${ok} 個が成功<small>MSI ${n('MSI')}、pkg ${n('pkg')}、dmg ${n('dmg')}</small>`],
+      ['環境', `Mac 1 台<small>kompou 1.3.0（公開前）、${measured}</small>`],
+      ['実機への導入', '未検証<small>Windows と Mac で、これから確かめる</small>', 'yet'],
+    ]);
+  }
   const rows = packages.filter((p) => p.dir === dir);
   if (!rows.length) problems.push(`docs/build-report.md：${dir} の記録がない`);
   if (kind === 'example') {
@@ -186,8 +211,10 @@ function recordFor(dir, kind) {
   ]);
 }
 
-function page(dir, kind, caseDir) {
-  const src = read(path.join(dir, 'README.md'));
+function page(file, kind, caseDir) {
+  current = file;
+  const dir = path.dirname(file) === '.' ? '' : path.dirname(file);
+  const src = read(file);
   const lines = src.split('\n');
   const h1 = lines[0].replace(/^# /, '');
   const firstH2 = lines.findIndex((l) => l.startsWith('## '));
@@ -203,28 +230,34 @@ function page(dir, kind, caseDir) {
     if (!fence && l.startsWith('## ')) sections.push({ title: l.slice(3), lines: [] });
     else sections.at(-1).lines.push(l);
   }
-  for (const s of sections) if (!EN[s.title]) problems.push(`${path.join(dir, 'README.md')}：見出し「${s.title}」の英字がない（build.mjs の EN に足す）`);
+  for (const s of sections) if (!EN[s.title]) problems.push(`${file}：見出し「${s.title}」の英字がない（build.mjs の EN に足す）`);
 
   // 表紙
-  const one = intro.filter((l) => /^> /.test(l)).length === 1; // 一言だけの引用はリード文にする
+  const one = kind !== 'sales' && intro.filter((l) => /^> /.test(l)).length === 1; // 一言だけの引用はリード文にする
   const introHtml = one
     ? `<p class="lead">${inline(intro.find((l) => l.startsWith('> ')).slice(2), dir)}</p>`
       + blocks(intro.filter((l) => !l.startsWith('> ')), dir).replace(/<p>/g, '<p class="lead">')
-    : blocks(intro.filter((l) => !l.startsWith('>')), dir).replace(/<p>/g, '<p class="lead">');
+    : kind === 'sales' ? `<p class="lead">${esc(item.gain)}。</p>`
+      : blocks(intro.filter((l) => !l.startsWith('>')), dir).replace(/<p>/g, '<p class="lead">');
   const notice = one ? '' : blocks(intro.filter((l) => l.startsWith('>')), dir);
   const who = src.match(/^- \*\*誰が\*\*：(.+)$/m);
-  const kicker = kind === 'root' ? 'どの OS からでも、Windows と Mac のインストーラを' : kind === 'example' ? `サンプルと手順 ／ ${esc(item.title)}` : `対象：${esc(who[1])}`;
+  const kicker = {
+    root: () => 'どの OS からでも、Windows と Mac のインストーラを', report: () => '何を確かめ、何がまだか',
+    case: () => `対象：${esc(who[1])}`, example: () => `サンプルと手順 ／ ${esc(item.title)}`, sales: () => `営業資料 ／ ${esc(item.title)}`,
+  }[kind]();
   const title = h1.replace(/^サンプル：/, '');
   const btn = (href, label, primary) => `<a class="btn${primary ? ' primary' : ''}" href="${href}">${label}</a>`;
   const btns = kind === 'root' ? [btn('#ユースケース一覧', 'ユースケースを見る', 1), btn('https://cocotone.github.io/kompou/', 'kompou の公式サイト')]
+    : kind === 'report' ? [btn('#結果', '結果を見る', 1), btn('#未検証の項目', '未検証の項目')]
+    : kind === 'sales' ? [btn('#kompou-で解決', '解決のしかたを見る', 1), btn('../README.html', 'ユースケースの概要')]
     : kind === 'example' ? [btn('#手順', '手順を見る', 1), btn('../README.html', 'ユースケースの概要')]
       : [btn('#kompou-での方法', '解決のしかたを見る', 1), btn('./example/README.html', 'サンプルと手順')];
 
   const nav = [[`${up}/README.html`, '一覧', kind === 'root']];
-  if (kind !== 'root') {
-    const base = kind === 'example' ? '..' : '.';
-    nav.push([`${base}/README.html`, '概要', kind === 'case'], [`${base}/example/README.html`, 'サンプル', kind === 'example'], [`${base}/sales/one-pager.md`, '営業資料']);
-  } else nav.push(['./docs/build-report.md', '検証の記録'], ['./docs/findings.md', '調査結果'], ['./docs/setup.md', '準備']);
+  if (item) {
+    const base = kind === 'case' ? '.' : '..';
+    nav.push([`${base}/README.html`, '概要', kind === 'case'], [`${base}/example/README.html`, 'サンプル', kind === 'example'], [`${base}/sales/one-pager.html`, '営業資料', kind === 'sales']);
+  } else nav.push([`${up}/docs/build-report.html`, '検証の記録', kind === 'report'], [`${up}/docs/findings.md`, '調査結果'], [`${up}/docs/setup.md`, '準備']);
 
   const no = (i) => String(i + 1).padStart(2, '0');
   const body = sections.map((s, i) => `<section id="${slug(s.title)}"${i % 2 ? '' : ' class="band"'}>
@@ -238,20 +271,24 @@ ${i === 0 && notice ? `${notice}\n` : ''}${blocks(s.lines, dir)}
 
   // 同じ一覧の、前後のユースケース
   let more = '';
-  if (kind !== 'root') {
+  if (item) {
     const at = list.indexOf(item);
     const near = [list[(at + list.length - 1) % list.length], list[(at + 1) % list.length]];
-    const tail = kind === 'example' ? 'example/README.html' : 'README.html';
+    const tail = { case: 'README.html', example: 'example/README.html', sales: 'sales/one-pager.html' }[kind];
     more = `<section class="more-sec${sections.length % 2 ? '' : ' band'}"><div class="wrap">
 <div class="head2"><div class="num">More</div><h2>ほかのユースケース</h2></div>
 <div class="more">${near.map((c, i) => `<a href="${up}/${c.dir}/${tail}"><div class="k">${i ? 'NEXT' : 'PREV'}</div><b>${esc(c.title)}</b><span>${esc(c.gain)}</span></a>`).join('')}<a href="${up}/README.html"><div class="k">ALL</div><b>すべてのユースケース</b><span>${list.length} 件の一覧に戻る</span></a></div>
 </div></section>`;
   }
-  const label = { root: 'ソリューション集', case: 'ユースケース', example: 'サンプル' }[kind];
-  const desc = esc((one ? intro.find((l) => l.startsWith('> ')).slice(2) : kind === 'root' ? 'kompou で解決できる課題を、ユースケースごとに図と動くサンプルでまとめた資料です。' : `${item.title}：サンプルの手順と確認方法`).replace(/[`*]/g, ''));
+  const label = { root: 'ソリューション集', case: 'ユースケース', example: 'サンプル', sales: '営業資料', report: '検証の記録' }[kind];
+  const desc = esc((one ? intro.find((l) => l.startsWith('> ')).slice(2) : {
+    root: 'kompou で解決できる課題を、ユースケースごとに図と動くサンプルでまとめた資料です。',
+    report: 'kompou のサンプルで、何を確かめ、何が未検証かの記録です。',
+    example: `${item?.title}：サンプルの手順と確認方法`, sales: `${item?.title}：${item?.gain}`,
+  }[kind]).replace(/[`*]/g, ''));
 
   return `<!doctype html>
-<!-- README.md から scripts/docs/build.mjs で生成。直接編集しない -->
+<!-- ${path.basename(file)} から scripts/docs/build.mjs で生成。直接編集しない -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -300,11 +337,7 @@ ${more}
 `;
 }
 
-outputs.set('README.html', page('', 'root'));
-for (const dir of Object.keys(cases)) {
-  outputs.set(path.join(dir, 'README.html'), page(dir, 'case', dir));
-  outputs.set(path.join(dir, 'example/README.html'), page(path.join(dir, 'example'), 'example', dir));
-}
+for (const [file, kind, dir] of PAGES) outputs.set(toHtml(file), page(file, kind, dir));
 
 // ---------- 確認と書き出し ----------
 

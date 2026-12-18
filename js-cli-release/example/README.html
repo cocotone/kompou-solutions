@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=Noto+Sans+JP:wght@500;700;900&amp;family=Orbitron:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-/* README.html のスタイル。
+/* 生成する HTML のスタイル。
    色、書体、余白、部品の形は、kompou の公式サイト（kompou-site の cocotone.css と「導入資料」）に合わせている。
    角丸は使わず、細い罫線と柔らかい影でまとめる。色は kompou の青。ティールは COCOTONE のロゴだけに使う */
 :root{
@@ -63,6 +63,9 @@ code{font-family:var(--mono);font-size:.9em;letter-spacing:0;background:var(--bl
 .kicker{font-size:14px;color:var(--blue);letter-spacing:.14em;font-weight:700}
 .hero h1{font-size:clamp(25px,3.2vw,37px);margin-top:16px;line-height:1.6}
 .hero h1 span,.head2 h2 span{display:inline-block}
+/* 対応するブラウザでは、文節の切れ目で改行する */
+h1,h2,h3,th,td{word-break:auto-phrase}
+.hero h1 span{text-wrap:balance}
 .lead{margin-top:20px;color:var(--sub);max-width:34em}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .btn{display:inline-flex;align-items:center;text-decoration:none;font-size:14px;letter-spacing:.12em;padding:13px 28px;border:1px solid var(--blue);color:var(--blue);background:#fff;transition:background .2s,color .2s}
@@ -139,6 +142,14 @@ td.hi{background:#f6f8fe;color:var(--text)}
 .r{text-align:right}
 td code{white-space:normal}
 
+/* 列の多い表は、字を小さくして横にスクロールさせる */
+.wide table{font-size:12.5px;line-height:1.7;letter-spacing:0}
+.wide th{font-size:12px;letter-spacing:0;padding:10px 9px}
+.wide td{padding:9px}
+.wide td:not(:last-child){white-space:nowrap}
+.wide td:last-child{min-width:13em}
+.wide td code{white-space:nowrap;background:none;padding:0}
+
 /* 図 */
 .fig{margin:0;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);padding:20px 16px 18px}
 .body>*+.fig{margin-top:40px}
@@ -180,22 +191,48 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
   .notice{padding:20px 20px}
   .fig{padding:14px 12px 12px}
   /* 表は、1 行を 1 つのまとまりにして縦に並べる */
-  .tbl table,.tbl tbody,.tbl tr,.tbl td{display:block}
-  .tbl thead{display:none}
-  .tbl tr{padding:14px 18px;border-top:1px solid var(--line)}
-  .tbl tr:first-child{border-top:0}
-  .tbl td{padding:3px 0;border:0;text-align:left;background:none}
-  .tbl td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--blue);margin-top:4px}
+  .tbl:not(.wide) :is(table,tbody,tr,td){display:block}
+  .tbl:not(.wide) thead{display:none}
+  .tbl:not(.wide) tr{padding:14px 18px;border-top:1px solid var(--line)}
+  .tbl:not(.wide) tr:first-child{border-top:0}
+  .tbl:not(.wide) td{padding:3px 0;border:0;text-align:left;background:none}
+  .tbl:not(.wide) td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--blue);margin-top:4px}
   footer .corp{align-items:flex-start;text-align:left}
 }
+/* 印刷：A4 の縦。営業資料が 2 ページほどに収まるように詰める */
+@page{size:A4;margin:11mm 10mm}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{zoom:.66;line-height:1.75}
   .top{position:static}
+  .top .wrap{padding-top:0;padding-bottom:14px}
+  .doclabel{display:inline-block}
   .top nav,.btns,.chips,.orbs,.hint,.more-sec{display:none}
-  .hero{padding:24px 0}section{padding:28px 0}
-  .fig,.tbl,.record,.notice{break-inside:avoid;box-shadow:none}
+  .wrap{padding:0 20px;max-width:none}
+  .hero{padding:24px 0}
+  .hero .cols{grid-template-columns:1.1fr .9fr;gap:36px}
+  .hero h1{font-size:30px}
+  .record{padding:20px 24px 12px}
+  .record dl{margin-top:10px}
+  .record dt,.record dd{padding-top:6px;padding-bottom:6px}
+  section{padding:22px 0;overflow:visible}
+  .head2{margin-bottom:14px;break-inside:avoid;break-after:avoid}
+  .num{font-size:26px;margin:0 0 8px}
+  .head2 h2{font-size:20px}
+  .body>p,.body>ul,.body>ol{max-width:none}
+  .body>*+*,.body>*+.fig,.body>.fig+*{margin-top:16px}
+  .body *+h3{margin-top:26px}
+  .body ul,.body ol{gap:6px}
+  .body h3{break-after:avoid}
+  .scroll{overflow:visible}
+  .fig{padding:6px 100px}
   .fig svg{min-width:0}
-  .head2{break-after:avoid}
+  .fig,.tbl:not(.wide),.record,.notice,.term,li,tr{break-inside:avoid}
+  .fig,.tbl,.record,.notice{box-shadow:none}
+  .term{white-space:pre-wrap}
+  th{padding:8px 16px}td{padding:9px 16px}
+  .wide th,.wide td{padding:5px 8px}
+  footer .wrap{padding-top:16px;padding-bottom:16px;flex-wrap:nowrap}
 }
 </style>
 </head>
@@ -234,7 +271,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <header class="top"><div class="wrap">
 <a class="logo" href="https://www.cocotone.jp/" aria-label="株式会社COCOTONE"><svg viewBox="0 0 182 26" aria-hidden="true"><use href="#cctn-logo"/></svg></a>
 <a class="prod" href="https://cocotone.github.io/kompou/" aria-label="kompou の公式サイト"><svg viewBox="0 0 635 171" aria-hidden="true"><use href="#kompou-logo"/></svg></a><span class="doclabel">サンプル</span>
-<nav aria-label="資料の切り替え"><a href="../../README.html">一覧</a><a href="../README.html">概要</a><a href="../example/README.html" aria-current="page">サンプル</a><a href="../sales/one-pager.md">営業資料</a></nav>
+<nav aria-label="資料の切り替え"><a href="../../README.html">一覧</a><a href="../README.html">概要</a><a href="../example/README.html" aria-current="page">サンプル</a><a href="../sales/one-pager.html">営業資料</a></nav>
 </div></header>
 <main>
 <div class="hero">
@@ -335,7 +372,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="body">
 <pre class="term" tabindex="0"><code>./build.sh</code></pre>
 <ol><li>単体テストを通す</li><li><code>deno compile --target</code> で、CSV を集計する <code>csvstat</code> を OS ごとに作る</li><li>kompou で MSI / pkg / dmg にする</li></ol>
-<p>実行ファイルには Deno の本体が入るので、小さなツールでも 1 つ数十 MB 以上になります。実際のサイズは <a href="../../docs/build-report.md">ビルド検証の記録</a> にあります。</p>
+<p>実行ファイルには Deno の本体が入るので、小さなツールでも 1 つ数十 MB 以上になります。実際のサイズは <a href="../../docs/build-report.html">ビルド検証の記録</a> にあります。</p>
 <p>macOS 版は Apple シリコン用だけです。Intel の Mac にも配るときは、<code>--target x86_64-apple-darwin</code> で別に作ります。</p>
 </div>
 </div>

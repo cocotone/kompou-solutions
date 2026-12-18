@@ -61,6 +61,6 @@ echo "結果：out/build-results.md"
 if [ -n "$update" ]; then
   perl -0 -i -pe 'BEGIN { local $/; open my $f, "<", "out/build-results.md" or die; our $t = <$f> }
     s/(<!-- build-all:begin -->\n).*?(<!-- build-all:end -->)/$1\n$t\n$2/s or die "docs/build-report.md に目印がない\n"' docs/build-report.md || { echo "エラー：docs/build-report.md を更新できなかった" >&2; exit 2; }
-  echo "docs/build-report.md の表を更新した"
+  echo "docs/build-report.md の表を更新した。HTML は node scripts/docs/build.mjs で作り直す"
 fi
 [ "$failed" -eq 0 ]
