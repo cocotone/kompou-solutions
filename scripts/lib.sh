@@ -72,15 +72,22 @@ step() {
 }
 
 pack() {
-  local target=$1 out=$2 t0 t1 sec note; shift 2
+  local target=$1 out=$2 t0 t1 sec note log; shift 2
   rm -f "$out"
   mkdir -p "$(dirname "$out")"
   t0=$(now)
-  if ! "$KOMPOU" build "$@" --target "$target" -o "$out"; then
+  if ! log=$("$KOMPOU" build "$@" --target "$target" -o "$out" 2>&1); then
+    echo "$log"
     record package "$target" fail "" "" "$(basename "$out")" "kompou build が失敗"
     die "$out を作れなかった"
   fi
   t1=$(now); sec=$(elapsed "$t0" "$t1")
+  echo "$log"
+  # --baseline の検査は、版が下がっても警告だけで、終了コードは 0 になる。警告もここで失敗にする
+  if grep -q '^warning KOMPOU60' <<<"$log"; then
+    record package "$target" fail "$sec" "$(size_of "$out")" "$(basename "$out")" "前の版との比較で警告"
+    die "$out は、前の版から正しく更新できない可能性がある（上の警告を参照）"
+  fi
   if ! note=$(check_package "$out"); then
     record package "$target" fail "$sec" "$(size_of "$out")" "$(basename "$out")" "検査に失敗"
     die "$out の検査に失敗した：$note"
