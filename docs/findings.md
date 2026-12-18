@@ -29,7 +29,7 @@
 | Linux（x64、Arm64） | ○ | ○（実験的） | ○（実験的） | 文書 |
 
 - MSI は x64、x86、ARM64 向けに作れます（文書）。
-- 同じ定義とファイルから作った pkg / dmg は、どのホスト OS でもバイト単位で同じになると説明されています（文書）。この Mac で 2 回作って一致するかは、[build-report.md](./build-report.md) で確かめています。
+- 同じ定義とファイルから作った pkg / dmg は、どのホスト OS でもバイト単位で同じになると説明されています（文書）。この Mac では、2 回作ったもの、Apple シリコン版と Intel 版の kompou で作ったものが、それぞれ一致しました（[build-report.md](./build-report.md)）。ほかの OS との一致は未検証です。
 - kompou は主に Windows 向けのツールで、macOS と Linux は「二次的なプラットフォーム」と位置づけられています（文書）。
 
 macOS / Linux で MSI を作るときの制限は次のとおりです。
@@ -74,7 +74,7 @@ kompou 自身は署名せず、「何を、どの順で署名するか」を管�
 
 | # | 企画書の前提 | 実際 | 修正案 |
 | --- | --- | --- | --- |
-| 1 | pkg を作れる版が使える | 公開中の最新は v1.2.0。v1.3.0 のタグも配布ファイルも 404（2026-12-19 に確認）。文書によると、v1.3.0 より前の版は `--target pkg` を拒否する | v1.3.0 の公開を、営業開始の前提条件としてロードマップの先頭に置く |
+| 1 | pkg を作れる版が使える | 公開中の最新は v1.2.0。v1.3.0 のタグも配布ファイルも 404（2026-12-19 に確認）。1.2.0 は `--target pkg` を `KOMPOU0005` で拒否する（実行） | v1.3.0 の公開を、営業開始の前提条件としてロードマップの先頭に置く |
 | 2 | pkg も MSI と同じ完成度 | pkg / dmg は実験的。互換性の約束の対象外 | 「Mac 向けは試験提供」と明記する。正式対応の時期を決める |
 | 3 | `cargo kompou` で `Cargo.toml` から作れる | 存在しない。定義は `installer.ts` に書く | 「構想」と明記する。代わりの方法は [ai-built-tools](../ai-built-tools/) のサンプル、提案は [proposals.md](./proposals.md) |
 | 4 | Mac で作った MSI を Intune / SCCM で、Windows で作った pkg を Jamf / Intune で配布できる | 条件つき。下の「MDM の条件」を参照 | 「MDM の登録条件に合わせて作れる」に改める。MDM ごとの配布は未検証と書く |
@@ -137,6 +137,31 @@ kompou の pkg は、機能ごとのパッケージを束ねた形式です。In
    - kompou の機能から派生：届いた MSI の検査、既存 MSI の作成環境の移行
 4. 計測し、`docs/build-report.md` と各 README、営業資料に反映する。
 5. 足りない機能を `docs/proposals.md` にまとめる。
+
+## 5. 実装して分かったこと
+
+サンプルを作る中で、企画書の前提について追加で分かったことです。すべてこの Mac で実行して確かめました。
+
+| # | 企画書の記述 | 分かったこと | 修正案 |
+| --- | --- | --- | --- |
+| 18 | GPUI を Mac からビルドできるかは要検証。Iced や egui の方が通りやすい見込み | 見込みどおり。egui と Iced は成功。GPUI はデバッグビルドだけ成功し、配布用のリリースビルドは Windows 専用の `fxc.exe` が必要なため失敗 | 対応する GUI は「egui、Iced」と書く。GPUI は「Windows での作業が一部必要」とする |
+| 19 | Tauri を Mac だけで MSI 付きリリース | Windows 版のビルドから MSI の作成まで成功。LLVM の `llvm-rc` が別に必要 | 追加候補から「サンプルあり」に変える |
+| 20 | Java の jpackage を置き換える | MSI / pkg / dmg を作れた。ただし、Windows 用の jmods を別に入手する必要があり、起動用の exe は作れない | 「コマンドで使うツールから始める」と対象を絞る |
+| 21 | AI で作ったツールをコマンド 1 つで | 約 60 行のスクリプトで再現できた。ただし、製品を見分ける番号（`upgradeCode`）は、製品ごとに作って保存する必要がある | 「設定なし」ではなく「最初の 1 回だけ準備が必要」と書く |
+| 22 | 記載なし | `cargo-xwin` は、Microsoft の CRT と Windows SDK をダウンロードする。Microsoft のライセンスが適用される | Rust の説明に、ライセンスの確認が必要と加える |
+| 23 | 記載なし | 日本語の製品名は、既定のままでは失敗する。`--culture ja-JP` などの指定で成功する | 国内向けの手順書に、この指定を加える |
+| 24 | 顧客ごとのエージェントをまとめて生成できる | できた。100 社分（200 個）で約 14 秒。ただし、パッケージの中の設定は誰でも取り出せ、署名も顧客ごとに必要 | 「秘密の情報は入れない」「署名の回数が顧客の数だけ増える」を加える |
+
+### 企画書の「次のアクション」への回答
+
+| 次のアクション | 状況 |
+| --- | --- |
+| `cargo-xwin` でビルドし、kompou で MSI にする | 済み：[windows-release-from-mac](../windows-release-from-mac/example/) |
+| Windows の実機でインストールなどを確認する | 未検証。手順は[実機での確認](./setup.md#実機での確認) |
+| rcodesign と jsign で署名・公証を検証する | 未検証。手順と設定の例は [split-build-and-packaging](../split-build-and-packaging/example/) |
+| IT 管理者へのヒアリング | 未実施。[MDM の営業資料](../it-admin-mdm-packaging/sales/one-pager.md)をたたき台に使える |
+| GPUI、Iced、egui を Mac からビルドし、MSI にする | egui は MSI まで、Iced はビルドまで成功。GPUI のリリースビルドは不可 |
+| Tauri アプリを Mac だけで MSI 付きリリース | 済み：[tauri-app-release](../tauri-app-release/example/)。実機での動作は未検証 |
 
 ## 出典
 

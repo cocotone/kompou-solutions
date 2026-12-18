@@ -1,40 +1,50 @@
 # Mac 中心のチームが Windows 版を出す
 
-> Windows 機も VM もなしで、MSI 付きの Windows 版をリリースできる。
+> Windows 機も VM もなしで、MSI 付きの Windows 版を作れる。
 
 ## 対象
 
 - **誰が**：個人開発者、小規模チーム
-- **どんな状況で**：Mac で開発していて、Rust や Go などで Windows 向けのバイナリはすでに作れている
+- **どんな状況で**：Mac で開発していて、Rust や Go などで Windows 向けのプログラムはすでに作れている
 
 ## 課題
 
-Rust（`cargo-xwin`）や Go なら、Mac から Windows 向けのバイナリを作れます。しかし MSI を作るツール（WiX や `cargo-wix`）は Windows でしか動かないため、インストーラを作る工程だけが Windows に縛られています。
+Rust や Go なら、Windows 向けのプログラムを Mac で作れます。しかし、Windows の正式なインストーラ（MSI）を作る定番の道具（WiX や `cargo-wix`）は Windows 用です。インストーラを作る工程だけが Windows に縛られています。
+
+Mac で MSI を作れる道具はほかにもあります（msitools の `wixl`）。ただし、機能は WiX より限られます。
 
 ## 従来の方法とコスト
 
 | 項目 | 従来 |
 | --- | --- |
-| 必要な環境 | Windows 機、VM、または CI の Windows runner |
-| 金額 | TODO（Windows のライセンス、VM、runner 代） |
-| 工数 | TODO（Windows 環境の用意と保守） |
+| 必要な環境 | Windows 機、VM、または CI の Windows 環境 |
+| 金額 | TODO（要確認）：Windows のライセンスと VM ソフトの費用。CI を使う場合は月間の利用分数 × $0.010 / 分 |
+| 工数 | TODO（要確認）：Windows 環境の準備、更新、1 回のリリースの作業にかかる時間 |
 
 ## kompou での方法
 
-Mac でバイナリをビルドし、そのまま Mac で MSI にします。Rust なら `cargo-xwin` と組み合わせて、ビルドから MSI 作成まで Mac だけで完結します。
+Mac でプログラムをビルドし、そのまま Mac で MSI にします。Rust なら `cargo-xwin` と組み合わせて、ビルドから MSI 作成まで Mac だけで完結します。前の版から正しく更新できるかも、作るときに検査します。
 
 ## 効果
 
 | 項目 | 従来 | kompou 導入後 |
 | --- | --- | --- |
 | 必要な環境 | Mac + Windows 環境 | Mac だけ |
-| 金額 | TODO | TODO |
-| 工数 | TODO | TODO |
+| 金額 | 上の表の TODO を調べて記入 | TODO（要確認）：kompou の費用 |
+| 工数 | 上の表の TODO を調べて記入 | TODO（要確認）：お客様のプロジェクトで試して測る |
+
+**動作確認には Windows が必要です。** 毎回のリリース作業から Windows をなくせますが、出す前に一度は実際の Windows で確かめてください。
 
 ## 技術的な検証
 
+Rust のサンプルを、Mac だけで MSI にできました。MSI の作成は 1 秒かかりませんでした。Windows の実機でのインストール、更新、アンインストールは未検証です。
+
 - サンプルと手順：[example/](./example/)
+- 所要時間とサイズ：[ビルド検証の記録](../docs/build-report.md)
+
+配るときは、MSI への署名が別に必要です。署名がないと、利用者の PC に警告が出ます。
 
 ## 関連資料
 
 - 営業資料の元データ：[sales/one-pager.md](./sales/one-pager.md)
+- Tauri のアプリの場合：[Tauri アプリを Mac だけで MSI 付きリリース](../tauri-app-release/)

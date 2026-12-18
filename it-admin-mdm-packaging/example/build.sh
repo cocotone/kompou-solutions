@@ -4,7 +4,8 @@
 begin it-admin-mdm-packaging
 
 # 「他社から受け取ったアプリ」の代わりを vendor/ に用意する。
-# 実際のアプリを包むときは、この工程の代わりに vendor/ へファイルを置く
+# 実際のアプリを包むときは、この工程の代わりに vendor/ へファイルを置く。
+# 目印（vendor/.dummy）のない vendor/ は利用者のものとみなし、書き換えない
 make_vendor() {
   local v=4.2.0 app="vendor/macos/Vendor Viewer.app/Contents" a
   rm -rf vendor; mkdir -p vendor/windows "$app/MacOS" out/tmp
@@ -12,8 +13,9 @@ make_vendor() {
   for a in arm64 amd64; do go_build vendor-src darwin $a out/tmp/$a "-X main.version=$v"; done
   make_universal "$app/MacOS/Vendor Viewer" out/tmp/arm64 out/tmp/amd64
   cp vendor-src/Info.plist "$app/Info.plist"
+  touch vendor/.dummy
 }
-if [ ! -d vendor ] || [ -d out/tmp ]; then
+if [ ! -e vendor ] || [ -e vendor/.dummy ]; then
   need go "ダミーのアプリを作るのに使う：https://go.dev/dl/"
   step "ダミーのアプリを用意" make_vendor
 fi

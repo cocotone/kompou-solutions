@@ -42,7 +42,8 @@ find_kompou() {
   die "pkg / dmg に対応した kompou（1.3.0 以降）が見つからない。環境変数 KOMPOU にパスを設定する"
 }
 
-now() { perl -MTime::HiRes=time -e 'printf "%.3f", time'; }
+# 経過時間用の時計。PC がスリープしている間は進まない（macOS は CLOCK_UPTIME_RAW、ほかは CLOCK_MONOTONIC）
+now() { perl -MTime::HiRes=clock_gettime -e 'printf "%.3f", clock_gettime($^O eq "darwin" ? 8 : 1)'; }
 elapsed() { perl -e 'printf "%.2f", $ARGV[1] - $ARGV[0]' "$1" "$2"; }
 size_of() { wc -c < "$1" | tr -d ' '; }
 
