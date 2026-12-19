@@ -43,7 +43,6 @@ code{font-family:var(--mono);font-size:.9em;letter-spacing:0;background:var(--bl
 /* 背景の淡い円 */
 .orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .orbs i{position:absolute;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--gray) 0,transparent 68%);opacity:.7}
-.orbs i.w{background:var(--card);box-shadow:0 20px 60px rgba(20,57,143,.07);opacity:1}
 
 /* 表紙 */
 .hero{position:relative;padding:76px 0 84px}
@@ -81,9 +80,8 @@ h1,h2,h3,th,td{word-break:auto-phrase}
 .record .files{font-family:var(--mono);font-size:12.5px;letter-spacing:0;font-weight:600;overflow-wrap:anywhere;color:var(--blue-deep)}
 .record .files span{color:var(--faint);font-weight:500;margin-left:8px;white-space:nowrap}
 
-/* 一覧と各ユースケースの表紙：箱に詰める絵と、マス目の背景 */
+/* 表紙：箱に詰める絵と、マス目の背景 */
 .cover{padding-top:56px}
-.cells~.orbs .w{display:none}
 .hero .brand{margin-top:22px;line-height:1}
 .brand svg{width:min(100%,400px);height:auto}
 .hero .brand span{display:block;margin-top:14px;font-family:var(--serif);font-weight:600;font-size:clamp(40px,5.4vw,64px);letter-spacing:-.01em;color:var(--blue)}

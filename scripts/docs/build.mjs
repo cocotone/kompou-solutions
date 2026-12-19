@@ -203,13 +203,13 @@ const card = (en, title, mark, items) => `<aside class="record" aria-label="${ti
 
 // 表紙の絵：配りたいものが箱に入り、インストーラなどになる。中身は cases.mjs の covers
 const SLOTS = { 1: [[260, 34]], 2: [[140, 48], [380, 48]], 3: [[92, 62], [260, 34], [428, 62]], 4: [[74, 62], [196, 34], [324, 34], [446, 62]] };
-function packingArt(dir) {
+function packingArt(dir) { // ユースケース名か、ページの種類
   const { C, icon, text, arrow } = figures;
   if (!covers[dir]) { problems.push(`cases.mjs の covers に ${dir} がない`); return ''; }
-  const { items, outs, badge } = covers[dir], at = SLOTS[items.length];
+  const { items, outs, badge, aria: said } = covers[dir], at = SLOTS[items.length];
   const label = (x, y, s, o = {}) => text(x, y, s, { size: 13, weight: 700, fill: C.deep, anchor: 'middle', ...o }).svg;
   const xs = outs.length === 1 ? [160] : [44, 276];
-  const aria = `${items.map(([, s]) => s).join('、')}を kompou に渡すと、${outs.map(([, s, f]) => `${s} ${f}`).join('と、')}ができる`;
+  const aria = said ?? `${items.map(([, s]) => s).join('、')}を kompou に渡すと、${outs.map(([, s, f]) => `${s} ${f}`).join('と、')}ができる`;
   return `<svg class="art" viewBox="0 0 520 462" role="img" aria-label="${esc(aria)}">
 <circle cx="260" cy="236" r="172" fill="#ffffff" stroke="${C.edge}"/>
 <circle cx="260" cy="236" r="194" fill="none" stroke="${C.pale}" stroke-dasharray="2 10" stroke-linecap="round"/>
@@ -233,12 +233,12 @@ function packingCells() {
 }
 
 // 表紙の絵の下に置く、横長の記録
-const strip = (mark, items) => `<aside class="record strip" aria-label="作成の記録"><div><div class="en">Build Record</div><div class="title">作成の記録</div></div>
+const strip = (en, title, mark, items) => `<aside class="record strip" aria-label="${title}"><div><div class="en">${en}</div><div class="title">${title}</div></div>
 <dl>${items.map(([k, v, c]) => `<div><dt>${k}</dt><dd${c ? ` class="${c}"` : ''}>${v}</dd></div>`).join('')}</dl>${mark}</aside>`;
 
 function recordFor(dir, kind) {
   if (kind === 'root') {
-    return strip(seal(packages), [
+    return strip('Build Record', '作成の記録', seal(packages), [
       ['サンプル', `${list.length} 件すべて作成<small>インストーラは計 ${packages.length} 個</small>`],
       ['環境', `Mac 1 台<small>kompou 1.3.0（公開前）<br>${measured}</small>`],
       ['kompou の料金', '無料<small>MIT ライセンスのオープンソース</small>'],
@@ -248,16 +248,16 @@ function recordFor(dir, kind) {
   if (kind === 'report') {
     const ok = packages.filter((p) => p.result === '成功').length;
     const n = (t) => packages.filter((p) => p.type === t).length;
-    return card('Build Record', '検証の記録', seal(packages), [
+    return strip('Build Record', '検証の記録', seal(packages), [
       ['サンプル', `${new Set(packages.map((p) => p.dir)).size} 件`],
       ['インストーラ', `${packages.length} 個中 ${ok} 個が成功<small>MSI ${n('MSI')}、pkg ${n('pkg')}、dmg ${n('dmg')}</small>`],
-      ['環境', `Mac 1 台<small>kompou 1.3.0（公開前）、${measured}</small>`],
+      ['環境', `Mac 1 台<small>kompou 1.3.0（公開前）<br>${measured}</small>`],
       ['実機への導入', '未検証<small>Windows と Mac で、これから確かめる</small>', 'yet'],
     ]);
   }
   if (kind === 'findings') {
     const n = read('docs/findings.md').match(/^\| \d+ \| /gm).length;
-    return card('Research', '調査の記録', '', [
+    return strip('Research', '調査の記録', '', [
       ['対象', 'kompou 1.3.0<small>macOS 版の配布物（公開前）</small>'],
       ['修正案', `${n} 件<small>企画書とスライドの記述について</small>`],
       ['ユースケース', '成り立たないものはなし<small>営業資料に書く前に直す前提は複数ある</small>'],
@@ -266,16 +266,17 @@ function recordFor(dir, kind) {
   }
   if (kind === 'proposals') {
     const rank = [...read('docs/proposals.md').matchAll(/^\| \d+ \| .* \| (高|中|低) \| /gm)].map((m) => m[1]);
-    return card('Proposals', '提案の件数', '', [
-      ...['高', '中', '低'].map((r) => [`優先度 ${r}`, `${rank.filter((v) => v === r).length} 件`]),
-      ['Issue の起票', 'まだしていない', 'yet'],
+    return strip('Proposals', '提案の件数', '', [
+      ...Object.entries({ 高: '営業で説明する価値に関わる', 中: 'サンプル側で自作の処理が必要', 低: '困る場面が限られる' })
+        .map(([r, why]) => [`優先度 ${r}`, `${rank.filter((v) => v === r).length} 件<small>${why}</small>`]),
+      ['Issue の起票', 'まだしていない<small>そのまま起票できる形で用意</small>', 'yet'],
     ]);
   }
   if (kind === 'setup') {
-    return card('Requirements', '使うもの', '', [
+    return strip('Requirements', '使うもの', '', [
       ['kompou', '1.3.0 以降<small>まだ公開されていない</small>', 'yet'],
       ['そのほか', 'jq、bash<small>サンプルごとの追加は、各サンプルの手順に記載</small>'],
-      ['全部をビルド', `<code>scripts/build-all</code><small>Apple M4 の Mac で ${report.match(/全体で (.+?)かかりました/)[1]}</small>`],
+      ['全部をビルド', `<code>scripts/build-all</code><small>Apple M4 の Mac で<br>${report.match(/全体で (.+?)かかりました/)[1]}</small>`],
     ]);
   }
   const rows = packages.filter((p) => p.dir === dir);
@@ -289,7 +290,7 @@ function recordFor(dir, kind) {
   const types = ['MSI', 'pkg', 'dmg'].filter((t) => rows.some((r) => r.type === t));
   const times = rows.map((r) => r.time).filter((t) => !Number.isNaN(t));
   const slow = Math.max(...times);
-  return strip(seal(rows), [
+  return strip('Build Record', '作成の記録', seal(rows), [
     ['作った形式', `${types.join(' / ')}<small>Windows 用${types.length > 1 ? 'と Mac 用' : ''}<br>計 ${rows.length} 個</small>`],
     ...(times.length ? [['作成の時間', `${slow < 1 ? '1 つあたり 1 秒未満' : `1 つあたり最長 ${slow.toFixed(1)} 秒`}<small>プログラムのビルドは含まない</small>`]] : []),
     ['環境', `Mac 1 台<small>kompou 1.3.0（公開前）<br>${measured}</small>`],
@@ -375,8 +376,7 @@ ${i === 0 && notice ? `${notice}\n` : ''}${blocks(s.lines, dir)}
 <div class="more">${near.map((c, i) => `<a href="${up}/${c.dir}/${tail}"><div class="k">${i ? 'NEXT' : 'PREV'}</div><b>${esc(c.title)}</b><span>${esc(c.gain)}</span></a>`).join('')}<a href="${up}/README.html"><div class="k">ALL</div><b>すべてのユースケース</b><span>${list.length} 件の一覧に戻る</span></a></div>
 </div></section>`;
   }
-  const cover = ['root', 'case', 'sales'].includes(kind); // 箱の絵を大きく置くページ
-  const packed = cover || kind === 'example'; // マス目の背景を敷くページ
+  const cover = kind !== 'example'; // 箱の絵を大きく置くページ。サンプルには、作れるものの表を置く
   const label = { root: 'ソリューション集', case: 'ユースケース', example: 'サンプル', sales: '営業資料', report: '検証の記録', findings: '調査結果', proposals: '提案', setup: '準備' }[kind];
   const desc = esc((one ? intro.find((l) => l.startsWith('> ')).slice(2) : {
     root: 'kompou で解決できる課題を、ユースケースごとに図と動くサンプルでまとめた資料です。',
@@ -402,7 +402,7 @@ ${i === 0 && notice ? `${notice}\n` : ''}${blocks(s.lines, dir)}
 ${css}</style>
 </head>
 <body>
-<svg class="defs" aria-hidden="true">${kompouDefs}${corpSymbol}<symbol id="kompou-logo" viewBox="0 0 635 171">${kompouBody}</symbol>${packed ? `<symbol id="kompou-box" viewBox="3 6 42 39">${kompouBox}</symbol>` : ''}</svg>
+<svg class="defs" aria-hidden="true">${kompouDefs}${corpSymbol}<symbol id="kompou-logo" viewBox="0 0 635 171">${kompouBody}</symbol><symbol id="kompou-box" viewBox="3 6 42 39">${kompouBox}</symbol></svg>
 <header class="top"><div class="wrap">
 <a class="logo" href="https://www.cocotone.jp/" aria-label="株式会社COCOTONE"><svg viewBox="0 0 182 26" aria-hidden="true"><use href="#cctn-logo"/></svg></a>
 <a class="prod" href="https://cocotone.github.io/kompou/" aria-label="kompou の公式サイト"><svg viewBox="0 0 635 171" aria-hidden="true"><use href="#kompou-logo"/></svg></a><span class="doclabel">${label}</span>
@@ -410,7 +410,7 @@ ${css}</style>
 </div></header>
 <main>
 <div class="hero${cover ? ' cover' : ''}">
-${packed ? packingCells() : ''}<div class="orbs" aria-hidden="true"><i style="width:760px;height:760px;right:-220px;top:-260px"></i><i class="w" style="width:200px;height:200px;right:43%;top:56%"></i><i style="width:420px;height:420px;left:-180px;bottom:-200px"></i></div>
+${packingCells()}<div class="orbs" aria-hidden="true"><i style="width:760px;height:760px;right:-220px;top:-260px"></i><i style="width:420px;height:420px;left:-180px;bottom:-200px"></i></div>
 <div class="wrap">
 <div class="cols">
 <div>
@@ -421,7 +421,7 @@ ${kind === 'root'
 ${introHtml}
 <div class="btns">${btns.join('')}</div>
 </div>
-${cover ? packingArt(caseDir ?? '') : recordFor(caseDir, kind)}
+${cover ? packingArt(caseDir ?? kind) : recordFor(caseDir, kind)}
 </div>
 ${cover ? recordFor(caseDir, kind) : ''}
 <nav class="chips" aria-label="この資料の内容">${sections.map((s, i) => `<a href="#${s.id}">${no(i)}${inline(s.title, dir)}</a>`).join('')}</nav>

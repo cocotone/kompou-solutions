@@ -377,10 +377,15 @@ export const root = {
     ] }],
 };
 
-// ページの表紙の絵。items を箱に入れると outs になる。badge は箱に添える印
+// ページの表紙の絵。items を箱に入れると outs になる。badge は箱に添える印。
+// aria は読み上げ用の説明で、省くと「items を kompou に渡すと outs ができる」になる
 const WIN = ['win', 'Windows 用', 'MSI'], MAC = ['laptop', 'Mac 用', 'pkg / dmg'];
 export const covers = {
-  '': { items: [['code', 'アプリ'], ['gear', '設定'], ['font', 'フォント'], ['file', '証明書']], outs: [WIN, MAC] },
+  report: { items: [['code', '14 件のサンプル'], ['laptop', 'Mac 1 台']], badge: 'look', outs: [['file', '作成と中身の', '検証の記録'], ['clock', 'これから確かめる', '未検証の項目']], aria: '14 件のサンプルを Mac 1 台でビルドし、検証の記録と、未検証の項目をまとめた' },
+  findings: { items: [['file', '企画書'], ['laptop', '実際の動作'], ['globe', '公式の文書']], badge: 'look', outs: [['box', 'kompou の', '実際の仕様'], ['file', '食い違いと', '修正案']], aria: '企画書を、実際の動作と公式の文書に照らし、kompou の実際の仕様と、食い違いの修正案をまとめた' },
+  proposals: { items: [['code', '14 件のサンプル'], ['chat', '困った点']], badge: 'gear', outs: [['look', '分かったこと', '足りない機能'], ['file', 'Issue にできる', '改善案']], aria: '14 件のサンプルを作って困った点から、足りない機能と改善案をまとめた' },
+  setup: { items: [['box', 'kompou'], ['look', 'jq'], ['code', 'サンプル']], badge: 'gear', outs: [['ci', '14 件を', 'まとめてビルド'], ['win', '検証用の端末で', '実機の確認']], aria: 'kompou、jq、サンプルを用意して、まとめてビルドし、検証用の端末で確認する' },
+  root: { items: [['code', 'アプリ'], ['gear', '設定'], ['font', 'フォント'], ['file', '証明書']], outs: [WIN, MAC] },
   'it-admin-mdm-packaging': { items: [['window', '他社のアプリ'], ['gear', '会社の設定']], badge: 'cloud', outs: [WIN, MAC] },
   'internal-tools-and-configs': { items: [['globe', 'VPN 設定'], ['shield', '証明書'], ['font', 'フォント'], ['code', '社内ツール']], outs: [WIN, MAC] },
   'msi-inspection': { items: [['box', '届いた MSI'], ['clock', '前の版']], badge: 'look', outs: [['file', '報告書', '入るもの'], ['look', '前の版との比較', '増えた点']] },
