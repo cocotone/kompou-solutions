@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import * as figures from './svg.mjs';
-import { cases, root as rootFigures } from './cases.mjs';
+import { cases, covers, root as rootFigures } from './cases.mjs';
 
 const HERE = import.meta.dirname;
 const ROOT = path.resolve(HERE, '../..');
@@ -201,20 +201,24 @@ const card = (en, title, mark, items) => `<aside class="record" aria-label="${ti
 <dl>${items.map(([k, v, c]) => `<dt>${k}</dt><dd${c ? ` class="${c}"` : ''}>${v}</dd>`).join('')}</dl>
 </aside>`;
 
-// 一覧ページの表紙の絵：配りたいものが箱に入り、両 OS のインストーラになる
-function packingArt() {
+// 表紙の絵：配りたいものが箱に入り、インストーラなどになる。中身は cases.mjs の covers
+const SLOTS = { 1: [[260, 34]], 2: [[140, 48], [380, 48]], 3: [[92, 62], [260, 34], [428, 62]], 4: [[74, 62], [196, 34], [324, 34], [446, 62]] };
+function packingArt(dir) {
   const { C, icon, text, arrow } = figures;
+  if (!covers[dir]) { problems.push(`cases.mjs の covers に ${dir} がない`); return ''; }
+  const { items, outs, badge } = covers[dir], at = SLOTS[items.length];
   const label = (x, y, s, o = {}) => text(x, y, s, { size: 13, weight: 700, fill: C.deep, anchor: 'middle', ...o }).svg;
-  const items = [['code', 'アプリ', 74, 62], ['gear', '設定', 196, 34], ['font', 'フォント', 324, 34], ['file', '証明書', 446, 62]];
-  const outs = [['win', 'Windows 用', 'MSI', 44], ['laptop', 'Mac 用', 'pkg / dmg', 276]];
-  return `<svg class="art" viewBox="0 0 520 462" role="img" aria-label="アプリ、設定、フォント、証明書を 1 つの箱に詰めると、Windows 用の MSI と Mac 用の pkg / dmg になる">
+  const xs = outs.length === 1 ? [160] : [44, 276];
+  const aria = `${items.map(([, s]) => s).join('、')}を kompou に渡すと、${outs.map(([, s, f]) => `${s} ${f}`).join('と、')}ができる`;
+  return `<svg class="art" viewBox="0 0 520 462" role="img" aria-label="${esc(aria)}">
 <circle cx="260" cy="236" r="172" fill="#ffffff" stroke="${C.edge}"/>
-<circle class="ring" cx="260" cy="236" r="194" fill="none" stroke="${C.pale}" stroke-dasharray="2 10" stroke-linecap="round"/>
-${items.map(([, , x, y]) => `<path class="in" d="M${x} ${y + 64} Q${x + (260 - x) * 0.25} 152 ${260 + (x - 260) * 0.3} 172" fill="none" stroke="${C.soft}" stroke-width="1.6" stroke-dasharray="5 6"/>`).join('')}
+<circle cx="260" cy="236" r="194" fill="none" stroke="${C.pale}" stroke-dasharray="2 10" stroke-linecap="round"/>
+${at.map(([x, y]) => `<path class="in" d="M${x} ${y + 64} Q${x + (260 - x) * 0.25} 152 ${260 + (x - 260) * 0.3} 172" fill="none" stroke="${C.soft}" stroke-width="1.6" stroke-dasharray="5 6"/>`).join('')}
 <use class="box" href="#kompou-box" x="148" y="158" width="224" height="208"/>
-${items.map(([ic, s, x, y], i) => `<g class="item" style="animation-delay:-${i * 1.3}s">${icon(ic, x, y, 68)}${label(x, y + 39, s)}</g>`).join('')}
-${arrow([[216, 356], [216, 372], [144, 372], [144, 388]], C.mid)}${arrow([[304, 356], [304, 372], [376, 372], [376, 388]], C.mid)}
-${outs.map(([ic, s, f, x]) => `<rect x="${x}" y="392" width="200" height="64" fill="#ffffff" stroke="${C.edge}"/><rect x="${x}" y="392" width="200" height="3" fill="${C.blue}"/>${icon(ic, x + 38, 426, 42)}${label(x + 70, 403, s, { size: 12, fill: C.sub, anchor: 'start' })}${label(x + 70, 423, f, { size: 17, fill: C.blue, anchor: 'start' })}`).join('')}
+${badge ? icon(badge, 372, 262, 66) : ''}
+${items.map(([ic, s], i) => `<g class="item" style="animation-delay:-${i * 1.3}s">${icon(ic, ...at[i], 68)}${label(at[i][0], at[i][1] + 39, s)}</g>`).join('')}
+${outs.length === 1 ? arrow([[260, 362], [260, 388]], C.mid) : arrow([[216, 356], [216, 372], [144, 372], [144, 388]], C.mid) + arrow([[304, 356], [304, 372], [376, 372], [376, 388]], C.mid)}
+${outs.map(([ic, s, f], i) => `<rect x="${xs[i]}" y="392" width="200" height="64" fill="#ffffff" stroke="${C.edge}"/><rect x="${xs[i]}" y="392" width="200" height="3" fill="${C.blue}"/>${icon(ic, xs[i] + 38, 426, 42)}${label(xs[i] + 70, 403, s, { size: 12, fill: C.sub, anchor: 'start' })}${label(xs[i] + 70, 423, f, { size: 17, fill: C.blue, anchor: 'start' })}`).join('')}
 </svg>`;
 }
 // 公式サイトの表紙と同じ、マス目が少しずつ埋まっていく背景。中央ほど高く積む
@@ -228,11 +232,13 @@ function packingCells() {
   return `<svg class="cells" viewBox="0 0 ${cols * 30 - 5} ${rows * 30}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${out.join('')}</svg>`;
 }
 
+// 表紙の絵の下に置く、横長の記録
+const strip = (mark, items) => `<aside class="record strip" aria-label="作成の記録"><div><div class="en">Build Record</div><div class="title">作成の記録</div></div>
+<dl>${items.map(([k, v, c]) => `<div><dt>${k}</dt><dd${c ? ` class="${c}"` : ''}>${v}</dd></div>`).join('')}</dl>${mark}</aside>`;
+
 function recordFor(dir, kind) {
   if (kind === 'root') {
-    const strip = (items) => `<aside class="record strip" aria-label="作成の記録"><div><div class="en">Build Record</div><div class="title">作成の記録</div></div>
-<dl>${items.map(([k, v, c]) => `<div><dt>${k}</dt><dd${c ? ` class="${c}"` : ''}>${v}</dd></div>`).join('')}</dl>${seal(packages)}</aside>`;
-    return strip([
+    return strip(seal(packages), [
       ['サンプル', `${list.length} 件すべて作成<small>インストーラは計 ${packages.length} 個</small>`],
       ['環境', `Mac 1 台<small>kompou 1.3.0（公開前）<br>${measured}</small>`],
       ['kompou の料金', '無料<small>MIT ライセンスのオープンソース</small>'],
@@ -283,10 +289,10 @@ function recordFor(dir, kind) {
   const types = ['MSI', 'pkg', 'dmg'].filter((t) => rows.some((r) => r.type === t));
   const times = rows.map((r) => r.time).filter((t) => !Number.isNaN(t));
   const slow = Math.max(...times);
-  return card('Build Record', '作成の記録', seal(rows), [
-    ['作った形式', `${types.join(' / ')}<small>Windows 用${types.length > 1 ? 'と Mac 用' : ''}、計 ${rows.length} 個</small>`],
-    ...(times.length ? [['作成の時間', `${slow < 1 ? '1 つあたり 1 秒未満' : `1 つあたり最長 ${slow.toFixed(1)} 秒`}<small>インストーラの作成だけ。プログラムのビルドは含まない</small>`]] : []),
-    ['環境', `Mac 1 台<small>kompou 1.3.0（公開前）、${measured}</small>`],
+  return strip(seal(rows), [
+    ['作った形式', `${types.join(' / ')}<small>Windows 用${types.length > 1 ? 'と Mac 用' : ''}<br>計 ${rows.length} 個</small>`],
+    ...(times.length ? [['作成の時間', `${slow < 1 ? '1 つあたり 1 秒未満' : `1 つあたり最長 ${slow.toFixed(1)} 秒`}<small>プログラムのビルドは含まない</small>`]] : []),
+    ['環境', `Mac 1 台<small>kompou 1.3.0（公開前）<br>${measured}</small>`],
     ['実機への導入', '未検証<small>確認の手順はサンプルに用意</small>', 'yet'],
   ]);
 }
@@ -369,6 +375,8 @@ ${i === 0 && notice ? `${notice}\n` : ''}${blocks(s.lines, dir)}
 <div class="more">${near.map((c, i) => `<a href="${up}/${c.dir}/${tail}"><div class="k">${i ? 'NEXT' : 'PREV'}</div><b>${esc(c.title)}</b><span>${esc(c.gain)}</span></a>`).join('')}<a href="${up}/README.html"><div class="k">ALL</div><b>すべてのユースケース</b><span>${list.length} 件の一覧に戻る</span></a></div>
 </div></section>`;
   }
+  const cover = ['root', 'case', 'sales'].includes(kind); // 箱の絵を大きく置くページ
+  const packed = cover || kind === 'example'; // マス目の背景を敷くページ
   const label = { root: 'ソリューション集', case: 'ユースケース', example: 'サンプル', sales: '営業資料', report: '検証の記録', findings: '調査結果', proposals: '提案', setup: '準備' }[kind];
   const desc = esc((one ? intro.find((l) => l.startsWith('> ')).slice(2) : {
     root: 'kompou で解決できる課題を、ユースケースごとに図と動くサンプルでまとめた資料です。',
@@ -394,28 +402,28 @@ ${i === 0 && notice ? `${notice}\n` : ''}${blocks(s.lines, dir)}
 ${css}</style>
 </head>
 <body>
-<svg class="defs" aria-hidden="true">${kompouDefs}${corpSymbol}<symbol id="kompou-logo" viewBox="0 0 635 171">${kompouBody}</symbol>${kind === 'root' ? `<symbol id="kompou-box" viewBox="3 6 42 39">${kompouBox}</symbol>` : ''}</svg>
+<svg class="defs" aria-hidden="true">${kompouDefs}${corpSymbol}<symbol id="kompou-logo" viewBox="0 0 635 171">${kompouBody}</symbol>${packed ? `<symbol id="kompou-box" viewBox="3 6 42 39">${kompouBox}</symbol>` : ''}</svg>
 <header class="top"><div class="wrap">
 <a class="logo" href="https://www.cocotone.jp/" aria-label="株式会社COCOTONE"><svg viewBox="0 0 182 26" aria-hidden="true"><use href="#cctn-logo"/></svg></a>
 <a class="prod" href="https://cocotone.github.io/kompou/" aria-label="kompou の公式サイト"><svg viewBox="0 0 635 171" aria-hidden="true"><use href="#kompou-logo"/></svg></a><span class="doclabel">${label}</span>
 <nav aria-label="資料の切り替え">${nav.map(([h, t, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 </div></header>
 <main>
-<div class="hero${kind === 'root' ? ' cover' : ''}">
-${kind === 'root' ? packingCells() : ''}<div class="orbs" aria-hidden="true"><i style="width:760px;height:760px;right:-220px;top:-260px"></i><i class="w" style="width:200px;height:200px;right:43%;top:56%"></i><i style="width:420px;height:420px;left:-180px;bottom:-200px"></i></div>
+<div class="hero${cover ? ' cover' : ''}">
+${packed ? packingCells() : ''}<div class="orbs" aria-hidden="true"><i style="width:760px;height:760px;right:-220px;top:-260px"></i><i class="w" style="width:200px;height:200px;right:43%;top:56%"></i><i style="width:420px;height:420px;left:-180px;bottom:-200px"></i></div>
 <div class="wrap">
 <div class="cols">
 <div>
-<div class="kicker">${kicker}</div>
+${kind === 'example' ? '<svg class="mark" viewBox="0 0 42 39" aria-hidden="true"><use href="#kompou-box"/></svg>' : ''}<div class="kicker">${kicker}</div>
 ${kind === 'root'
     ? `<h1 class="brand" aria-label="${esc(title)}"><svg viewBox="0 0 635 171" aria-hidden="true"><use href="#kompou-logo"/></svg><span aria-hidden="true">Solutions</span></h1>`
     : `<h1>${phrases(inline(title, dir))}</h1>`}
 ${introHtml}
 <div class="btns">${btns.join('')}</div>
 </div>
-${kind === 'root' ? packingArt() : recordFor(caseDir, kind)}
+${cover ? packingArt(caseDir ?? '') : recordFor(caseDir, kind)}
 </div>
-${kind === 'root' ? recordFor(caseDir, kind) : ''}
+${cover ? recordFor(caseDir, kind) : ''}
 <nav class="chips" aria-label="この資料の内容">${sections.map((s, i) => `<a href="#${s.id}">${no(i)}${inline(s.title, dir)}</a>`).join('')}</nav>
 </div>
 </div>

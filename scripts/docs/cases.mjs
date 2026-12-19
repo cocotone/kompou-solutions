@@ -376,3 +376,23 @@ export const root = {
       { icon: 'laptop', title: '個人・小規模チーム', note: '少人数で作り、届ける人', items: [['Mac だけで Windows 版を出す', 'Windows 機が要らない'], ['Tauri アプリに MSI を足す', '企業の要望に応える'], ['純 Rust の GUI アプリを配る', '1 つの定義で両 OS'], ['JavaScript の CLI を配る', 'Node.js が要らない'], ['AI で作ったツールを配る', '1 コマンドの試作']] },
     ] }],
 };
+
+// ページの表紙の絵。items を箱に入れると outs になる。badge は箱に添える印
+const WIN = ['win', 'Windows 用', 'MSI'], MAC = ['laptop', 'Mac 用', 'pkg / dmg'];
+export const covers = {
+  '': { items: [['code', 'アプリ'], ['gear', '設定'], ['font', 'フォント'], ['file', '証明書']], outs: [WIN, MAC] },
+  'it-admin-mdm-packaging': { items: [['window', '他社のアプリ'], ['gear', '会社の設定']], badge: 'cloud', outs: [WIN, MAC] },
+  'internal-tools-and-configs': { items: [['globe', 'VPN 設定'], ['shield', '証明書'], ['font', 'フォント'], ['code', '社内ツール']], outs: [WIN, MAC] },
+  'msi-inspection': { items: [['box', '届いた MSI'], ['clock', '前の版']], badge: 'look', outs: [['file', '報告書', '入るもの'], ['look', '前の版との比較', '増えた点']] },
+  'saas-agent-distribution': { items: [['gear', 'エージェント'], ['team', '顧客 A の設定'], ['team', '顧客 B の設定']], outs: [['win', '顧客ごとの', 'MSI'], ['laptop', '顧客ごとの', 'pkg']] },
+  'ci-runner-consolidation': { items: [['win', 'Windows 版'], ['laptop', 'Mac 版']], badge: 'ci', outs: [WIN, MAC] },
+  'split-build-and-packaging': { items: [['win', 'Windows 版'], ['key', '署名'], ['laptop', 'Mac 版']], outs: [WIN, MAC] },
+  'installer-migration': { items: [['box', '配布中の MSI']], badge: 'gear', outs: [['code', '編集できる', '定義'], ['win', '次の版の', 'MSI']] },
+  'java-app-packaging': { items: [['code', 'Java アプリ'], ['gear', 'Java の実行環境']], outs: [WIN, MAC] },
+  'audio-plugin-release': { items: [['music', 'VST3'], ['music', 'CLAP'], ['music', 'Audio Unit'], ['file', 'プリセット']], outs: [WIN, MAC] },
+  'windows-release-from-mac': { items: [['code', 'プログラム'], ['gear', 'PATH の設定'], ['file', '使用許諾']], badge: 'laptop', outs: [WIN] },
+  'tauri-app-release': { items: [['window', 'Tauri アプリ'], ['code', '1 つの定義']], badge: 'laptop', outs: [WIN, MAC] },
+  'rust-gui-release': { items: [['window', 'Rust のアプリ'], ['code', '1 つの定義']], outs: [WIN, MAC] },
+  'js-cli-release': { items: [['code', 'JavaScript'], ['gear', '実行の仕組み']], outs: [WIN, MAC] },
+  'ai-built-tools': { items: [['code', 'ツールのフォルダ'], ['file', 'AI への手順書']], badge: 'ai', outs: [WIN, MAC] },
+};
