@@ -26,3 +26,6 @@ msi.d.ts
 # サンプルが作るもの
 /it-admin-mdm-packaging/example/vendor/
 /tauri-app-release/example/src-tauri/gen/
+
+# 一時的に利用するもの
+/.tmp/
