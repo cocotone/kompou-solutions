@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "/Library/Application Support/Ledger/runtime/bin/java" -jar "/Library/Application Support/Ledger/ledger.jar" "$@"

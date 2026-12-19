@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" width="1000" height="290" role="img" aria-label="kompou が引き受けるところ">
+<title>kompou が引き受けるところ</title>
+<desc>配りたいもの → 1 つの定義 → MSI / pkg / dmg → 受け取る人。署名には、お客様の証明書と専用の道具を使います。実際の Windows や Mac での動作確認も必要です。</desc>
+<rect width="1000" height="290" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">kompou が引き受けるところ</text>
+<path d="M301.8 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="167" height="173.6" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<circle cx="111.5" cy="108" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="98.2" y="94.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7h15l8 8v26H13z"/><path d="M28 7v8h8M19 24h11M19 31h11"/></g></svg>
+<text x="111.5" y="155.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#14398f" text-anchor="middle">配りたいもの</text>
+<text x="111.5" y="179" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253" text-anchor="middle">アプリ、設定、</text>
+<text x="111.5" y="198.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253" text-anchor="middle">フォント、社内</text>
+<text x="111.5" y="217.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253" text-anchor="middle">ツールなど</text>
+<rect x="287" y="66" width="167" height="173.6" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<circle cx="370.5" cy="108" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="357.2" y="94.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 15 8 24l9 9M31 15l9 9-9 9M27 11l-6 26"/></g></svg>
+<text x="370.5" y="155.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#14398f" text-anchor="middle">1 つの定義</text>
+<text x="370.5" y="179" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253" text-anchor="middle">名前、版、</text>
+<text x="370.5" y="198.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253" text-anchor="middle">置き場所を書く</text>
+<path d="M200 152.8 L276 152.8" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="282,152.8 274.8,149.3 274.8,156.3" fill="#3361d8"/>
+<text x="241" y="141.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="700" fill="#1a47b8" text-anchor="middle">まとめる</text>
+<rect x="546" y="66" width="167" height="173.6" fill="#14398f"/>
+<circle cx="629.5" cy="108" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="616.2" y="94.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
+<text x="629.5" y="155.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#ffffff" text-anchor="middle">MSI / pkg / dmg</text>
+<text x="629.5" y="179" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#d9e2fa" text-anchor="middle">1 台の PC で両</text>
+<text x="629.5" y="198.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#d9e2fa" text-anchor="middle">OS 分を作る</text>
+<path d="M459 152.8 L535 152.8" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="541,152.8 533.8,149.3 533.8,156.3" fill="#3361d8"/>
+<text x="500" y="122.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="700" fill="#1a47b8" text-anchor="middle">kompou</text>
+<text x="500" y="141.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="700" fill="#1a47b8" text-anchor="middle">が作る</text>
+<rect x="805" y="66" width="167" height="173.6" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<circle cx="888.5" cy="108" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="875.2" y="94.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="17" r="6"/><path d="M7 38c0-8 5-12 11-12s11 4 11 12"/><path d="M30 12a6 6 0 0 1 0 11M33 27c5 1 8 5 8 11"/></g></svg>
+<text x="888.5" y="155.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#14398f" text-anchor="middle">受け取る人</text>
+<text x="888.5" y="179" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253" text-anchor="middle">いつもの手順で入れる</text>
+<path d="M718 152.8 L794 152.8" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="800,152.8 792.8,149.3 792.8,156.3" fill="#3361d8"/>
+<text x="759" y="141.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="700" fill="#1a47b8" text-anchor="middle">署名して配る</text>
+<text x="28" y="269.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#3a4253">署名には、お客様の証明書と専用の道具を使います。実際の Windows や Mac での動作確認も必要です。</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="1000" height="460" role="img" aria-label="設定を変えてから社員に届くまで">
+<title>設定を変えてから社員に届くまで</title>
+<desc>1. 情シス：設定を変える（payload/ のファイル） 2. 情シス：版を上げる（1.0.0 → 1.1.0） 3. 作成用の PC 1 台：まとめて作る（MSI、pkg、dmg） 4. 社員の PC：検証機で確かめる（導入と削除） 5. 情シス：MDM などで配る 6. 社員の PC：新しい設定になる</desc>
+<rect width="1000" height="460" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">設定を変えてから社員に届くまで</text>
+<path d="M343.6 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="944" height="129.8" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="89" cy="116.9" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="76.2" y="104.1" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="7"/><path d="M10 40c0-9 6-14 14-14s14 5 14 14"/></g></svg>
+<text x="89" y="157.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">情シス</text>
+<rect x="28" y="195.8" width="944" height="112" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="89" cy="237.8" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="76.2" y="225" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="11" width="28" height="19"/><path d="M5 36h38"/></g></svg>
+<text x="89" y="278.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">作成用の PC 1 台</text>
+<rect x="28" y="307.8" width="944" height="132.1" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="89" cy="359.8" r="22" fill="#ffffff" stroke="#c9d6f7"/><svg x="76.2" y="347.1" width="25.5" height="25.5" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="17" r="6"/><path d="M7 38c0-8 5-12 11-12s11 4 11 12"/><path d="M30 12a6 6 0 0 1 0 11M33 27c5 1 8 5 8 11"/></g></svg>
+<text x="89" y="400.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f" text-anchor="middle">社員の PC</text>
+<path d="M272 130.9 L288 130.9" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="294,130.9 286.8,127.4 286.8,134.4" fill="#3361d8"/>
+<path d="M410 130.9 L419 130.9 L419 251.8 L426 251.8" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="432,251.8 424.8,248.3 424.8,255.3" fill="#3361d8"/>
+<path d="M548 251.8 L557 251.8 L557 373.8 L564 373.8" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="570,373.8 562.8,370.4 562.8,377.3" fill="#3361d8"/>
+<path d="M686 373.8 L695 373.8 L695 130.9 L702 130.9" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="708,130.9 700.8,127.4 700.8,134.4" fill="#3361d8"/>
+<path d="M824 130.9 L833 130.9 L833 373.8 L840 373.8" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="846,373.8 838.8,370.4 838.8,377.3" fill="#3361d8"/>
+<rect x="156" y="80" width="116" height="101.8" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="156" y="80" width="116" height="3" fill="#1a47b8"/>
+<text x="166" y="104" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">01</text>
+<text x="166" y="126" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">設定を変える</text>
+<text x="166" y="146.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">payload/</text>
+<text x="166" y="164.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">のファイル</text>
+<rect x="294" y="88.9" width="116" height="84" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="294" y="88.9" width="116" height="3" fill="#1a47b8"/>
+<text x="304" y="112.9" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">02</text>
+<text x="304" y="135" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">版を上げる</text>
+<text x="304" y="155.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">1.0.0 → 1.1.0</text>
+<rect x="432" y="209.8" width="116" height="84" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="432" y="209.8" width="116" height="3" fill="#1a47b8"/>
+<text x="442" y="233.8" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">03</text>
+<text x="442" y="255.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">まとめて作る</text>
+<text x="442" y="276.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">MSI、pkg、dmg</text>
+<rect x="570" y="321.8" width="116" height="104.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="570" y="321.8" width="116" height="3" fill="#1a47b8"/>
+<text x="580" y="345.7" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">04</text>
+<text x="580" y="367.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">検証機で</text>
+<text x="580" y="388" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">確かめる</text>
+<text x="580" y="408.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">導入と削除</text>
+<rect x="708" y="97.8" width="116" height="66.2" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="708" y="97.8" width="116" height="3" fill="#1a47b8"/>
+<text x="718" y="121.8" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">05</text>
+<text x="718" y="143.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">MDM などで配る</text>
+<rect x="846" y="330.7" width="116" height="86.3" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="846" y="330.7" width="116" height="3" fill="#1a47b8"/>
+<text x="856" y="354.6" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">06</text>
+<text x="856" y="376.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">新しい</text>
+<text x="856" y="396.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">設定になる</text>
+</svg>

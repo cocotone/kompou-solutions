@@ -22,3 +22,7 @@ msi.d.ts
 *.p8
 *.key
 .secrets/
+
+# サンプルが作るもの
+/it-admin-mdm-packaging/example/vendor/
+/tauri-app-release/example/src-tauri/gen/

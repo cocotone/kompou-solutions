@@ -1,0 +1,11 @@
+[package]
+name = "greet"
+version = "1.0.0"
+edition = "2021"
+description = "kompou-solutions のサンプル CLI"
+publish = false
+
+[profile.release]
+strip = true
+
+[workspace]

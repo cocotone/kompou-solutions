@@ -1,0 +1,4 @@
+# crt-static：C ランタイムを exe に含める。Visual C++ 再頒布可能パッケージを別に入れなくても動く
+# /ignore:4099：Microsoft のライブラリのデバッグ情報が手元にない、という無害な警告を出さない
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static", "-C", "link-arg=/ignore:4099"]

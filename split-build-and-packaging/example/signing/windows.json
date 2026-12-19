@@ -1,0 +1,7 @@
+{
+  "$comment": "MSI 用。jsign は Java が動けばどの OS でも使える。PFX とパスワードは CI の Secrets から渡す",
+  "signer": "jsign",
+  "jsign": { "jar": "../tools/jsign-7.6.jar" },
+  "keystore": { "type": "pkcs12", "file": "../.secrets/codesign.pfx", "passwordEnv": "CODESIGN_PFX_PASSWORD" },
+  "timestamp": { "urls": ["http://timestamp.digicert.com", "http://timestamp.sectigo.com"] }
+}

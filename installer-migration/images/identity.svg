@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 329" width="1000" height="329" role="img" aria-label="次の版で、変える番号と変えない番号">
+<title>次の版で、変える番号と変えない番号</title>
+<desc>upgradeCode
+（製品の系列）：次の版でどうするかは変えない、間違えるとは別の製品とみなされ、二重に入る。productCode
+（版ごとの番号）：次の版でどうするかは定義から消し、新しい番号にする、間違えるとは新しい版として更新できない。version
+（版）：次の版でどうするかは上げる、間違えるとは更新にならない</desc>
+<rect width="1000" height="329" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">次の版で、変える番号と変えない番号</text>
+<path d="M383.2 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="944" height="38" fill="#14398f"/>
+<text x="44" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">番号</text>
+<text x="294" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">次の版でどうするか</text>
+<text x="654" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">間違えると</text>
+<rect x="28" y="104" width="944" height="67.4" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="137.7" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="125.5" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="24" r="7"/><path d="M23 24h18M35 24v7M41 24v5"/></g></svg>
+<text x="96" y="131.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">upgradeCode</text>
+<text x="96" y="152.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">（製品の系列）</text>
+<text x="320" y="141.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">変えない</text>
+<path d="M294 137.7 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="654" y="141.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">別の製品とみなされ、二重に入る</text>
+<rect x="28" y="171.4" width="944" height="67.4" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="205.1" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="192.9" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7h15l8 8v26H13z"/><path d="M28 7v8h8M19 24h11M19 31h11"/></g></svg>
+<text x="96" y="198.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">productCode</text>
+<text x="96" y="220.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">（版ごとの番号）</text>
+<text x="320" y="209.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">定義から消し、新しい番号にする</text>
+<polygon points="300,198.10000000000002 307,211.10000000000002 293,211.10000000000002" fill="none" stroke="#9a6a00" stroke-width="1.8"/>
+<text x="654" y="209.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">新しい版として更新できない</text>
+<rect x="28" y="238.8" width="944" height="67.4" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="272.5" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="260.3" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M24 14v10l7 5"/></g></svg>
+<text x="96" y="265.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">version</text>
+<text x="96" y="287.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">（版）</text>
+<text x="320" y="276.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">上げる</text>
+<polygon points="300,265.5 307,278.5 293,278.5" fill="none" stroke="#9a6a00" stroke-width="1.8"/>
+<text x="654" y="276.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">更新にならない</text>
+</svg>

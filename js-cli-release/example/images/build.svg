@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 446" width="1000" height="446" role="img" aria-label="サンプルの中で起きること">
+<title>サンプルの中で起きること</title>
+<desc>入力：main.ts、main_test.ts、installer.ts。工程：テストを通す → Windows 用と Mac 用の実行ファイルを作る → インストーラを作る。成果物：csvstat.msi、csvstat.pkg、csvstat.dmg。検査：ツールが、MSI と pkg の決めた場所に入っている、pkg から取り出したツールが、CSV を集計する</desc>
+<rect width="1000" height="446" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">サンプルの中で起きること</text>
+<path d="M284.1 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<text x="28" y="74" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1a47b8">入力</text>
+<text x="320" y="74" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1a47b8">build.sh が行うこと</text>
+<text x="696" y="74" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1a47b8">出来上がるもの</text>
+<rect x="28" y="90" width="246" height="58" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<text x="42" y="113.5" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="600" fill="#14398f">main.ts</text>
+<text x="42" y="132.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">CSV を集計するツール</text>
+<rect x="28" y="158" width="246" height="58" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<text x="42" y="181.5" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="600" fill="#14398f">main_test.ts</text>
+<text x="42" y="200.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">動作を確かめるテスト</text>
+<rect x="28" y="226" width="246" height="58" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<text x="42" y="249.5" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="600" fill="#14398f">installer.ts</text>
+<text x="42" y="268.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">両 OS 共通の定義</text>
+<rect x="320" y="90" width="330" height="63.5" fill="#14398f"/>
+<text x="348" y="127" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="15" font-weight="600" fill="#9db5f2" text-anchor="middle">01</text>
+<text x="378" y="116.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">テストを通す</text>
+<text x="378" y="135.9" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12" font-weight="500" fill="#d9e2fa">deno test</text>
+<path d="M348 153.5 L348 161.5" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="348,167.5 351.5,160.3 344.5,160.3" fill="#3361d8"/>
+<rect x="320" y="167.5" width="330" height="84.5" fill="#14398f"/>
+<text x="348" y="215" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="15" font-weight="600" fill="#9db5f2" text-anchor="middle">02</text>
+<text x="378" y="194.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">Windows 用と Mac 用の</text>
+<text x="378" y="215" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">実行ファイルを作る</text>
+<text x="378" y="234.3" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12" font-weight="500" fill="#d9e2fa">deno compile --target</text>
+<path d="M348 252 L348 260" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="348,266 351.5,258.8 344.5,258.8" fill="#3361d8"/>
+<rect x="320" y="266" width="330" height="63.5" fill="#14398f"/>
+<text x="348" y="302.9" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="15" font-weight="600" fill="#9db5f2" text-anchor="middle">03</text>
+<text x="378" y="292.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">インストーラを作る</text>
+<text x="378" y="311.9" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12" font-weight="500" fill="#d9e2fa">kompou build</text>
+<rect x="696" y="90" width="276" height="58" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<rect x="696" y="90" width="4" height="58" fill="#1a47b8"/>
+<text x="710" y="113.5" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="600" fill="#14398f">csvstat.msi</text>
+<text x="710" y="132.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">Windows 用</text>
+<rect x="696" y="158" width="276" height="58" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<rect x="696" y="158" width="4" height="58" fill="#1a47b8"/>
+<text x="710" y="181.5" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="600" fill="#14398f">csvstat.pkg</text>
+<text x="710" y="200.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">Mac 用（Apple シリコン）</text>
+<rect x="696" y="226" width="276" height="58" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<rect x="696" y="226" width="4" height="58" fill="#1a47b8"/>
+<text x="710" y="249.5" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="600" fill="#14398f">csvstat.dmg</text>
+<text x="710" y="268.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">Mac 用のディスクイメージ</text>
+<path d="M280 124 L308 124" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="314,124 306.8,120.5 306.8,127.5" fill="#3361d8"/>
+<path d="M650 301.5 L673 301.5 L673 255.9 L686 255.9" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="692,255.9 684.8,252.4 684.8,259.4" fill="#3361d8"/>
+<rect x="28" y="351.5" width="944" height="74.3" fill="#ffffff" stroke="#5f84e6" stroke-width="1"/>
+<circle cx="64" cy="388.7" r="20" fill="#ffffff" stroke="#c9d6f7"/><svg x="52.4" y="377" width="23.2" height="23.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="11"/><path d="M29 29l11 11"/></g></svg>
+<text x="94" y="382.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1a47b8">自動で</text>
+<text x="94" y="402.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1a47b8">確かめること</text>
+<path d="M214 376.5 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="238" y="379.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">ツールが、MSI と pkg の決めた場所に入っている</text>
+<path d="M214 401.7 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="238" y="404.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">pkg から取り出したツールが、CSV を集計する</text>
+</svg>

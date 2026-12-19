@@ -1,0 +1,17 @@
+[package]
+name = "todo-count"
+version = "1.0.0"
+edition = "2021"
+description = "Counts TODO comments in a folder"
+publish = false
+
+# to-installer.sh が読む設定。製品を見分ける番号は、最初に `kompou guid` で作り、以後は変えない
+[package.metadata.kompou]
+upgrade-code = "{DF6D1593-D9EF-4AB1-A0FD-DCCC96841DD7}"
+identifier = "com.example.todo-count"
+manufacturer = "kompou-solutions samples"
+
+[profile.release]
+strip = true
+
+[workspace]

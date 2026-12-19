@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 351" width="1000" height="351" role="img" aria-label="Mac だけで作れる形式">
+<title>Mac だけで作れる形式</title>
+<desc>setup.exe
+（個人が入れる用途）：Tauri だけは作れる、kompou を足すとは作れる（Tauri の機能のまま）。MSI
+（企業の一括配布）：Tauri だけは作れない。Windows が必要、kompou を足すとは作れる。Mac 用の pkg：Tauri だけはこのサンプルでは使っていない、kompou を足すとは作れる（試験的な機能）</desc>
+<rect width="1000" height="351" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">Mac だけで作れる形式</text>
+<path d="M247.8 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="944" height="38" fill="#14398f"/>
+<text x="44" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">形式</text>
+<text x="344" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Tauri だけ</text>
+<text x="666" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">kompou を足すと</text>
+<rect x="28" y="104" width="944" height="67.4" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="137.7" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="125.5" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="28"/><path d="M7 18h34M12 14h.01M17 14h.01"/></g></svg>
+<text x="96" y="131.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">setup.exe</text>
+<text x="96" y="152.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">（個人が入れる用途）</text>
+<text x="370" y="141.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">作れる</text>
+<path d="M344 137.7 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="692" y="141.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">作れる（Tauri の機能のまま）</text>
+<path d="M666 137.7 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<rect x="28" y="171.4" width="944" height="67.4" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="205.1" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="192.9" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
+<text x="96" y="198.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">MSI</text>
+<text x="96" y="220.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">（企業の一括配布）</text>
+<text x="370" y="209.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#a8433f">作れない。Windows が必要</text>
+<path d="M344 201.1 l9 9 M353 201.1 l-9 9" fill="none" stroke="#a8433f" stroke-width="2" />
+<text x="692" y="209.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">作れる</text>
+<path d="M666 205.1 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<rect x="28" y="238.8" width="944" height="62" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="269.8" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="257.6" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="11" width="28" height="19"/><path d="M5 36h38"/></g></svg>
+<text x="96" y="274.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">Mac 用の pkg</text>
+<text x="370" y="273.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">このサンプルでは使っていない</text>
+<path d="M344 269.8 h12" fill="none" stroke="#5a6375" stroke-width="1.8" />
+<text x="692" y="273.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">作れる（試験的な機能）</text>
+<path d="M666 269.8 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="28" y="328.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#3a4253">setup.exe で足りる場合は、kompou は要りません。MSI が必要なときに効果があります。</text>
+</svg>

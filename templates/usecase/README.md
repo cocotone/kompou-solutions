@@ -7,6 +7,8 @@
 - **誰が**：TODO（例：IT 管理者）
 - **どんな状況で**：TODO
 
+TODO：図 `images/who.svg`（誰が作り、誰が助かるか）を入れる。作り方はルートの README の「ユースケースを追加するには」を参照。
+
 ## 課題
 
 TODO：いま何に困っているか。
@@ -23,12 +25,14 @@ TODO：いま何に困っているか。
 
 TODO：何がどう変わるか。
 
+TODO：図 `images/before-after.svg`（これまでとこれから）と `images/workflow.svg`（担当ごとの流れ）を入れる。
+
 ## 効果
 
 | 項目 | 従来 | kompou 導入後 |
 | --- | --- | --- |
 | 必要な環境 | TODO | TODO |
-| 金額 | TODO | TODO |
+| 金額 | TODO | kompou は無料（MIT ライセンス）。TODO（要確認）：導入の作業にかかる費用 |
 | 工数 | TODO | TODO |
 
 ## 技術的な検証
@@ -37,4 +41,4 @@ TODO：何がどう変わるか。
 
 ## 関連資料
 
-- 営業資料の元データ：[sales/one-pager.md](./sales/one-pager.md)
+- 営業資料：[TODO：営業資料の題名](./sales/one-pager.md)

@@ -1,0 +1,3 @@
+Sample license for kompou-solutions.
+
+This text only shows the license page of the installer. Replace it with the license of your product.
