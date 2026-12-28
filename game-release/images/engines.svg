@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 312" width="1000" height="312" role="img" aria-label="ゲームエンジンごとの、中身の違い">
+<title>ゲームエンジンごとの、中身の違い</title>
+<desc>Ebitengine（Go）：インストーラに入れるものはほぼ exe 1 つ。使用許諾の文書を添える、確かめた範囲は両 OS の作成と、Mac での起動。LÖVE（Lua）：インストーラに入れるものはexe と DLL など。Mac 版は 174 個のファイルとリンク、確かめた範囲は両 OS の作成と、Mac での起動。Godot：インストーラに入れるものはexe と、ゲームのデータ、確かめた範囲は未検証</desc>
+<rect width="1000" height="312" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">ゲームエンジンごとの、中身の違い</text>
+<path d="M363.4 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="944" height="38" fill="#14398f"/>
+<text x="44" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">エンジン</text>
+<text x="264" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">インストーラに入れるもの</text>
+<text x="674" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">確かめた範囲</text>
+<rect x="28" y="104" width="944" height="62" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="135" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="122.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 15 8 24l9 9M31 15l9 9-9 9M27 11l-6 26"/></g></svg>
+<text x="96" y="139.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">Ebitengine（Go）</text>
+<text x="264" y="139" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">ほぼ exe 1 つ。使用許諾の文書を添える</text>
+<text x="700" y="139" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">両 OS の作成と、Mac での起動</text>
+<path d="M674 135 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<rect x="28" y="166" width="944" height="62" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="197" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="184.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="28"/><path d="M7 18h34M12 14h.01M17 14h.01"/></g></svg>
+<text x="96" y="201.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">LÖVE（Lua）</text>
+<text x="264" y="201" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">exe と DLL など。Mac 版は 174 個のファイルとリンク</text>
+<text x="700" y="201" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">両 OS の作成と、Mac での起動</text>
+<path d="M674 197 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<rect x="28" y="228" width="944" height="62" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
+<circle cx="64" cy="259" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="246.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="28"/><path d="M7 18h34M12 14h.01M17 14h.01"/></g></svg>
+<text x="96" y="263.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">Godot</text>
+<text x="264" y="263" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">exe と、ゲームのデータ</text>
+<text x="700" y="263" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">未検証</text>
+<path d="M674 259 h12" fill="none" stroke="#5a6375" stroke-width="1.8" />
+</svg>

@@ -315,6 +315,32 @@ export const cases = {
       checks: ['アプリが、MSI と pkg の決めた場所に入っている', 'Mac 版が両方の CPU に対応し、版の番号を答える'] }],
   },
 
+  'game-release': {
+    'who': ['who', '誰が作り、誰が助かるか', {
+      cols: [
+        { org: 'ゲームを作る側', roles: [
+          ['code', 'ゲームの開発者', 'ゲームを作り、自分で配る', 'Mac 1 台で、両 OS のインストーラまで作れる', 1],
+          ['box', 'リリースの担当者', '両 OS 向けに公開する', 'エンジンが違っても、同じ形の定義で済む']] },
+        { org: '遊ぶ側、使う側', roles: [
+          ['person', 'ゲームを遊ぶ人', '自社サイトなどから入手する', 'zip を展開せず、開くだけで入れられる', 1],
+          ['shield', '学校や会社の情シス', '教材や研修のゲームを配る', 'MSI や pkg として一括で配れる']] },
+      ], edges: ['MSI と pkg を配る'] }],
+    'before-after': ['compare', 'ゲームを届けるときの、これまでとこれから', {
+      before: { steps: [['window', 'ゲームを作る', ''], ['file', 'zip にまとめる', 'exe と DLL を一緒に'], ['person', '利用者が展開する', '一部だけ取り出すと動かない', 1], ['look', '起動するものを探す', 'メニューには出てこない', 1]], result: 'ゲームはできているのに、遊び始める前でつまずく' },
+      after: { steps: [['window', 'ゲームを作る', ''], ['laptop', '両 OS 用にそろえる', 'Mac だけで'], ['box', 'インストーラを作る', 'フォルダをそのまま入れる'], ['person', '利用者が入れる', '決まった場所に、全部入る']], result: 'ファイルが多いゲームも、1 つのインストーラで届く' } }],
+    'workflow': ['swim', 'ゲームを直してから公開するまで', {
+      lanes: [['person', '開発者'], ['laptop', 'Mac 1 台'], ['win', '検証用の Windows']],
+      steps: [[0, 'ゲームを直す', ''], [1, '両 OS 用にそろえる', 'ビルド、または組み込み'], [1, 'インストーラを作る', 'MSI、pkg、dmg'], [1, 'Mac 版の画面を確かめる', '自己診断で起動'], [2, '動作を確かめる', '導入、起動、削除'], [0, '署名して公開する', '']] }],
+    'engines': ['grid', 'ゲームエンジンごとの、中身の違い', {
+      heads: ['エンジン', 'インストーラに入れるもの', '確かめた範囲'], widths: [220, 410, 314],
+      rows: [['code', 'Ebitengine（Go）', 'ほぼ exe 1 つ。使用許諾の文書を添える', ['ok', '両 OS の作成と、Mac での起動']], ['window', 'LÖVE（Lua）', 'exe と DLL など。Mac 版は 174 個のファイルとリンク', ['ok', '両 OS の作成と、Mac での起動']], ['window', 'Godot', 'exe と、ゲームのデータ', ['none', '未検証']]] }],
+    'example/build': ['pipe', 'サンプルの中で起きること', {
+      inputs: [['ebitengine/', 'StarGo のソース（Go）'], ['love/game/', 'StarLua のソース（Lua）'], ['LÖVE の配布物', '公式の zip を取得する'], ['installer.ts', 'ゲームごとに 1 つ']],
+      steps: [['StarGo をビルドする', 'go build'], ['StarLua を組み立てる', 'LÖVE にゲームを組み込む'], ['インストーラを作る', 'kompou build'], ['取り出して起動する', '--selftest']],
+      outputs: [['StarGo-1.0.0.*', 'MSI、pkg、dmg'], ['StarLua-1.0.0.*', 'MSI、pkg、dmg']],
+      checks: ['ゲームと DLL が、決めた場所に入っている', 'pkg から取り出した 2 つのゲームが、Mac で画面を出す'] }],
+  },
+
   'js-cli-release': {
     'who': ['who', '誰が作り、誰が助かるか', {
       cols: [
@@ -373,7 +399,7 @@ export const root = {
     cols: [
       { icon: 'shield', title: '企業の情シス', note: 'ソフトを選び、配る人', items: [['MDM で配布するパッケージを作る', '普段の PC で両 OS 分'], ['社内ツールや設定を配る', '直すのは 1 か所'], ['届いた MSI を、入れる前に調べる', '前の版との違いも分かる']] },
       { icon: 'team', title: 'ソフトの提供企業', note: '製品を作り、届ける人', kind: 'hi', items: [['エージェントを顧客に配布する', '顧客ごとにまとめて作る'], ['CI の runner をまとめる', '高い単価の時間を減らす'], ['ビルドとパッケージングを分ける', '鍵を 1 か所に'], ['いまの MSI の作り方を移行する', '配布中の MSI から始める'], ['Java アプリを配る', 'Java 込みで 1 台から'], ['オーディオプラグインを配る', '正しい場所に入る']] },
-      { icon: 'laptop', title: '個人・小規模チーム', note: '少人数で作り、届ける人', items: [['Mac だけで Windows 版を出す', 'Windows 機が要らない'], ['Tauri アプリに MSI を足す', '企業の要望に応える'], ['純 Rust の GUI アプリを配る', '1 つの定義で両 OS'], ['JavaScript の CLI を配る', 'Node.js が要らない'], ['AI で作ったツールを配る', '1 コマンドの試作']] },
+      { icon: 'laptop', title: '個人・小規模チーム', note: '少人数で作り、届ける人', items: [['Mac だけで Windows 版を出す', 'Windows 機が要らない'], ['Tauri アプリに MSI を足す', '企業の要望に応える'], ['純 Rust の GUI アプリを配る', '1 つの定義で両 OS'], ['ゲームを配る', 'ファイルが多くても 1 つに'], ['JavaScript の CLI を配る', 'Node.js が要らない'], ['AI で作ったツールを配る', '1 コマンドの試作']] },
     ] }],
 };
 
@@ -381,10 +407,10 @@ export const root = {
 // aria は読み上げ用の説明で、省くと「items を kompou に渡すと outs ができる」になる
 const WIN = ['win', 'Windows 用', 'MSI'], MAC = ['laptop', 'Mac 用', 'pkg / dmg'];
 export const covers = {
-  report: { items: [['code', '14 件のサンプル'], ['laptop', 'Mac 1 台']], badge: 'look', outs: [['file', '作成と中身の', '検証の記録'], ['clock', 'これから確かめる', '未検証の項目']], aria: '14 件のサンプルを Mac 1 台でビルドし、検証の記録と、未検証の項目をまとめた' },
+  report: { items: [['code', '15 件のサンプル'], ['laptop', 'Mac 1 台']], badge: 'look', outs: [['file', '作成と中身の', '検証の記録'], ['clock', 'これから確かめる', '未検証の項目']], aria: '15 件のサンプルを Mac 1 台でビルドし、検証の記録と、未検証の項目をまとめた' },
   findings: { items: [['file', '企画書'], ['laptop', '実際の動作'], ['globe', '公式の文書']], badge: 'look', outs: [['box', 'kompou の', '実際の仕様'], ['file', '食い違いと', '修正案']], aria: '企画書を、実際の動作と公式の文書に照らし、kompou の実際の仕様と、食い違いの修正案をまとめた' },
   proposals: { items: [['code', '14 件のサンプル'], ['chat', '困った点']], badge: 'gear', outs: [['look', '分かったこと', '足りない機能'], ['file', 'Issue にできる', '改善案']], aria: '14 件のサンプルを作って困った点から、足りない機能と改善案をまとめた' },
-  setup: { items: [['box', 'kompou'], ['look', 'jq'], ['code', 'サンプル']], badge: 'gear', outs: [['ci', '14 件を', 'まとめてビルド'], ['win', '検証用の端末で', '実機の確認']], aria: 'kompou、jq、サンプルを用意して、まとめてビルドし、検証用の端末で確認する' },
+  setup: { items: [['box', 'kompou'], ['look', 'jq'], ['code', 'サンプル']], badge: 'gear', outs: [['ci', '15 件を', 'まとめてビルド'], ['win', '検証用の端末で', '実機の確認']], aria: 'kompou、jq、サンプルを用意して、まとめてビルドし、検証用の端末で確認する' },
   root: { items: [['code', 'アプリ'], ['gear', '設定'], ['font', 'フォント'], ['file', '証明書']], outs: [WIN, MAC] },
   'it-admin-mdm-packaging': { items: [['window', '他社のアプリ'], ['gear', '会社の設定']], badge: 'cloud', outs: [WIN, MAC] },
   'internal-tools-and-configs': { items: [['globe', 'VPN 設定'], ['shield', '証明書'], ['font', 'フォント'], ['code', '社内ツール']], outs: [WIN, MAC] },
@@ -398,6 +424,7 @@ export const covers = {
   'windows-release-from-mac': { items: [['code', 'プログラム'], ['gear', 'PATH の設定'], ['file', '使用許諾']], badge: 'laptop', outs: [WIN] },
   'tauri-app-release': { items: [['window', 'Tauri アプリ'], ['code', '1 つの定義']], badge: 'laptop', outs: [WIN, MAC] },
   'rust-gui-release': { items: [['window', 'Rust のアプリ'], ['code', '1 つの定義']], outs: [WIN, MAC] },
+  'game-release': { items: [['window', 'ゲーム'], ['gear', 'エンジンの部品'], ['file', '使用許諾']], outs: [WIN, MAC] },
   'js-cli-release': { items: [['code', 'JavaScript'], ['gear', '実行の仕組み']], outs: [WIN, MAC] },
   'ai-built-tools': { items: [['code', 'ツールのフォルダ'], ['file', 'AI への手順書']], badge: 'ai', outs: [WIN, MAC] },
 };

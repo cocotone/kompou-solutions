@@ -42,6 +42,7 @@ kompou は、**どの OS からでも Windows（MSI）と macOS（pkg）のネ�
 | [Mac 中心のチームが Windows 版を出す](./windows-release-from-mac/) | Windows 機や VM なしで、MSI 付きの Windows 版を作れる |
 | [Tauri アプリを Mac だけで MSI 付きリリース](./tauri-app-release/) | 企業向けの MSI を、Mac だけで用意できる |
 | [純 Rust の GUI アプリを両 OS に配る](./rust-gui-release/) | インストーラ作成機能のない環境でも、両 OS 分を用意できる |
+| [ゲームを両 OS のインストーラで配る](./game-release/) | ファイルの多いゲームも、開くだけで入る形で届けられる |
 | [JavaScript / TypeScript の CLI を両 OS に配る](./js-cli-release/) | Node.js が入っていない PC にもツールを配れる |
 | [AI で作ったツールを配れる形にする](./ai-built-tools/)（試作） | ツールのフォルダを渡すだけで、インストーラまで作れる |
 

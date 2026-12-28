@@ -4,7 +4,8 @@
 
 ## 結論
 
-- 14 件のサンプルは、この Mac ですべてビルドできました。失敗とスキップは 0 件です。
+- 15 件のサンプルは、この Mac ですべてビルドできました。失敗とスキップは 0 件です。
+- `game-release` だけは後から追加し、2026-12-29 に kompou 1.4.3 で計測しました。ほかの 14 件は、1.4.3 では測り直していません。
 - インストーラ 1 つの作成は、最も長いもので約 4 秒でした。多くは 1 秒かかっていません。
 - 確かめたのは「作れること」と「中身が想定どおりであること」です。**Windows と Mac の実機へのインストールは、1 件も行っていません。**
 
@@ -19,7 +20,7 @@
 
 ## 結果
 
-`scripts/build-all` の出力です。全体で 3 分 6 秒かかりました。
+`scripts/build-all` の出力です。`game-release` を除く 14 件は、全体で 3 分 6 秒かかりました。
 
 **数値の見方**
 
@@ -80,6 +81,12 @@
 | installer-migration | MSI | macOS | 成功 | 0.02 | 24 KB | `legacy-3.2.0.msi` | inspect で読めた（2 ファイル） |
 | installer-migration | MSI | macOS | 成功 | - | 24 KB | `rebuilt.msi` | 元の MSI と違いなし |
 | installer-migration | MSI | macOS | 成功 | 0.02 | 24 KB | `legacy-3.3.0.msi` | inspect で読めた（2 ファイル） |
+| game-release | MSI | macOS | 成功 | 0.66 | 4.7 MB | `StarGo-1.0.0.msi` | inspect で読めた（2 ファイル） |
+| game-release | pkg | macOS | 成功 | 1.15 | 7.8 MB | `StarGo-1.0.0.pkg` | pkgutil で展開できた（3 ファイル） |
+| game-release | dmg | macOS | 成功 | 1.35 | 7.8 MB | `StarGo-1.0.0.dmg` | hdiutil の検証に合格 |
+| game-release | MSI | macOS | 成功 | 0.56 | 4.8 MB | `StarLua-1.0.0.msi` | inspect で読めた（9 ファイル） |
+| game-release | pkg | macOS | 成功 | 1.12 | 9.9 MB | `StarLua-1.0.0.pkg` | pkgutil で展開できた（174 ファイル） |
+| game-release | dmg | macOS | 成功 | 1.37 | 9.9 MB | `StarLua-1.0.0.dmg` | hdiutil の検証に合格 |
 
 ### ビルドなど、パッケージング以外の工程
 
@@ -108,6 +115,9 @@
 | msi-inspection | 2.0.0 を審査（1.0.0 と比較） | macOS | 成功 | 0.02 |
 | installer-migration | 変換して作り直し、元と比べる | macOS | 成功 | 0.03 |
 | installer-migration | 次の版の定義を作る | macOS | 成功 | 0.01 |
+| game-release | StarGo をビルド（go build：Windows、macOS の Intel と Apple シリコン） | macOS | 成功 | 0.78 |
+| game-release | LÖVE の配布物を用意（初回はダウンロード） | macOS | 成功 | 0.02 |
+| game-release | StarLua を組み立てる | macOS | 成功 | 0.26 |
 
 <!-- build-all:end -->
 
@@ -154,6 +164,7 @@ GUI ライブラリを、Mac から Windows 向けにビルドした結果です
 | GitHub Actions での実行 | kompou 1.3.0 の公開、GitHub のリポジトリ | [ci-runner-consolidation](../ci-runner-consolidation/example/) |
 | 本物の証明書での署名と、Apple の公証 | コード署名証明書、Developer ID、jsign、rcodesign | [split-build-and-packaging](../split-build-and-packaging/example/) |
 | Intune、Jamf Pro、Configuration Manager での配布 | 各 MDM のテスト環境 | [it-admin-mdm-packaging](../it-admin-mdm-packaging/example/) |
+| Windows と Intel の Mac でのゲームの起動、Godot などほかのゲームエンジン | 各 OS の端末、各エンジン | [game-release](../game-release/example/) |
 | 本物のオーディオプラグイン、顧客の環境でのエージェントの動作 | 実際の製品 | 各 `example/README.md` |
 
 ## 表を更新するには

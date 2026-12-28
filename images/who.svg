@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 572" width="1000" height="572" role="img" aria-label="立場ごとの、役に立つユースケース">
 <title>立場ごとの、役に立つユースケース</title>
-<desc>企業の情シス：MDM で配布するパッケージを作る、社内ツールや設定を配る、届いた MSI を、入れる前に調べる。ソフトの提供企業：エージェントを顧客に配布する、CI の runner をまとめる、ビルドとパッケージングを分ける、いまの MSI の作り方を移行する、Java アプリを配る、オーディオプラグインを配る。個人・小規模チーム：Mac だけで Windows 版を出す、Tauri アプリに MSI を足す、純 Rust の GUI アプリを配る、JavaScript の CLI を配る、AI で作ったツールを配る。</desc>
+<desc>企業の情シス：MDM で配布するパッケージを作る、社内ツールや設定を配る、届いた MSI を、入れる前に調べる。ソフトの提供企業：エージェントを顧客に配布する、CI の runner をまとめる、ビルドとパッケージングを分ける、いまの MSI の作り方を移行する、Java アプリを配る、オーディオプラグインを配る。個人・小規模チーム：Mac だけで Windows 版を出す、Tauri アプリに MSI を足す、純 Rust の GUI アプリを配る、ゲームを配る、JavaScript の CLI を配る、AI で作ったツールを配る。</desc>
 <rect width="1000" height="572" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">立場ごとの、役に立つユースケース</text>
 <path d="M363.4 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
@@ -53,9 +53,12 @@
 <text x="703.3" y="297.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#14398f">純 Rust の GUI アプリを配る</text>
 <text x="703.3" y="316.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">1 つの定義で両 OS</text>
 <rect x="689.3" y="340.6" width="266.7" height="59.5" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
-<text x="703.3" y="365.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#14398f">JavaScript の CLI を配る</text>
-<text x="703.3" y="384.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">Node.js が要らない</text>
+<text x="703.3" y="365.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#14398f">ゲームを配る</text>
+<text x="703.3" y="384.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">ファイルが多くても 1 つに</text>
 <rect x="689.3" y="408.1" width="266.7" height="59.5" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
-<text x="703.3" y="432.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#14398f">AI で作ったツールを配る</text>
-<text x="703.3" y="452" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">1 コマンドの試作</text>
+<text x="703.3" y="432.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#14398f">JavaScript の CLI を配る</text>
+<text x="703.3" y="452" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">Node.js が要らない</text>
+<rect x="689.3" y="475.6" width="266.7" height="59.5" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<text x="703.3" y="500.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#14398f">AI で作ったツールを配る</text>
+<text x="703.3" y="519.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">1 コマンドの試作</text>
 </svg>

@@ -22,6 +22,7 @@ cases=("$@")
   ci-runner-consolidation split-build-and-packaging saas-agent-distribution
   tauri-app-release rust-gui-release java-app-packaging js-cli-release
   ai-built-tools audio-plugin-release msi-inspection installer-migration
+  game-release
 )
 
 mkdir -p out/logs

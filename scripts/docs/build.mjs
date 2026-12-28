@@ -155,6 +155,7 @@ const EN = {
   配るもの: 'Contents', 中身: 'Contents', 証明書について: 'Certificate', 入れる場所: 'Locations', 流れ: 'Flow',
   'CI の費用を見積もる': 'Cost', 組み込むときの注意: 'Notes', 起動のしかた: 'Launch', つまずいた点: 'Pitfalls',
   'ほかの GUI ライブラリの結果': 'Libraries', この方法の限界: 'Limits', '実際に公開されている MSI での結果': 'Result',
+  'ほかのゲームエンジンで使うには': 'Other Engines',
   ユースケース一覧: 'Use Cases', 読み方: 'Guide', ディレクトリ構成: 'Structure', ユースケースを追加するには: 'Contribute',
   こんなお客様に: 'For You', お困りごと: 'Issue', 'kompou で解決': 'Solution', 導入前と導入後: 'Before / After',
   期待できる効果: 'Benefit', 検証の状況: 'Evidence', 次のステップ: 'Next Step',
@@ -190,6 +191,10 @@ for (const dir of Object.keys(cases)) if (!list.some((c) => c.dir === dir)) prob
 // docs/build-report.md の表から、作った記録を取る
 const report = read('docs/build-report.md');
 const measured = report.match(/計測日：(\S+)/)[1];
+// 後から追加し、別の版と日付で計測したもの。全件を測り直したら消す
+const LATER = { 'game-release': 'kompou 1.4.3<br>2026-12-29' };
+const measuredWith = (dir) => LATER[dir] ?? `kompou 1.3.0（公開前）<br>${measured}`;
+const measuredAll = `${measuredWith('')}${Object.keys(LATER).length ? `<br>${Object.keys(LATER).length} 件だけ 1.4.3 で計測` : ''}`;
 const packages = [...report.matchAll(/^\| ([a-z0-9-]+) \| (MSI|pkg|dmg) \| (\S+) \| (\S+) \| (\S+) \| ([^|]+) \| `([^`]+)` \| ([^|]+) \|$/gm)]
   .map(([, dir, type, host, result, time, size, file, note]) => ({ dir, type, host, result, time: Number(time), size, file, note }));
 
@@ -240,7 +245,7 @@ function recordFor(dir, kind) {
   if (kind === 'root') {
     return strip('Build Record', '作成の記録', seal(packages), [
       ['サンプル', `${list.length} 件すべて作成<small>インストーラは計 ${packages.length} 個</small>`],
-      ['環境', `Mac 1 台<small>kompou 1.3.0（公開前）<br>${measured}</small>`],
+      ['環境', `Mac 1 台<small>${measuredAll}</small>`],
       ['kompou の料金', '無料<small>MIT ライセンスのオープンソース</small>'],
       ['実機への導入', '未検証<small>Windows と Mac で、これから確かめる</small>', 'yet'],
     ]);
@@ -251,7 +256,7 @@ function recordFor(dir, kind) {
     return strip('Build Record', '検証の記録', seal(packages), [
       ['サンプル', `${new Set(packages.map((p) => p.dir)).size} 件`],
       ['インストーラ', `${packages.length} 個中 ${ok} 個が成功<small>MSI ${n('MSI')}、pkg ${n('pkg')}、dmg ${n('dmg')}</small>`],
-      ['環境', `Mac 1 台<small>kompou 1.3.0（公開前）<br>${measured}</small>`],
+      ['環境', `Mac 1 台<small>${measuredAll}</small>`],
       ['実機への導入', '未検証<small>Windows と Mac で、これから確かめる</small>', 'yet'],
     ]);
   }
@@ -293,7 +298,7 @@ function recordFor(dir, kind) {
   return strip('Build Record', '作成の記録', seal(rows), [
     ['作った形式', `${types.join(' / ')}<small>Windows 用${types.length > 1 ? 'と Mac 用' : ''}<br>計 ${rows.length} 個</small>`],
     ...(times.length ? [['作成の時間', `${slow < 1 ? '1 つあたり 1 秒未満' : `1 つあたり最長 ${slow.toFixed(1)} 秒`}<small>プログラムのビルドは含まない</small>`]] : []),
-    ['環境', `Mac 1 台<small>kompou 1.3.0（公開前）<br>${measured}</small>`],
+    ['環境', `Mac 1 台<small>${measuredWith(dir)}</small>`],
     ['実機への導入', '未検証<small>確認の手順はサンプルに用意</small>', 'yet'],
   ]);
 }
