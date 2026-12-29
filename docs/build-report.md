@@ -82,15 +82,15 @@
 | installer-migration | MSI | macOS | 成功 | 0.02 | 24 KB | `legacy-3.2.0.msi` | inspect で読めた（2 ファイル） |
 | installer-migration | MSI | macOS | 成功 | - | 24 KB | `rebuilt.msi` | 元の MSI と違いなし |
 | installer-migration | MSI | macOS | 成功 | 0.03 | 24 KB | `legacy-3.3.0.msi` | inspect で読めた（2 ファイル） |
-| game-release | MSI | macOS | 成功 | 0.69 | 4.7 MB | `StarGo-1.0.0.msi` | inspect で読めた（2 ファイル） |
-| game-release | pkg | macOS | 成功 | 1.18 | 7.8 MB | `StarGo-1.0.0.pkg` | pkgutil で展開できた（3 ファイル） |
-| game-release | dmg | macOS | 成功 | 1.39 | 7.8 MB | `StarGo-1.0.0.dmg` | hdiutil の検証に合格 |
-| game-release | MSI | macOS | 成功 | 0.76 | 5.3 MB | `StarTetra-1.0.0.msi` | inspect で読めた（2 ファイル） |
-| game-release | pkg | macOS | 成功 | 1.34 | 9.0 MB | `StarTetra-1.0.0.pkg` | pkgutil で展開できた（3 ファイル） |
-| game-release | dmg | macOS | 成功 | 1.58 | 8.9 MB | `StarTetra-1.0.0.dmg` | hdiutil の検証に合格 |
-| game-release | MSI | macOS | 成功 | 0.58 | 4.8 MB | `StarLua-1.0.0.msi` | inspect で読めた（9 ファイル） |
-| game-release | pkg | macOS | 成功 | 1.21 | 9.9 MB | `StarLua-1.0.0.pkg` | pkgutil で展開できた（174 ファイル） |
-| game-release | dmg | macOS | 成功 | 1.43 | 9.9 MB | `StarLua-1.0.0.dmg` | hdiutil の検証に合格 |
+| game-release | MSI | macOS | 成功 | 0.67 | 4.7 MB | `StarGo-1.0.0.msi` | inspect で読めた（2 ファイル） |
+| game-release | pkg | macOS | 成功 | 1.16 | 7.8 MB | `StarGo-1.0.0.pkg` | pkgutil で展開できた（3 ファイル） |
+| game-release | dmg | macOS | 成功 | 1.38 | 7.8 MB | `StarGo-1.0.0.dmg` | hdiutil の検証に合格 |
+| game-release | MSI | macOS | 成功 | 0.75 | 5.3 MB | `StarTetra-1.0.0.msi` | inspect で読めた（2 ファイル） |
+| game-release | pkg | macOS | 成功 | 1.35 | 9.0 MB | `StarTetra-1.0.0.pkg` | pkgutil で展開できた（3 ファイル） |
+| game-release | dmg | macOS | 成功 | 1.56 | 8.9 MB | `StarTetra-1.0.0.dmg` | hdiutil の検証に合格 |
+| game-release | MSI | macOS | 成功 | 0.56 | 4.8 MB | `StarLua-1.0.0.msi` | inspect で読めた（9 ファイル） |
+| game-release | pkg | macOS | 成功 | 1.14 | 9.9 MB | `StarLua-1.0.0.pkg` | pkgutil で展開できた（174 ファイル） |
+| game-release | dmg | macOS | 成功 | 1.40 | 9.9 MB | `StarLua-1.0.0.dmg` | hdiutil の検証に合格 |
 
 ### ビルドなど、パッケージング以外の工程
 
@@ -119,10 +119,10 @@
 | msi-inspection | 2.0.0 を審査（1.0.0 と比較） | macOS | 成功 | 0.03 |
 | installer-migration | 変換して作り直し、元と比べる | macOS | 成功 | 0.04 |
 | installer-migration | 次の版の定義を作る | macOS | 成功 | 0.01 |
-| game-release | StarGo をビルド（go build：Windows、macOS の Intel と Apple シリコン） | macOS | 成功 | 0.87 |
-| game-release | StarTetra をビルド（同上。3D と音も、追加の道具なしで入る） | macOS | 成功 | 1.20 |
-| game-release | LÖVE の配布物を用意（初回はダウンロード） | macOS | 成功 | 0.06 |
-| game-release | StarLua を組み立てる | macOS | 成功 | 0.31 |
+| game-release | StarGo をビルド（go build：Windows、macOS の Intel と Apple シリコン） | macOS | 成功 | 0.96 |
+| game-release | StarTetra をビルド（同上。3D と音も、追加の道具なしで入る） | macOS | 成功 | 1.14 |
+| game-release | LÖVE の配布物を用意（初回はダウンロード） | macOS | 成功 | 0.02 |
+| game-release | StarLua を組み立てる | macOS | 成功 | 0.27 |
 
 <!-- build-all:end -->
 

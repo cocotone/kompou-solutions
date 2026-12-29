@@ -52,7 +52,7 @@ func newApp(selftest bool) (*app, error) {
 	a.logo = tetra3d.NewScene("title")
 	a.logo.World = newWorld(0, 1).scene.World
 	sun := tetra3d.NewDirectionalLight("sun", 1, 0, 0, 1)
-	sun.SetLocalRotation(tetra3d.NewMatrix4Rotate(1, 0, 0, -0.6))
+	sun.SetLocalRotation(tetra3d.NewMatrix4Rotate(1, 0, 0, 0.6))
 	a.logo.Root.AddChildren(sun)
 	for i, s := range []string{"STAR", "TETRA"} {
 		a.logoNode[i] = tetra3d.NewModel(s, logoMesh(s))
@@ -246,16 +246,20 @@ func (a *app) Draw(dst *ebiten.Image) {
 		}
 	}
 	if a.selftest && !a.drawn && a.ticks > 30 {
-		a.drawn = lit(r.cam.ColorTexture()) > 200 && lit(dst) > 2000
+		// 3D の形が描かれ、仕上げのあとの画面に、紙と墨の両方があること
+		shapes := count(r.cam.ColorTexture(), func(_, alpha byte) bool { return alpha > 0 })
+		ink := count(dst, func(red, _ byte) bool { return red < 110 })
+		paper := count(dst, func(red, _ byte) bool { return red > 170 })
+		a.drawn = shapes > 200 && ink > 200 && paper > 2000
 	}
 }
 
-// lit は、黒ではない画素を数える
-func lit(img *ebiten.Image) (n int) {
+// count は、赤と不透明度が条件に合う画素を数える
+func count(img *ebiten.Image, match func(red, alpha byte) bool) (n int) {
 	px := make([]byte, 4*width*height)
 	img.ReadPixels(px)
 	for i := 0; i < len(px); i += 4 {
-		if px[i] > 40 {
+		if match(px[i], px[i+3]) {
 			n++
 		}
 	}

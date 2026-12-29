@@ -1,7 +1,7 @@
 //kage:unit pixels
 
-// 仕上げ：tetra3d が描いた結果から線を取り出し、白黒の画面にする。
-// 画像 0 は色（R：面の明るさ、G：面の番号、B：線の明るさ）、画像 1 は奥行き。
+// 仕上げ：tetra3d が描いた結果から線を取り出し、紙に墨で描いたような画面にする。
+// 画像 0 は色（R：面の墨の濃さ、G：面の番号、B：線の濃さ）、画像 1 は奥行き。
 package main
 
 var Cam vec3       // カメラの位置
@@ -21,9 +21,13 @@ func distanceAt(p vec2) float {
 
 func fog(d float) float { return 1 - smoothstep(60, 165, d) }
 
-// 明るさを、わずかに青みのある灰色にする。真っ黒と真っ白は避け、1 を超えたところだけを白く光らせる
-func ramp(v float) vec3 {
-	return vec3(0.035, 0.037, 0.042) + vec3(0.7, 0.72, 0.74)*min(v, 1) + vec3(0.22, 0.21, 0.19)*smoothstep(0.95, 1.5, v)
+// 紙と墨。真っ白と真っ黒は使わない
+const paperR, paperG, paperB = 0.85, 0.825, 0.735
+const inkR, inkG, inkB = 0.235, 0.22, 0.19
+
+// 紙のわずかなむら。画面に固定し、毎回同じ模様にする
+func grain(p vec2) float {
+	return (hash(p)-0.5)*0.018 + (hash(floor(p/vec2(7, 1))+9)-0.5)*0.014
 }
 
 // 面の番号が大きいもの（敵の弾と、ボスの核）にだけ、色を付ける
@@ -38,25 +42,26 @@ func dither(p vec2) float {
 	return (a*4+mod(q.x*2+q.y, 4))/16 - 0.47
 }
 
+// 背景の墨の濃さ
 func background(p vec2) float {
 	size := imageSrc0Size()
 	s := (p - size/2) * pixel
 	dir := vec2(s.x*Roll.x+s.y*Roll.y, s.x*Roll.y-s.y*Roll.x) // 奥行きは 1 に固定
-	glow := exp(-abs(dir.y)*9) * 0.3 * Ground
+	haze := (1 - exp(-abs(dir.y)*3)) * 0.13 // 地平線の近くほど、紙の色のまま残す
 	if dir.y < -0.002 && Ground > 0 {
 		t := Cam.y / -dir.y
 		hit := vec2(Cam.x+dir.x*t, Scroll+t-Cam.z)
 		wide := vec2(t*pixel, t*t/Cam.y*pixel) // 1 画素に入る地面の広さ
 		near := abs(fract(hit/cell+0.5)-0.5) * cell
 		g := clamp(1.2-near/wide, 0, 1) * clamp(cell/(wide*4), 0, 1)
-		return 0.03 + glow*0.5 + max(g.x, g.y)*0.42*fog(t)
+		return haze + max(g.x, g.y)*0.34*fog(t)
 	}
 	star := floor(vec2(dir.x, dir.y) * 130)
 	h := hash(star)
-	return glow + step(0.994, h)*(0.25+0.6*fract(h*971))
+	return haze*Ground + step(0.995, h)*(0.12+0.3*fract(h*971))
 }
 
-// 2 つの画素の間に線を引くなら、手前の面の線の明るさを返す
+// 2 つの画素の間に線を引くなら、手前の面の線の濃さを返す
 func edge(a, b vec4, da, db float) float {
 	if a.a == 0 && b.a == 0 {
 		return 0
@@ -76,14 +81,20 @@ func Fragment(dst vec4, src vec2) vec4 {
 	x, y := src+vec2(1, 0), src+vec2(0, 1)
 	d := distanceAt(src)
 	v := background(p)
+	red := 0.0
 	if c.a > 0 {
-		v = mix(v*0.6, floor(c.r*7+0.5+dither(p))/7, fog(d))
-		v += step(0.97, c.r) * 0.5 * fog(d) // 弾や、撃たれた瞬間の敵は、白く光らせる
+		v = mix(v, floor(c.r*7+0.5+dither(p))/7*0.62, fog(d))
+		v = max(v, step(0.97, c.r)*fog(d)) // 弾や、撃たれた瞬間の敵は、墨で塗りつぶす
+		red = marked(c) * fog(d)
 	}
+	paper := vec3(paperR, paperG, paperB)
+	col := mix(paper, mix(vec3(inkR, inkG, inkB), vec3(0.72, 0.27, 0.19), red), clamp(v, 0, 1))
 	if p.x < imageSrc0Size().x-1 && p.y < imageSrc0Size().y-1 {
 		line := max(edge(c, imageSrc0At(x), d, distanceAt(x)), edge(c, imageSrc0At(y), d, distanceAt(y)))
-		v = max(v, line*1.15)
+		col = min(col, mix(paper, vec3(inkR, inkG, inkB), min(line*0.98, 1)))
 	}
-	col := ramp(v + Flash)
-	return vec4(mix(col, col*vec3(1.05, 0.56, 0.44), marked(c)*fog(d)), 1)
+	far := (p - imageSrc0Size()/2) / imageSrc0Size().x
+	col *= 1 - dot(far, far)*0.22 // 四隅を、少しだけ暗くする
+	col = mix(col, vec3(0.95, 0.93, 0.87), clamp(Flash*0.8, 0, 0.8))
+	return vec4(col+grain(p), 1)
 }

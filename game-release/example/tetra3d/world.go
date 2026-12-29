@@ -91,11 +91,12 @@ func newWorld(seed uint64, level int) *world {
 		scene: tetra3d.NewScene("stage"), rng: rand.New(rand.NewPCG(seed, 64)), play: func(string) {},
 		pos: v3(0, 5, 0), shield: 100, lives: 3, bombs: 3, level: level, safe: 90,
 	}
-	// 光は赤だけに当て、緑（面の番号）と青（線の明るさ）はそのまま通す
+	// 紙に影を描くため、光の代わりに「影」を下から当て、当たった面の墨を濃くする。
+	// 変えるのは赤（墨の濃さ）だけで、緑（面の番号）と青（線の濃さ）はそのまま通す
 	w.scene.World.FogOn = false
 	w.scene.World.AmbientLight = tetra3d.NewAmbientLight("ambient", 0.45, 1, 1, 1)
 	sun := tetra3d.NewDirectionalLight("sun", 1, 0, 0, 1)
-	sun.SetLocalRotation(tetra3d.NewMatrix4Rotate(1, 0, 0, -0.9).Mult(tetra3d.NewMatrix4Rotate(0, 1, 0, 0.5)))
+	sun.SetLocalRotation(tetra3d.NewMatrix4Rotate(1, 0, 0, 0.9).Mult(tetra3d.NewMatrix4Rotate(0, 1, 0, 0.5)))
 	w.ship, w.flame = tetra3d.NewModel("ship", shipMesh), tetra3d.NewModel("flame", flameMesh)
 	w.flame.Shadeless = true
 	w.flame.SetLocalPosition(0, 0.05, 1.3)

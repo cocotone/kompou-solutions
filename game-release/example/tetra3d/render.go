@@ -68,7 +68,7 @@ func newRenderer() (*renderer, error) {
 	return r, nil
 }
 
-// scene は、3D の場面を描き、白黒の線画に仕上げる
+// scene は、3D の場面を描き、紙に墨で描いたような線画に仕上げる
 func (r *renderer) scene(dst *ebiten.Image, scene *tetra3d.Scene, at vec, roll, scroll, ground, flash float32) {
 	r.cam.SetLocalPositionVec(at)
 	r.cam.SetLocalRotation(tetra3d.NewMatrix4Rotate(0, 0, 1, roll))
@@ -99,11 +99,11 @@ func (r *renderer) world(dst *ebiten.Image, w *world) {
 }
 
 var (
-	bright = color.RGBA{184, 188, 193, 255}
-	mid    = color.RGBA{128, 132, 138, 255}
-	dim    = color.RGBA{70, 73, 78, 255}
-	hot    = color.RGBA{240, 240, 236, 255}
-	alert  = color.RGBA{232, 124, 98, 255} // 盾が残り少ないとき
+	bright = color.RGBA{84, 79, 67, 255}
+	mid    = color.RGBA{108, 102, 86, 255}
+	dim    = color.RGBA{146, 139, 119, 255}
+	hot    = color.RGBA{52, 48, 41, 255}
+	alert  = color.RGBA{184, 69, 48, 255} // 盾が残り少ないとき
 )
 
 // text は文字を描く。改行もできる。x が -1 なら、左右の中央にそろえる
