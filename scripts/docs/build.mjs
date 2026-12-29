@@ -153,7 +153,7 @@ const EN = {
   配布先ごとの条件: 'Conditions', 導入前に決めること: 'Decisions', 技術的な検証: 'Evidence', 関連資料: 'Related',
   このサンプルで確かめられること: 'Overview', 必要なもの: 'Requirements', 手順: 'Steps', 確認方法: 'Check',
   配るもの: 'Contents', 中身: 'Contents', 証明書について: 'Certificate', 入れる場所: 'Locations', 流れ: 'Flow',
-  'CI の費用を見積もる': 'Cost', 組み込むときの注意: 'Notes', 起動のしかた: 'Launch', つまずいた点: 'Pitfalls',
+  'CI の費用を見積もる': 'Cost', 組み込むときの注意: 'Notes', 'StarTetra の遊び方と作り': 'StarTetra', 起動のしかた: 'Launch', つまずいた点: 'Pitfalls',
   'ほかの GUI ライブラリの結果': 'Libraries', この方法の限界: 'Limits', '実際に公開されている MSI での結果': 'Result',
   'ほかのゲームエンジンで使うには': 'Other Engines',
   ユースケース一覧: 'Use Cases', 読み方: 'Guide', ディレクトリ構成: 'Structure', ユースケースを追加するには: 'Contribute',

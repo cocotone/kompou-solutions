@@ -347,7 +347,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </svg>
 </div>
 <aside class="record strip" aria-label="検証の記録"><div><div class="en">Build Record</div><div class="title">検証の記録</div></div>
-<dl><div><dt>サンプル</dt><dd>15 件</dd></div><div><dt>インストーラ</dt><dd>52 個中 52 個が成功<small>MSI 23、pkg 16、dmg 13</small></dd></div><div><dt>環境</dt><dd>Mac 1 台<small>kompou 1.4.3<br>2026-12-29</small></dd></div><div><dt>実機への導入</dt><dd class="yet">未検証<small>Windows と Mac で、これから確かめる</small></dd></div></dl><div class="seal"><b>作成<br>成功</b><small>BUILD OK</small></div></aside>
+<dl><div><dt>サンプル</dt><dd>15 件</dd></div><div><dt>インストーラ</dt><dd>55 個中 55 個が成功<small>MSI 24、pkg 17、dmg 14</small></dd></div><div><dt>環境</dt><dd>Mac 1 台<small>kompou 1.4.3<br>2026-12-29</small></dd></div><div><dt>実機への導入</dt><dd class="yet">未検証<small>Windows と Mac で、これから確かめる</small></dd></div></dl><div class="seal"><b>作成<br>成功</b><small>BUILD OK</small></div></aside>
 <nav class="chips" aria-label="この資料の内容"><a href="#結論"><b>01</b>結論</a><a href="#環境"><b>02</b>環境</a><a href="#結果"><b>03</b>結果</a><a href="#追加で確かめたこと"><b>04</b>追加で確かめたこと</a><a href="#失敗の原因と切り分け"><b>05</b>失敗の原因と切り分け</a><a href="#未検証の項目"><b>06</b>未検証の項目</a><a href="#表を更新するには"><b>07</b>表を更新するには</a></nav>
 </div>
 </div>
@@ -380,7 +380,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="body">
 <p><code class="nb">scripts/build-all</code> の出力です。15 件の全体で 3 分 46 秒かかりました。</p>
 <p class="label">数値の見方</p>
-<ul><li>1 回だけ計測した値です。サンプルの生成物を消してから始めました。</li><li>ライブラリや Windows SDK のダウンロードは、含まれていません。先に 1 回通しでビルドし、ダウンロードを済ませてから計測しました。Go は、前のビルドの結果を一部使い回しています。</li><li>「結果」の成功は、作成できて、備考の検査にも合格したことを示します。</li><li>所要時間が「-」のものは、まとめて作る工程の中で作ったため、個別の時間がありません。下の「パッケージング以外の工程」に合計があります。</li></ul>
+<ul><li>1 回だけ計測した値です。サンプルの生成物を消してから始めました。</li><li>ライブラリや Windows SDK のダウンロードは、含まれていません。先に 1 回通しでビルドし、ダウンロードを済ませてから計測しました。Go は、前のビルドの結果を一部使い回しています。</li><li>game-release だけは、3D シューティング（StarTetra）を加えたあとに、単独で測り直した値です。全体の 3 分 46 秒には、StarTetra の分は含まれていません。</li><li>「結果」の成功は、作成できて、備考の検査にも合格したことを示します。</li><li>所要時間が「-」のものは、まとめて作る工程の中で作ったため、個別の時間がありません。下の「パッケージング以外の工程」に合計があります。</li></ul>
 <h3 id="パッケージング">パッケージング</h3>
 <div class="tbl scroll wide" tabindex="0"><table>
 <thead><tr><th scope="col">ユースケース</th><th scope="col">ターゲット</th><th scope="col">ホスト OS</th><th scope="col">結果</th><th scope="col" class="r">所要時間（秒）</th><th scope="col" class="r">成果物のサイズ</th><th scope="col">成果物</th><th scope="col">備考</th></tr></thead>
@@ -431,12 +431,15 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <tr><td>installer-migration</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.02</td><td class="r" data-l="成果物のサイズ">24 KB</td><td data-l="成果物"><code class="nb">legacy-3.2.0.msi</code></td><td data-l="備考">inspect で読めた（2 ファイル）</td></tr>
 <tr><td>installer-migration</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">-</td><td class="r" data-l="成果物のサイズ">24 KB</td><td data-l="成果物"><code class="nb">rebuilt.msi</code></td><td data-l="備考">元の MSI と違いなし</td></tr>
 <tr><td>installer-migration</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.03</td><td class="r" data-l="成果物のサイズ">24 KB</td><td data-l="成果物"><code class="nb">legacy-3.3.0.msi</code></td><td data-l="備考">inspect で読めた（2 ファイル）</td></tr>
-<tr><td>game-release</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.70</td><td class="r" data-l="成果物のサイズ">4.7 MB</td><td data-l="成果物"><code class="nb">StarGo-1.0.0.msi</code></td><td data-l="備考">inspect で読めた（2 ファイル）</td></tr>
-<tr><td>game-release</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.24</td><td class="r" data-l="成果物のサイズ">7.8 MB</td><td data-l="成果物"><code class="nb">StarGo-1.0.0.pkg</code></td><td data-l="備考">pkgutil で展開できた（3 ファイル）</td></tr>
-<tr><td>game-release</td><td data-l="ターゲット">dmg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.47</td><td class="r" data-l="成果物のサイズ">7.8 MB</td><td data-l="成果物"><code class="nb">StarGo-1.0.0.dmg</code></td><td data-l="備考">hdiutil の検証に合格</td></tr>
-<tr><td>game-release</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.59</td><td class="r" data-l="成果物のサイズ">4.8 MB</td><td data-l="成果物"><code class="nb">StarLua-1.0.0.msi</code></td><td data-l="備考">inspect で読めた（9 ファイル）</td></tr>
-<tr><td>game-release</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.22</td><td class="r" data-l="成果物のサイズ">9.9 MB</td><td data-l="成果物"><code class="nb">StarLua-1.0.0.pkg</code></td><td data-l="備考">pkgutil で展開できた（174 ファイル）</td></tr>
-<tr><td>game-release</td><td data-l="ターゲット">dmg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.50</td><td class="r" data-l="成果物のサイズ">9.9 MB</td><td data-l="成果物"><code class="nb">StarLua-1.0.0.dmg</code></td><td data-l="備考">hdiutil の検証に合格</td></tr>
+<tr><td>game-release</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.67</td><td class="r" data-l="成果物のサイズ">4.7 MB</td><td data-l="成果物"><code class="nb">StarGo-1.0.0.msi</code></td><td data-l="備考">inspect で読めた（2 ファイル）</td></tr>
+<tr><td>game-release</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.16</td><td class="r" data-l="成果物のサイズ">7.8 MB</td><td data-l="成果物"><code class="nb">StarGo-1.0.0.pkg</code></td><td data-l="備考">pkgutil で展開できた（3 ファイル）</td></tr>
+<tr><td>game-release</td><td data-l="ターゲット">dmg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.38</td><td class="r" data-l="成果物のサイズ">7.8 MB</td><td data-l="成果物"><code class="nb">StarGo-1.0.0.dmg</code></td><td data-l="備考">hdiutil の検証に合格</td></tr>
+<tr><td>game-release</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.75</td><td class="r" data-l="成果物のサイズ">5.3 MB</td><td data-l="成果物"><code class="nb">StarTetra-1.0.0.msi</code></td><td data-l="備考">inspect で読めた（2 ファイル）</td></tr>
+<tr><td>game-release</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.35</td><td class="r" data-l="成果物のサイズ">9.0 MB</td><td data-l="成果物"><code class="nb">StarTetra-1.0.0.pkg</code></td><td data-l="備考">pkgutil で展開できた（3 ファイル）</td></tr>
+<tr><td>game-release</td><td data-l="ターゲット">dmg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.56</td><td class="r" data-l="成果物のサイズ">8.9 MB</td><td data-l="成果物"><code class="nb">StarTetra-1.0.0.dmg</code></td><td data-l="備考">hdiutil の検証に合格</td></tr>
+<tr><td>game-release</td><td data-l="ターゲット">MSI</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.56</td><td class="r" data-l="成果物のサイズ">4.8 MB</td><td data-l="成果物"><code class="nb">StarLua-1.0.0.msi</code></td><td data-l="備考">inspect で読めた（9 ファイル）</td></tr>
+<tr><td>game-release</td><td data-l="ターゲット">pkg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.14</td><td class="r" data-l="成果物のサイズ">9.9 MB</td><td data-l="成果物"><code class="nb">StarLua-1.0.0.pkg</code></td><td data-l="備考">pkgutil で展開できた（174 ファイル）</td></tr>
+<tr><td>game-release</td><td data-l="ターゲット">dmg</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.40</td><td class="r" data-l="成果物のサイズ">9.9 MB</td><td data-l="成果物"><code class="nb">StarLua-1.0.0.dmg</code></td><td data-l="備考">hdiutil の検証に合格</td></tr>
 </tbody></table></div>
 <h3 id="ビルドなどパッケージング以外の工程">ビルドなど、パッケージング以外の工程</h3>
 <div class="tbl scroll wide" tabindex="0"><table>
@@ -465,8 +468,9 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <tr><td>msi-inspection</td><td data-l="工程">2.0.0 を審査（1.0.0 と比較）</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.03</td></tr>
 <tr><td>installer-migration</td><td data-l="工程">変換して作り直し、元と比べる</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.04</td></tr>
 <tr><td>installer-migration</td><td data-l="工程">次の版の定義を作る</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.01</td></tr>
-<tr><td>game-release</td><td data-l="工程">StarGo をビルド（go build：Windows、macOS の Intel と Apple シリコン）</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.86</td></tr>
-<tr><td>game-release</td><td data-l="工程">LÖVE の配布物を用意（初回はダウンロード）</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.03</td></tr>
+<tr><td>game-release</td><td data-l="工程">StarGo をビルド（go build：Windows、macOS の Intel と Apple シリコン）</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.96</td></tr>
+<tr><td>game-release</td><td data-l="工程">StarTetra をビルド（同上。3D と音も、追加の道具なしで入る）</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">1.14</td></tr>
+<tr><td>game-release</td><td data-l="工程">LÖVE の配布物を用意（初回はダウンロード）</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.02</td></tr>
 <tr><td>game-release</td><td data-l="工程">StarLua を組み立てる</td><td data-l="ホスト OS">macOS</td><td data-l="結果">成功</td><td class="r" data-l="所要時間（秒）">0.27</td></tr>
 </tbody></table></div>
 </div>
@@ -481,7 +485,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <thead><tr><th scope="col">内容</th><th scope="col">結果</th></tr></thead>
 <tbody>
 <tr><td>顧客 100 社分のエージェント（MSI と pkg、計 200 個）の一括生成</td><td data-l="結果">4 つ同時で 15.2 秒、1 つずつで 56.3 秒</td></tr>
-<tr><td>kompou とは別の道具（pymsi）で MSI を読む</td><td data-l="結果">サンプルの 23 個すべて読めた</td></tr>
+<tr><td>kompou とは別の道具（pymsi）で MSI を読む</td><td data-l="結果">サンプルの 23 個すべて読めた（あとで加えた StarTetra は含まない）</td></tr>
 <tr><td>同じ入力から 2 回作った pkg / dmg の比較（<code class="nb">SOURCE_DATE_EPOCH</code> を固定）</td><td data-l="結果">バイト単位で一致</td></tr>
 <tr><td>Apple シリコン版と Intel 版（Rosetta）の kompou で作った pkg の比較</td><td data-l="結果">バイト単位で一致</td></tr>
 <tr><td>WiX で作られた公開中の MSI（GitHub CLI）の変換と作り直し</td><td data-l="結果">成功。違いは、kompou の文書が動作に影響しないとしている種類だけ</td></tr>

@@ -26,6 +26,7 @@
 
 - 1 回だけ計測した値です。サンプルの生成物を消してから始めました。
 - ライブラリや Windows SDK のダウンロードは、含まれていません。先に 1 回通しでビルドし、ダウンロードを済ませてから計測しました。Go は、前のビルドの結果を一部使い回しています。
+- game-release だけは、3D シューティング（StarTetra）を加えたあとに、単独で測り直した値です。全体の 3 分 46 秒には、StarTetra の分は含まれていません。
 - 「結果」の成功は、作成できて、備考の検査にも合格したことを示します。
 - 所要時間が「-」のものは、まとめて作る工程の中で作ったため、個別の時間がありません。下の「パッケージング以外の工程」に合計があります。
 
@@ -81,12 +82,15 @@
 | installer-migration | MSI | macOS | 成功 | 0.02 | 24 KB | `legacy-3.2.0.msi` | inspect で読めた（2 ファイル） |
 | installer-migration | MSI | macOS | 成功 | - | 24 KB | `rebuilt.msi` | 元の MSI と違いなし |
 | installer-migration | MSI | macOS | 成功 | 0.03 | 24 KB | `legacy-3.3.0.msi` | inspect で読めた（2 ファイル） |
-| game-release | MSI | macOS | 成功 | 0.70 | 4.7 MB | `StarGo-1.0.0.msi` | inspect で読めた（2 ファイル） |
-| game-release | pkg | macOS | 成功 | 1.24 | 7.8 MB | `StarGo-1.0.0.pkg` | pkgutil で展開できた（3 ファイル） |
-| game-release | dmg | macOS | 成功 | 1.47 | 7.8 MB | `StarGo-1.0.0.dmg` | hdiutil の検証に合格 |
-| game-release | MSI | macOS | 成功 | 0.59 | 4.8 MB | `StarLua-1.0.0.msi` | inspect で読めた（9 ファイル） |
-| game-release | pkg | macOS | 成功 | 1.22 | 9.9 MB | `StarLua-1.0.0.pkg` | pkgutil で展開できた（174 ファイル） |
-| game-release | dmg | macOS | 成功 | 1.50 | 9.9 MB | `StarLua-1.0.0.dmg` | hdiutil の検証に合格 |
+| game-release | MSI | macOS | 成功 | 0.67 | 4.7 MB | `StarGo-1.0.0.msi` | inspect で読めた（2 ファイル） |
+| game-release | pkg | macOS | 成功 | 1.16 | 7.8 MB | `StarGo-1.0.0.pkg` | pkgutil で展開できた（3 ファイル） |
+| game-release | dmg | macOS | 成功 | 1.38 | 7.8 MB | `StarGo-1.0.0.dmg` | hdiutil の検証に合格 |
+| game-release | MSI | macOS | 成功 | 0.75 | 5.3 MB | `StarTetra-1.0.0.msi` | inspect で読めた（2 ファイル） |
+| game-release | pkg | macOS | 成功 | 1.35 | 9.0 MB | `StarTetra-1.0.0.pkg` | pkgutil で展開できた（3 ファイル） |
+| game-release | dmg | macOS | 成功 | 1.56 | 8.9 MB | `StarTetra-1.0.0.dmg` | hdiutil の検証に合格 |
+| game-release | MSI | macOS | 成功 | 0.56 | 4.8 MB | `StarLua-1.0.0.msi` | inspect で読めた（9 ファイル） |
+| game-release | pkg | macOS | 成功 | 1.14 | 9.9 MB | `StarLua-1.0.0.pkg` | pkgutil で展開できた（174 ファイル） |
+| game-release | dmg | macOS | 成功 | 1.40 | 9.9 MB | `StarLua-1.0.0.dmg` | hdiutil の検証に合格 |
 
 ### ビルドなど、パッケージング以外の工程
 
@@ -115,8 +119,9 @@
 | msi-inspection | 2.0.0 を審査（1.0.0 と比較） | macOS | 成功 | 0.03 |
 | installer-migration | 変換して作り直し、元と比べる | macOS | 成功 | 0.04 |
 | installer-migration | 次の版の定義を作る | macOS | 成功 | 0.01 |
-| game-release | StarGo をビルド（go build：Windows、macOS の Intel と Apple シリコン） | macOS | 成功 | 1.86 |
-| game-release | LÖVE の配布物を用意（初回はダウンロード） | macOS | 成功 | 0.03 |
+| game-release | StarGo をビルド（go build：Windows、macOS の Intel と Apple シリコン） | macOS | 成功 | 0.96 |
+| game-release | StarTetra をビルド（同上。3D と音も、追加の道具なしで入る） | macOS | 成功 | 1.14 |
+| game-release | LÖVE の配布物を用意（初回はダウンロード） | macOS | 成功 | 0.02 |
 | game-release | StarLua を組み立てる | macOS | 成功 | 0.27 |
 
 <!-- build-all:end -->
@@ -128,7 +133,7 @@
 | 内容 | 結果 |
 | --- | --- |
 | 顧客 100 社分のエージェント（MSI と pkg、計 200 個）の一括生成 | 4 つ同時で 15.2 秒、1 つずつで 56.3 秒 |
-| kompou とは別の道具（pymsi）で MSI を読む | サンプルの 23 個すべて読めた |
+| kompou とは別の道具（pymsi）で MSI を読む | サンプルの 23 個すべて読めた（あとで加えた StarTetra は含まない） |
 | 同じ入力から 2 回作った pkg / dmg の比較（`SOURCE_DATE_EPOCH` を固定） | バイト単位で一致 |
 | Apple シリコン版と Intel 版（Rosetta）の kompou で作った pkg の比較 | バイト単位で一致 |
 | WiX で作られた公開中の MSI（GitHub CLI）の変換と作り直し | 成功。違いは、kompou の文書が動作に影響しないとしている種類だけ |
