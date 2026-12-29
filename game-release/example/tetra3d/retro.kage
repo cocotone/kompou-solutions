@@ -1,0 +1,89 @@
+//kage:unit pixels
+
+// 仕上げ：tetra3d が描いた結果から線を取り出し、白黒の画面にする。
+// 画像 0 は色（R：面の明るさ、G：面の番号、B：線の明るさ）、画像 1 は奥行き。
+package main
+
+var Cam vec3       // カメラの位置
+var Roll vec2      // カメラの傾き（cos, sin）
+var Scroll float   // 進んだ距離
+var Ground float   // 地面を描くか（0 か 1）
+var Depth vec2     // 奥行きの値を距離に直す係数
+var Flash float    // 画面全体の光
+
+const cell = 8.0
+const pixel = 2.0 * 0.57735 / 240.0 // 縦の視野角 60 度のときの、1 画素の傾き
+
+func distanceAt(p vec2) float {
+	d := imageSrc1At(p)
+	return (d.r+d.g/255+d.b/65025)*Depth.x - Depth.y
+}
+
+func fog(d float) float { return 1 - smoothstep(60, 165, d) }
+
+// 明るさを、わずかに青みのある灰色にする。真っ黒と真っ白は避け、1 を超えたところだけを白く光らせる
+func ramp(v float) vec3 {
+	return vec3(0.035, 0.037, 0.042) + vec3(0.7, 0.72, 0.74)*min(v, 1) + vec3(0.22, 0.21, 0.19)*smoothstep(0.95, 1.5, v)
+}
+
+// 面の番号が大きいもの（敵の弾と、ボスの核）にだけ、色を付ける
+func marked(c vec4) float { return step(0.955, c.g) * c.a }
+
+func hash(p vec2) float { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453) }
+
+// 4x4 のディザ。階調を粗くしたときの縞を、点の模様に変える
+func dither(p vec2) float {
+	q := floor(mod(p, 4))
+	a := mod(q.x+q.y*2+floor(q.y/2)*1, 4)
+	return (a*4+mod(q.x*2+q.y, 4))/16 - 0.47
+}
+
+func background(p vec2) float {
+	size := imageSrc0Size()
+	s := (p - size/2) * pixel
+	dir := vec2(s.x*Roll.x+s.y*Roll.y, s.x*Roll.y-s.y*Roll.x) // 奥行きは 1 に固定
+	glow := exp(-abs(dir.y)*9) * 0.3 * Ground
+	if dir.y < -0.002 && Ground > 0 {
+		t := Cam.y / -dir.y
+		hit := vec2(Cam.x+dir.x*t, Scroll+t-Cam.z)
+		wide := vec2(t*pixel, t*t/Cam.y*pixel) // 1 画素に入る地面の広さ
+		near := abs(fract(hit/cell+0.5)-0.5) * cell
+		g := clamp(1.2-near/wide, 0, 1) * clamp(cell/(wide*4), 0, 1)
+		return 0.03 + glow*0.5 + max(g.x, g.y)*0.42*fog(t)
+	}
+	star := floor(vec2(dir.x, dir.y) * 130)
+	h := hash(star)
+	return glow + step(0.994, h)*(0.25+0.6*fract(h*971))
+}
+
+// 2 つの画素の間に線を引くなら、手前の面の線の明るさを返す
+func edge(a, b vec4, da, db float) float {
+	if a.a == 0 && b.a == 0 {
+		return 0
+	}
+	if a.a == b.a && abs(a.g-b.g) < 0.002 {
+		return 0
+	}
+	if b.a == 0 || (a.a > 0 && da <= db) {
+		return a.b * fog(da)
+	}
+	return b.b * fog(db)
+}
+
+func Fragment(dst vec4, src vec2) vec4 {
+	p := src - imageSrc0Origin()
+	c := imageSrc0At(src)
+	x, y := src+vec2(1, 0), src+vec2(0, 1)
+	d := distanceAt(src)
+	v := background(p)
+	if c.a > 0 {
+		v = mix(v*0.6, floor(c.r*7+0.5+dither(p))/7, fog(d))
+		v += step(0.97, c.r) * 0.5 * fog(d) // 弾や、撃たれた瞬間の敵は、白く光らせる
+	}
+	if p.x < imageSrc0Size().x-1 && p.y < imageSrc0Size().y-1 {
+		line := max(edge(c, imageSrc0At(x), d, distanceAt(x)), edge(c, imageSrc0At(y), d, distanceAt(y)))
+		v = max(v, line*1.15)
+	}
+	col := ramp(v + Flash)
+	return vec4(mix(col, col*vec3(1.05, 0.56, 0.44), marked(c)*fog(d)), 1)
+}

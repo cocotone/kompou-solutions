@@ -333,12 +333,12 @@ export const cases = {
       steps: [[0, 'ゲームを直す', ''], [1, '両 OS 用にそろえる', 'ビルド、または組み込み'], [1, 'インストーラを作る', 'MSI、pkg、dmg'], [1, 'Mac 版の画面を確かめる', '自己診断で起動'], [2, '動作を確かめる', '導入、起動、削除'], [0, '署名して公開する', '']] }],
     'engines': ['grid', 'ゲームエンジンごとの、中身の違い', {
       heads: ['エンジン', 'インストーラに入れるもの', '確かめた範囲'], widths: [220, 410, 314],
-      rows: [['code', 'Ebitengine（Go）', 'ほぼ exe 1 つ。使用許諾の文書を添える', ['ok', '両 OS の作成と、Mac での起動']], ['window', 'LÖVE（Lua）', 'exe と DLL など。Mac 版は 174 個のファイルとリンク', ['ok', '両 OS の作成と、Mac での起動']], ['window', 'Godot', 'exe と、ゲームのデータ', ['none', '未検証']]] }],
+      rows: [['code', 'Ebitengine（Go）', 'ほぼ exe 1 つ。使用許諾の文書を添える', ['ok', '両 OS の作成と、Mac での起動']], ['code', 'tetra3d（Go）', '3D と音が加わっても、ほぼ exe 1 つ', ['ok', '両 OS の作成と、Mac での起動']], ['window', 'LÖVE（Lua）', 'exe と DLL など。Mac 版は 174 個のファイルとリンク', ['ok', '両 OS の作成と、Mac での起動']], ['window', 'Godot', 'exe と、ゲームのデータ', ['none', '未検証']]] }],
     'example/build': ['pipe', 'サンプルの中で起きること', {
-      inputs: [['ebitengine/', 'StarGo のソース（Go）'], ['love/game/', 'StarLua のソース（Lua）'], ['LÖVE の配布物', '公式の zip を取得する'], ['installer.ts', 'ゲームごとに 1 つ']],
-      steps: [['StarGo をビルドする', 'go build'], ['StarLua を組み立てる', 'LÖVE にゲームを組み込む'], ['インストーラを作る', 'kompou build'], ['取り出して起動する', '--selftest']],
-      outputs: [['StarGo-1.0.0.*', 'MSI、pkg、dmg'], ['StarLua-1.0.0.*', 'MSI、pkg、dmg']],
-      checks: ['ゲームと DLL が、決めた場所に入っている', 'pkg から取り出した 2 つのゲームが、Mac で画面を出す'] }],
+      inputs: [['ebitengine/', 'StarGo のソース（Go）'], ['tetra3d/', 'StarTetra のソース（Go）'], ['love/game/', 'StarLua のソース（Lua）'], ['LÖVE の配布物', '公式の zip を取得する'], ['installer.ts', 'ゲームごとに 1 つ']],
+      steps: [['Go の 2 つをビルドする', 'go build'], ['StarLua を組み立てる', 'LÖVE にゲームを組み込む'], ['インストーラを作る', 'kompou build'], ['取り出して起動する', '--selftest']],
+      outputs: [['StarGo-1.0.0.*', 'MSI、pkg、dmg'], ['StarTetra-1.0.0.*', 'MSI、pkg、dmg'], ['StarLua-1.0.0.*', 'MSI、pkg、dmg']],
+      checks: ['ゲームと DLL が、決めた場所に入っている', 'pkg から取り出した 3 つのゲームが、Mac で画面を出す'] }],
   },
 
   'js-cli-release': {
