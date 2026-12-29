@@ -54,12 +54,12 @@ CI は、プログラムのビルドやテストを自動で行う仕組みで�
 
 ## 技術的な検証
 
-Windows 用と macOS 用のプログラムのビルドから、MSI / pkg / dmg の作成までを、Mac 1 台で通しました。GitHub Actions 用の設定も用意しましたが、**GitHub 上と Linux での実行は未検証**です。kompou 1.3.0 の公開後に動かせます。
+Windows 用と macOS 用のプログラムのビルドから、MSI / pkg / dmg の作成までを、Mac 1 台で通しました。GitHub Actions 用の設定も用意しましたが、**GitHub 上と Linux での実行は未検証**です。必要な版の kompou は、すでに公開されています。
 
 - サンプルと手順：[example/](./example/)
 - 所要時間とサイズ：[ビルド検証の記録](../docs/build-report.md)
 
-Mac 用（pkg / dmg）の作成は、公開前の kompou 1.3.0 の試験的な機能です。
+作った pkg / dmg の動作対象は、macOS 13 以降です（kompou 1.4.3 の文書による）。
 
 ## 関連資料
 

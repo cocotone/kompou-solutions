@@ -54,7 +54,7 @@ Rust と Go のサンプルを 1 つずつ、Mac で 1 コマンドずつ MSI / 
 - 所要時間とサイズ：[ビルド検証の記録](../docs/build-report.md)
 - 製品への組み込み案：[提案 3：`cargo kompou`](../docs/proposals.md#3-cargo-kompou-を提供する)
 
-Mac 用（pkg / dmg）の作成は、公開前の kompou 1.3.0 の試験的な機能です。
+作った pkg / dmg の動作対象は、macOS 13 以降です（kompou 1.4.3 の文書による）。
 
 ## 関連資料
 

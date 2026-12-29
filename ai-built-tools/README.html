@@ -347,7 +347,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </svg>
 </div>
 <aside class="record strip" aria-label="作成の記録"><div><div class="en">Build Record</div><div class="title">作成の記録</div></div>
-<dl><div><dt>作った形式</dt><dd>MSI / pkg / dmg<small>Windows 用と Mac 用<br>計 6 個</small></dd></div><div><dt>環境</dt><dd>Mac 1 台<small>kompou 1.3.0（公開前）<br>2026-12-19</small></dd></div><div><dt>実機への導入</dt><dd class="yet">未検証<small>確認の手順はサンプルに用意</small></dd></div></dl><div class="seal"><b>作成<br>成功</b><small>BUILD OK</small></div></aside>
+<dl><div><dt>作った形式</dt><dd>MSI / pkg / dmg<small>Windows 用と Mac 用<br>計 6 個</small></dd></div><div><dt>環境</dt><dd>Mac 1 台<small>kompou 1.4.3<br>2026-12-29</small></dd></div><div><dt>実機への導入</dt><dd class="yet">未検証<small>確認の手順はサンプルに用意</small></dd></div></dl><div class="seal"><b>作成<br>成功</b><small>BUILD OK</small></div></aside>
 <nav class="chips" aria-label="この資料の内容"><a href="#対象"><b>01</b>対象</a><a href="#課題"><b>02</b>課題</a><a href="#従来の方法とコスト"><b>03</b>従来の方法とコスト</a><a href="#kompou-での方法"><b>04</b>kompou での方法</a><a href="#効果"><b>05</b>効果</a><a href="#技術的な検証"><b>06</b>技術的な検証</a><a href="#関連資料"><b>07</b>関連資料</a></nav>
 </div>
 </div>
@@ -625,7 +625,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <p>Rust と Go のサンプルを 1 つずつ、Mac で 1 コマンドずつ MSI / pkg / dmg にできました。Windows の実機での動作と、AI だけで最後まで進められるかは未検証です。</p>
 <p>配るときは、インストーラへの<strong>署名が別に必要</strong>です。署名がないと、利用者の PC に警告が出ます。また、AI が作ったプログラムの中身は、配る前に人が確かめてください。</p>
 <ul><li>サンプルと手順：<a href="./example/README.html">example/</a></li><li>所要時間とサイズ：<a href="../docs/build-report.html">ビルド検証の記録</a></li><li>製品への組み込み案：<a href="../docs/proposals.html#3-cargo-kompou-を提供する">提案 3：<code class="nb">cargo kompou</code></a></li></ul>
-<p>Mac 用（pkg / dmg）の作成は、公開前の kompou 1.3.0 の試験的な機能です。</p>
+<p>作った pkg / dmg の動作対象は、macOS 13 以降です（kompou 1.4.3 の文書による）。</p>
 </div>
 </div>
 </section>

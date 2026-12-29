@@ -53,7 +53,7 @@ export default defineProduct({
     ...windowsOnly,
   },
   macos: {
-    pkg: { identifier: "com.example.it.vendorviewer", minimumSystemVersion: "12.0" },
+    pkg: { identifier: "com.example.it.vendorviewer", minimumSystemVersion: "13.0" },
     dmg: { volumeName: "Vendor Viewer" },
   },
 });

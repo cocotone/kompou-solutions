@@ -60,7 +60,7 @@ MDM でアプリを配るときは、MSI や pkg がよく使われます。し�
 - 所要時間とサイズ：[ビルド検証の記録](../docs/build-report.md)
 - 条件の詳細と出典：[調査結果](../docs/findings.md#mdm-の条件)
 
-Mac 用（pkg / dmg）の作成は、公開前の kompou 1.3.0 の試験的な機能です。
+作った pkg / dmg の動作対象は、macOS 13 以降です（kompou 1.4.3 の文書による）。
 
 ## 関連資料
 

@@ -6,16 +6,16 @@
 
 ### kompou 1.3.0 以降
 
-サンプルは、pkg / dmg を作れる kompou 1.3.0 以降を使います。**1.3.0 はまだ公開されていません**（2026-12-19 時点の最新版は 1.2.0 で、MSI だけを作れます）。公開後は、公式のスクリプトで入れられます。
+サンプルは、pkg / dmg を作れる kompou 1.3.0 以降で動きます。ただし、1.3.5 と 1.4.0 にセキュリティの修正が入っているので、**最新版を使ってください**（2026-12-29 時点では 1.4.3。検証もこの版で行いました）。公式のスクリプトで、最新版が入ります。
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/cocotone/kompou/main/install.sh | sh
 ```
 
-公開前の配布物を持っている場合は、場所を環境変数で渡します。
+PATH にない場所の kompou を使うときは、環境変数で渡します。
 
 ```sh
-export KOMPOU=/path/to/kompou-1.3.0/bin/kompou
+export KOMPOU=/path/to/kompou/bin/kompou
 ```
 
 `build.sh` は、`KOMPOU`、PATH、`.ref/` の順に探し、pkg を作れない古い版は使いません。

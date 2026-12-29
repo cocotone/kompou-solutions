@@ -33,5 +33,5 @@ export default defineProduct({
       environment: mac ? undefined : [{ name: "PATH", value: "[BIN]", part: "last" }],
     },
   },
-  macos: { pkg: { identifier: required("TOOL_IDENTIFIER"), minimumSystemVersion: "12.0" } },
+  macos: { pkg: { identifier: required("TOOL_IDENTIFIER"), minimumSystemVersion: "13.0" } },
 });

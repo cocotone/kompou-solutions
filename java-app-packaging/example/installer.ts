@@ -40,7 +40,7 @@ export default defineProduct({
   macos: {
     pkg: {
       identifier: "com.example.ledger",
-      minimumSystemVersion: "12.0",
+      minimumSystemVersion: "13.0",
       hostArchitectures: ["arm64"], // 同梱する Java が Apple シリコン用のため
     },
   },

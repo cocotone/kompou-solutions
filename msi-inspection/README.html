@@ -347,7 +347,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </svg>
 </div>
 <aside class="record strip" aria-label="作成の記録"><div><div class="en">Build Record</div><div class="title">作成の記録</div></div>
-<dl><div><dt>作った形式</dt><dd>MSI<small>Windows 用<br>計 2 個</small></dd></div><div><dt>作成の時間</dt><dd>1 つあたり 1 秒未満<small>プログラムのビルドは含まない</small></dd></div><div><dt>環境</dt><dd>Mac 1 台<small>kompou 1.3.0（公開前）<br>2026-12-19</small></dd></div><div><dt>実機への導入</dt><dd class="yet">未検証<small>確認の手順はサンプルに用意</small></dd></div></dl><div class="seal"><b>作成<br>成功</b><small>BUILD OK</small></div></aside>
+<dl><div><dt>作った形式</dt><dd>MSI<small>Windows 用<br>計 2 個</small></dd></div><div><dt>作成の時間</dt><dd>1 つあたり 1 秒未満<small>プログラムのビルドは含まない</small></dd></div><div><dt>環境</dt><dd>Mac 1 台<small>kompou 1.4.3<br>2026-12-29</small></dd></div><div><dt>実機への導入</dt><dd class="yet">未検証<small>確認の手順はサンプルに用意</small></dd></div></dl><div class="seal"><b>作成<br>成功</b><small>BUILD OK</small></div></aside>
 <nav class="chips" aria-label="この資料の内容"><a href="#対象"><b>01</b>対象</a><a href="#課題"><b>02</b>課題</a><a href="#従来の方法とコスト"><b>03</b>従来の方法とコスト</a><a href="#kompou-での方法"><b>04</b>kompou での方法</a><a href="#効果"><b>05</b>効果</a><a href="#技術的な検証"><b>06</b>技術的な検証</a><a href="#関連資料"><b>07</b>関連資料</a></nav>
 </div>
 </div>
@@ -586,12 +586,12 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>06</b>Evidence</div><h2><span>技術的な検証</span></h2></div>
 <div class="body">
-<p>設定を 3 つ増やした新しい版を用意し、報告書ですべてに気づけることを確かめました。ただし、ファイアウォールのポート番号とタスクの実行内容は、いまの kompou では表示されません。対象は MSI だけで、setup.exe は調べられません。</p>
+<p>設定を 3 つ増やした新しい版を用意し、報告書ですべてに気づけることを確かめました。ただし、kompou 1.4.3 では、ファイアウォールのポート番号と、タスクの引数や時刻は表示されません。対象は MSI だけで、setup.exe は調べられません。</p>
 <ul><li>サンプルと手順：<a href="./example/README.html">example/</a></li><li>改善の提案：<a href="../docs/proposals.html#6-inspect-と-diff-で危険な設定の中身まで表示する">提案 6：危険な設定の中身まで表示する</a></li></ul>
 <figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：報告書で分かること、分からないこと">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 498" width="1000" height="498" role="img" aria-label="報告書で分かること、分からないこと">
 <title>報告書で分かること、分からないこと</title>
-<desc>置かれるファイル：いまの kompou で見えるかは場所と大きさが分かる、足りないときの確かめ方は-。自動起動などの設定：いまの kompou で見えるかは登録される場所と名前が分かる、足りないときの確かめ方は-。常駐するサービス：いまの kompou で見えるかは名前と、動かすアカウントが分かる、足りないときの確かめ方は-。ファイアウォール：いまの kompou で見えるかは処理があることだけ分かる、足りないときの確かめ方はポート番号を提供元に聞く。定期的に動くタスク：いまの kompou で見えるかは処理があることだけ分かる、足りないときの確かめ方は動かす内容を提供元に聞く。安全かどうか：いまの kompou で見えるかは分からない、足りないときの確かめ方はウイルス対策ソフトと検証機で確かめる</desc>
+<desc>置かれるファイル：いまの kompou で見えるかは場所と大きさが分かる、足りないときの確かめ方は-。自動起動などの設定：いまの kompou で見えるかは登録される場所と名前が分かる、足りないときの確かめ方は-。常駐するサービス：いまの kompou で見えるかは名前と、動かすアカウントが分かる、足りないときの確かめ方は-。ファイアウォール：いまの kompou で見えるかは処理があることだけ分かる、足りないときの確かめ方はポート番号を提供元に聞く。定期的に動くタスク：いまの kompou で見えるかは動かすプログラムの場所まで分かる、足りないときの確かめ方は引数と時刻を提供元に聞く。安全かどうか：いまの kompou で見えるかは分からない、足りないときの確かめ方はウイルス対策ソフトと検証機で確かめる</desc>
 <rect width="1000" height="498" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">報告書で分かること、分からないこと</text>
 <path d="M383.2 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
@@ -626,9 +626,9 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <rect x="28" y="352" width="944" height="62" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
 <circle cx="64" cy="383" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="370.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M24 14v10l7 5"/></g></svg>
 <text x="96" y="387.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">定期的に動くタスク</text>
-<text x="340" y="387" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">処理があることだけ分かる</text>
+<text x="340" y="387" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">動かすプログラムの場所まで分かる</text>
 <polygon points="320,376 327,389 313,389" fill="none" stroke="#9a6a00" stroke-width="1.8"/>
-<text x="674" y="387" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">動かす内容を提供元に聞く</text>
+<text x="674" y="387" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">引数と時刻を提供元に聞く</text>
 <rect x="28" y="414" width="944" height="62" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
 <circle cx="64" cy="445" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="432.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7l14 5v11c0 9-6 15-14 18-8-3-14-9-14-18V12z"/><path d="M17 24l5 5 9-10"/></g></svg>
 <text x="96" y="449.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">安全かどうか</text>

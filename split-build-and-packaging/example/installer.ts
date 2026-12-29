@@ -24,5 +24,5 @@ export default defineProduct({
   components: app.components,
   // 何に署名するか。誰の鍵で署名するかは signing/ の JSON に書く
   signing: { description: "Signboard", url: "https://example.com/signboard" },
-  macos: { pkg: { identifier: "com.example.signboard.pkg", minimumSystemVersion: "12.0" } },
+  macos: { pkg: { identifier: "com.example.signboard.pkg", minimumSystemVersion: "13.0" } },
 });

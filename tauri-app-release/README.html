@@ -347,7 +347,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </svg>
 </div>
 <aside class="record strip" aria-label="作成の記録"><div><div class="en">Build Record</div><div class="title">作成の記録</div></div>
-<dl><div><dt>作った形式</dt><dd>MSI / pkg / dmg<small>Windows 用と Mac 用<br>計 3 個</small></dd></div><div><dt>作成の時間</dt><dd>1 つあたり 1 秒未満<small>プログラムのビルドは含まない</small></dd></div><div><dt>環境</dt><dd>Mac 1 台<small>kompou 1.3.0（公開前）<br>2026-12-19</small></dd></div><div><dt>実機への導入</dt><dd class="yet">未検証<small>確認の手順はサンプルに用意</small></dd></div></dl><div class="seal"><b>作成<br>成功</b><small>BUILD OK</small></div></aside>
+<dl><div><dt>作った形式</dt><dd>MSI / pkg / dmg<small>Windows 用と Mac 用<br>計 3 個</small></dd></div><div><dt>作成の時間</dt><dd>1 つあたり 1 秒未満<small>プログラムのビルドは含まない</small></dd></div><div><dt>環境</dt><dd>Mac 1 台<small>kompou 1.4.3<br>2026-12-29</small></dd></div><div><dt>実機への導入</dt><dd class="yet">未検証<small>確認の手順はサンプルに用意</small></dd></div></dl><div class="seal"><b>作成<br>成功</b><small>BUILD OK</small></div></aside>
 <nav class="chips" aria-label="この資料の内容"><a href="#対象"><b>01</b>対象</a><a href="#課題"><b>02</b>課題</a><a href="#従来の方法とコスト"><b>03</b>従来の方法とコスト</a><a href="#kompou-での方法"><b>04</b>kompou での方法</a><a href="#効果"><b>05</b>効果</a><a href="#技術的な検証"><b>06</b>技術的な検証</a><a href="#関連資料"><b>07</b>関連資料</a></nav>
 </div>
 </div>
@@ -564,7 +564,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <title>Mac だけで作れる形式</title>
 <desc>setup.exe
 （個人が入れる用途）：Tauri だけは作れる、kompou を足すとは作れる（Tauri の機能のまま）。MSI
-（企業の一括配布）：Tauri だけは作れない。Windows が必要、kompou を足すとは作れる。Mac 用の pkg：Tauri だけはこのサンプルでは使っていない、kompou を足すとは作れる（試験的な機能）</desc>
+（企業の一括配布）：Tauri だけは作れない。Windows が必要、kompou を足すとは作れる。Mac 用の pkg：Tauri だけはこのサンプルでは使っていない、kompou を足すとは作れる</desc>
 <rect width="1000" height="351" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">Mac だけで作れる形式</text>
 <path d="M247.8 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
@@ -593,7 +593,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <text x="96" y="274.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f">Mac 用の pkg</text>
 <text x="370" y="273.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">このサンプルでは使っていない</text>
 <path d="M344 269.8 h12" fill="none" stroke="#5a6375" stroke-width="1.8" />
-<text x="692" y="273.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">作れる（試験的な機能）</text>
+<text x="692" y="273.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#1b1b1b">作れる</text>
 <path d="M666 269.8 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
 <text x="28" y="328.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#3a4253">setup.exe で足りる場合は、kompou は要りません。MSI が必要なときに効果があります。</text>
 </svg>
@@ -607,7 +607,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="body">
 <p>サンプルのアプリを、Mac だけで MSI / pkg / dmg にできました。Windows の実機での起動は未検証です。また、Mac から Windows 版を作る方法は、Tauri が「最後の手段」としているものです。お客様のアプリで試してから決めてください。</p>
 <ul><li>サンプルと手順：<a href="./example/README.html">example/</a></li><li>所要時間とサイズ：<a href="../docs/build-report.html">ビルド検証の記録</a></li></ul>
-<p>Mac 用（pkg / dmg）の作成は、公開前の kompou 1.3.0 の試験的な機能です。</p>
+<p>作った pkg / dmg の動作対象は、macOS 13 以降です（kompou 1.4.3 の文書による）。</p>
 </div>
 </div>
 </section>

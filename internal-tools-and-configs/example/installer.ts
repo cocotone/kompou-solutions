@@ -62,7 +62,7 @@ export default defineProduct({
         }),
   },
   macos: {
-    pkg: { identifier: "com.example.it-settings", minimumSystemVersion: "11.0" },
+    pkg: { identifier: "com.example.it-settings", minimumSystemVersion: "13.0" },
     dmg: { volumeName: "Example Corp IT Settings" },
   },
 });

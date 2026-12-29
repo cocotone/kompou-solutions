@@ -332,7 +332,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div>
 <div class="kicker">企画書の前提は、実際に成り立つか</div>
 <h1><span>調査結果：</span><span>kompou の実際の仕様と、</span><span>企画書との食い違い</span></h1>
-<p class="lead">調査日：2026-12-19 ／ 対象：kompou 1.3.0（macOS universal 版の配布物）</p>
+<p class="lead">調査日：2026-12-19 ／ 対象：kompou 1.3.0（macOS universal 版の配布物。調査時は公開前） ／ 追記：2026-12-29（kompou 1.4.3）</p>
 <div class="btns"><a class="btn primary" href="#結論">結論を見る</a><a class="btn" href="#2-企画書スライドとの食い違いと修正案">食い違いと修正案</a></div>
 </div>
 <svg class="art" viewBox="0 0 520 462" role="img" aria-label="企画書を、実際の動作と公式の文書に照らし、kompou の実際の仕様と、食い違いの修正案をまとめた">
@@ -347,11 +347,30 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </svg>
 </div>
 <aside class="record strip" aria-label="調査の記録"><div><div class="en">Research</div><div class="title">調査の記録</div></div>
-<dl><div><dt>対象</dt><dd>kompou 1.3.0<small>macOS 版の配布物（公開前）</small></dd></div><div><dt>修正案</dt><dd>26 件<small>企画書とスライドの記述について</small></dd></div><div><dt>ユースケース</dt><dd>成り立たないものはなし<small>営業資料に書く前に直す前提は複数ある</small></dd></div><div><dt>MDM での配布</dt><dd class="yet">未検証<small>公式文書の条件だけを確認</small></dd></div></dl></aside>
-<nav class="chips" aria-label="この資料の内容"><a href="#確かめ方">確かめ方</a><a href="#結論">結論</a><a href="#1-kompou-の実際の仕様"><b>01</b>kompou の実際の仕様</a><a href="#2-企画書スライドとの食い違いと修正案"><b>02</b>企画書・スライドとの食い違いと修正案</a><a href="#3-ユースケースごとの判断"><b>03</b>ユースケースごとの判断</a><a href="#4-作業計画"><b>04</b>作業計画</a><a href="#5-実装して分かったこと"><b>05</b>実装して分かったこと</a><a href="#出典">出典</a></nav>
+<dl><div><dt>対象</dt><dd>kompou 1.3.0<small>調査時は公開前。1.4.3 での現状を追記</small></dd></div><div><dt>修正案</dt><dd>26 件<small>企画書とスライドの記述について</small></dd></div><div><dt>ユースケース</dt><dd>成り立たないものはなし<small>営業資料に書く前に直す前提は複数ある</small></dd></div><div><dt>MDM での配布</dt><dd class="yet">未検証<small>公式文書の条件だけを確認</small></dd></div></dl></aside>
+<nav class="chips" aria-label="この資料の内容"><a href="#現状の追記">現状の追記</a><a href="#確かめ方">確かめ方</a><a href="#結論">結論</a><a href="#1-kompou-の実際の仕様"><b>01</b>kompou の実際の仕様</a><a href="#2-企画書スライドとの食い違いと修正案"><b>02</b>企画書・スライドとの食い違いと修正案</a><a href="#3-ユースケースごとの判断"><b>03</b>ユースケースごとの判断</a><a href="#4-作業計画"><b>04</b>作業計画</a><a href="#5-実装して分かったこと"><b>05</b>実装して分かったこと</a><a href="#出典">出典</a></nav>
 </div>
 </div>
-<section id="確かめ方" class="band">
+<section id="現状の追記" class="band">
+<div class="wrap">
+<div class="head2"><div class="num">Update</div><h2><span>現状の追記</span></h2></div>
+<div class="body">
+<p>調査の後、kompou 1.3.0 から 1.4.3 までが公開されました。下の本文は調査時点の記録として残し、変わった点をここにまとめます。本文にも「追記」と書いて印を付けました。</p>
+<div class="tbl scroll" tabindex="0"><table>
+<thead><tr><th scope="col">調査時点の記述</th><th scope="col">2026-12-29 の状況</th><th scope="col">確かめ方</th></tr></thead>
+<tbody>
+<tr><td>v1.3.0 は公開前で、最新は v1.2.0</td><td data-l="2026-12-29 の状況">v1.3.0 は 2026-12-20 に公開された。最新は v1.4.3（2026-12-27 公開）</td><td data-l="確かめ方">GitHub のリリース一覧</td></tr>
+<tr><td>pkg / dmg は実験的で、互換性の約束の対象外</td><td data-l="2026-12-29 の状況">1.3.0 から約束の対象。パッケージの ID、インストール先、アンインストーラの名前などは 1.x の間変わらない</td><td data-l="確かめ方">文書（<code class="nb">docs/compatibility.md</code>）</td></tr>
+<tr><td>実験的なものの範囲</td><td data-l="2026-12-29 の状況">残っているのは、Mac 用の署名ツールの選択肢 <code class="nb">quill</code> だけ</td><td data-l="確かめ方">文書（<code class="nb">docs/compatibility.md</code>）</td></tr>
+<tr><td>pkg を入れられる macOS の版（記載なし）</td><td data-l="2026-12-29 の状況">macOS 13 以降。古い版は、動く可能性はあるが確かめられていない。サンプルの <code class="nb">minimumSystemVersion</code> も 13.0 にそろえた</td><td data-l="確かめ方">文書（<code class="nb">docs/macos.md</code>）</td></tr>
+<tr><td>署名と公証は 2026-12-17 に開発元の CI で成功</td><td data-l="2026-12-29 の状況">2026-12-20 に、Windows、macOS、Linux のそれぞれで署名して公証まで成功。このリポジトリでは引き続き未検証</td><td data-l="確かめ方">文書（<code class="nb">docs/macos.md</code>）</td></tr>
+<tr><td>1.3.0 で動かした結果</td><td data-l="2026-12-29 の状況">15 件のサンプルを 1.4.3 で作り直した。結果は <a href="./build-report.html">build-report.html</a></td><td data-l="確かめ方">実行</td></tr>
+</tbody></table></div>
+<p>1.3.5 と 1.4.0 には、kompou 本体と、作ったパッケージの両方に関わるセキュリティの修正があります。古い版で作ったものを配っている場合は、<a href="https://github.com/cocotone/kompou/releases">リリースノート</a>で、作り直しが必要かを確かめてください。</p>
+</div>
+</div>
+</section>
+<section id="確かめ方">
 <div class="wrap">
 <div class="head2"><div class="num">Method</div><h2><span>確かめ方</span></h2></div>
 <div class="body">
@@ -360,15 +379,15 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </div>
 </div>
 </section>
-<section id="結論">
+<section id="結論" class="band">
 <div class="wrap">
 <div class="head2"><div class="num">Summary</div><h2><span>結論</span></h2></div>
 <div class="body">
-<ul><li>企画書の中心の主張「Mac だけで MSI を作れる」「1 つの定義から両 OS 向けに作れる」は、実際の kompou で成り立ちます（実行）。</li><li>6 つのユースケースに、成り立たなくなるものはありません。そのため、判断を待たずに実装へ進みました。</li><li>ただし、そのまま営業資料に書くと誤りになる前提が複数あります。影響が大きいのは次の 4 つです。<ol><li><strong>pkg / dmg に対応した v1.3.0 は、まだ公開されていません。</strong> 公開中の最新版は v1.2.0 です。</li><li><strong>pkg / dmg は「実験的」扱い</strong>で、マイナーバージョンで仕様が変わることがあります。</li><li><strong>「そのまま MDM で配布できる」には条件があります。</strong> 署名、アプリの有無、MDM の登録方法で変わります。</li><li><strong>「既存ツールは対象 OS が必須」は言い過ぎです。</strong> Mac や Linux で MSI を作れる既存ツールがあります。</li></ol></li></ul>
+<ul><li>企画書の中心の主張「Mac だけで MSI を作れる」「1 つの定義から両 OS 向けに作れる」は、実際の kompou で成り立ちます（実行）。</li><li>6 つのユースケースに、成り立たなくなるものはありません。そのため、判断を待たずに実装へ進みました。</li><li>ただし、そのまま営業資料に書くと誤りになる前提が複数あります。影響が大きいのは次の 4 つです。<ol><li><strong>pkg / dmg に対応した v1.3.0 は、まだ公開されていません。</strong> 公開中の最新版は v1.2.0 です。<strong>追記（2026-12-29）：</strong> 公開されました。最新は v1.4.3 です。</li><li><strong>pkg / dmg は「実験的」扱い</strong>で、マイナーバージョンで仕様が変わることがあります。<strong>追記（2026-12-29）：</strong> 1.3.0 から正式な機能になり、互換性の約束の対象です。</li><li><strong>「そのまま MDM で配布できる」には条件があります。</strong> 署名、アプリの有無、MDM の登録方法で変わります。</li><li><strong>「既存ツールは対象 OS が必須」は言い過ぎです。</strong> Mac や Linux で MSI を作れる既存ツールがあります。</li></ol></li></ul>
 </div>
 </div>
 </section>
-<section id="1-kompou-の実際の仕様" class="band">
+<section id="1-kompou-の実際の仕様">
 <div class="wrap">
 <div class="head2"><div class="num"><b>01</b>Specs</div><h2><span>kompou の実際の仕様</span></h2></div>
 <div class="body">
@@ -381,7 +400,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <tr><td>Linux（x64、Arm64）</td><td data-l="MSI">○</td><td data-l="pkg">○（実験的）</td><td data-l="dmg">○（実験的）</td><td data-l="確かめ方">文書</td></tr>
 </tbody></table></div>
 <ul><li>MSI は x64、x86、ARM64 向けに作れます（文書）。</li><li>同じ定義とファイルから作った pkg / dmg は、どのホスト OS でもバイト単位で同じになると説明されています（文書）。この Mac では、2 回作ったもの、Apple シリコン版と Intel 版の kompou で作ったものが、それぞれ一致しました（<a href="./build-report.html">build-report.html</a>）。ほかの OS との一致は未検証です。</li><li>kompou は主に Windows 向けのツールで、macOS と Linux は「二次的なプラットフォーム」と位置づけられています（文書）。</li></ul>
-<p>macOS / Linux で MSI を作るときの制限は次のとおりです。</p>
+<p><strong>追記（2026-12-29）：</strong> 表の「実験的」は調査時点の扱いです。いまは、どのホスト OS の pkg / dmg も互換性の約束の対象です（文書）。</p>
+<p>macOS / Linux で MSI を作るときの制限は次のとおりです。1.4.3 でも変わっていません。</p>
 <div class="tbl scroll" tabindex="0"><table>
 <thead><tr><th scope="col">制限</th><th scope="col">影響</th></tr></thead>
 <tbody>
@@ -405,7 +425,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <thead><tr><th scope="col">対象</th><th scope="col">使えるツール</th><th scope="col">macOS / Linux で</th></tr></thead>
 <tbody>
 <tr><td>MSI と中の exe など</td><td data-l="使えるツール">jsign、signtool、任意のコマンド</td><td data-l="macOS / Linux で">jsign と任意のコマンドは可、signtool は不可</td></tr>
-<tr><td>pkg、dmg と中のプログラム</td><td data-l="使えるツール">rcodesign、Apple 標準ツール、quill、任意のコマンド</td><td data-l="macOS / Linux で">rcodesign は Windows、macOS、Linux で動き、公証もできる</td></tr>
+<tr><td>pkg、dmg と中のプログラム</td><td data-l="使えるツール">rcodesign、Apple 標準ツール、quill、任意のコマンド</td><td data-l="macOS / Linux で">rcodesign は Windows、macOS、Linux で動き、公証もできる。<strong>追記（2026-12-29）：</strong> quill だけは実験的な扱い</td></tr>
 </tbody></table></div>
 <ul><li>鍵を持つジョブを分ける仕組み（<code class="nb">kompou stage</code> → <code class="nb">kompou sign</code>）もあります（文書）。</li><li>kompou の文書によると、Developer ID での署名と Apple の公証は 2026-12-17 に開発元の CI で通っています。このリポジトリでは本物の証明書を使わないため<strong>未検証</strong>です。</li></ul>
 <h3 id="対応していないもの">対応していないもの</h3>
@@ -413,7 +433,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </div>
 </div>
 </section>
-<section id="2-企画書スライドとの食い違いと修正案">
+<section id="2-企画書スライドとの食い違いと修正案" class="band">
 <div class="wrap">
 <div class="head2"><div class="num"><b>02</b>Differences</div><h2><span>企画書・スライドとの食い違いと修正案</span></h2></div>
 <div class="body">
@@ -421,8 +441,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="tbl scroll" tabindex="0"><table>
 <thead><tr><th scope="col">#</th><th scope="col">企画書の前提</th><th scope="col">実際</th><th scope="col">修正案</th></tr></thead>
 <tbody>
-<tr><td>1</td><td data-l="企画書の前提">pkg を作れる版が使える</td><td data-l="実際">公開中の最新は v1.2.0。v1.3.0 のタグも配布ファイルも 404（2026-12-19 に確認）。1.2.0 は <code class="nb">--target pkg</code> を <code class="nb">KOMPOU0005</code> で拒否する（実行）</td><td data-l="修正案">v1.3.0 の公開を、営業開始の前提条件としてロードマップの先頭に置く</td></tr>
-<tr><td>2</td><td data-l="企画書の前提">pkg も MSI と同じ完成度</td><td data-l="実際">pkg / dmg は実験的。互換性の約束の対象外</td><td data-l="修正案">「Mac 向けは試験提供」と明記する。正式対応の時期を決める</td></tr>
+<tr><td>1</td><td data-l="企画書の前提">pkg を作れる版が使える</td><td data-l="実際">公開中の最新は v1.2.0。v1.3.0 のタグも配布ファイルも 404（2026-12-19 に確認）。1.2.0 は <code class="nb">--target pkg</code> を <code class="nb">KOMPOU0005</code> で拒否する（実行）</td><td data-l="修正案">v1.3.0 の公開を、営業開始の前提条件としてロードマップの先頭に置く。<strong>追記（2026-12-29）：</strong> 公開済みなので、この条件は満たした</td></tr>
+<tr><td>2</td><td data-l="企画書の前提">pkg も MSI と同じ完成度</td><td data-l="実際">pkg / dmg は実験的。互換性の約束の対象外</td><td data-l="修正案">「Mac 向けは試験提供」と明記する。正式対応の時期を決める。<strong>追記（2026-12-29）：</strong> 正式対応になったので、試験提供とは書かない。「対象は macOS 13 以降」と書く</td></tr>
 <tr><td>3</td><td data-l="企画書の前提"><code class="nb">cargo kompou</code> で <code class="nb">Cargo.toml</code> から作れる</td><td data-l="実際">存在しない。定義は <code class="nb">installer.ts</code> に書く</td><td data-l="修正案">「構想」と明記する。代わりの方法は <a href="../ai-built-tools/README.html">ai-built-tools</a> のサンプル、提案は <a href="./proposals.html">proposals.html</a></td></tr>
 <tr><td>4</td><td data-l="企画書の前提">Mac で作った MSI を Intune / SCCM で、Windows で作った pkg を Jamf / Intune で配布できる</td><td data-l="実際">条件つき。下の「MDM の条件」を参照</td><td data-l="修正案">「MDM の登録条件に合わせて作れる」に改める。MDM ごとの配布は未検証と書く</td></tr>
 <tr><td>5</td><td data-l="企画書の前提">既存ツールはどれも対象 OS が必要</td><td data-l="実際">誤り。msitools の <code class="nb">wixl</code> は Linux と macOS で MSI を作れる（Homebrew でも入る）。ただし WiX より機能が少ない</td><td data-l="修正案">「1 つの定義から MSI と pkg の両方を作り、署名の順序とアップグレードの検査まで持つ」を差別化の軸にする</td></tr>
@@ -461,7 +481,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </div>
 </div>
 </section>
-<section id="3-ユースケースごとの判断" class="band">
+<section id="3-ユースケースごとの判断">
 <div class="wrap">
 <div class="head2"><div class="num"><b>03</b>Decisions</div><h2><span>ユースケースごとの判断</span></h2></div>
 <div class="body">
@@ -471,14 +491,14 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <tr><td>Mac 中心のチームが Windows 版を出す</td><td data-l="判断">進める</td><td data-l="理由">Mac での MSI 作成を実行で確認</td></tr>
 <tr><td>社内ツールや設定を配る</td><td data-l="判断">進める（修正あり）</td><td data-l="理由">証明書を「信頼させる」部分は対象から外す</td></tr>
 <tr><td>MDM で配布するパッケージを作る</td><td data-l="判断">進める（修正あり）</td><td data-l="理由">「そのまま配布」を条件つきに改める</td></tr>
-<tr><td>CI の runner をまとめる</td><td data-l="判断">進める</td><td data-l="理由">v1.3.0 の公開が前提</td></tr>
+<tr><td>CI の runner をまとめる</td><td data-l="判断">進める</td><td data-l="理由">v1.3.0 の公開が前提。<strong>追記（2026-12-29）：</strong> 公開済み</td></tr>
 <tr><td>ビルドとパッケージングを分ける</td><td data-l="判断">進める</td><td data-l="理由">同上。署名は手順まで</td></tr>
 <tr><td>エージェントを顧客に配布する</td><td data-l="判断">進める</td><td data-l="理由">顧客ごとの差し込みと一括生成は実現できる</td></tr>
 </tbody></table></div>
 </div>
 </div>
 </section>
-<section id="4-作業計画">
+<section id="4-作業計画" class="band">
 <div class="wrap">
 <div class="head2"><div class="num"><b>04</b>Plan</div><h2><span>作業計画</span></h2></div>
 <div class="body">
@@ -486,7 +506,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </div>
 </div>
 </section>
-<section id="5-実装して分かったこと" class="band">
+<section id="5-実装して分かったこと">
 <div class="wrap">
 <div class="head2"><div class="num"><b>05</b>Learned</div><h2><span>実装して分かったこと</span></h2></div>
 <div class="body">
@@ -500,7 +520,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <tr><td>21</td><td data-l="企画書の記述">AI で作ったツールをコマンド 1 つで</td><td data-l="分かったこと">約 60 行のスクリプトで再現できた。ただし、製品を見分ける番号（<code class="nb">upgradeCode</code>）は、製品ごとに作って保存する必要がある</td><td data-l="修正案">「設定なし」ではなく「最初の 1 回だけ準備が必要」と書く</td></tr>
 <tr><td>22</td><td data-l="企画書の記述">記載なし</td><td data-l="分かったこと"><code class="nb">cargo-xwin</code> は、Microsoft の CRT と Windows SDK をダウンロードする。Microsoft のライセンスが適用される</td><td data-l="修正案">Rust の説明に、ライセンスの確認が必要と加える</td></tr>
 <tr><td>23</td><td data-l="企画書の記述">記載なし</td><td data-l="分かったこと">日本語の製品名は、既定のままでは失敗する。<code class="nb">--culture ja-JP</code> などの指定で成功する</td><td data-l="修正案">国内向けの手順書に、この指定を加える</td></tr>
-<tr><td>24</td><td data-l="企画書の記述">顧客ごとのエージェントをまとめて生成できる</td><td data-l="分かったこと">できた。100 社分（200 個）で約 14 秒。ただし、パッケージの中の設定は誰でも取り出せ、署名も顧客ごとに必要</td><td data-l="修正案">「秘密の情報は入れない」「署名の回数が顧客の数だけ増える」を加える</td></tr>
+<tr><td>24</td><td data-l="企画書の記述">顧客ごとのエージェントをまとめて生成できる</td><td data-l="分かったこと">できた。100 社分（200 個）で約 14 秒（<strong>追記（2026-12-29）：</strong> 1.4.3 では約 15 秒）。ただし、パッケージの中の設定は誰でも取り出せ、署名も顧客ごとに必要</td><td data-l="修正案">「秘密の情報は入れない」「署名の回数が顧客の数だけ増える」を加える</td></tr>
 <tr><td>25</td><td data-l="企画書の記述">記載なし</td><td data-l="分かったこと">前の版との比較（<code class="nb">--baseline</code>）は、版の下がりや <code class="nb">upgradeCode</code> の変更を見つけても警告だけで、MSI は作られる。終了コードも 0（部品の番号の衝突 <code class="nb">KOMPOU6010</code> はエラー）</td><td data-l="修正案">「自動で止まる」とは書かない。公開の前に警告を確かめるか、CI で警告を失敗として扱う（<a href="./proposals.html#13---baseline-の警告でビルドを失敗にできるようにする">提案 13</a>）</td></tr>
 <tr><td>26</td><td data-l="企画書の記述">費用の比較</td><td data-l="分かったこと">kompou 本体は MIT ライセンスで無料。かかるのは、導入の作業、署名用の証明書、動作確認の費用</td><td data-l="修正案">年間コストの表に「kompou は無料」と書く</td></tr>
 </tbody></table></div>
@@ -518,11 +538,11 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </div>
 </div>
 </section>
-<section id="出典">
+<section id="出典" class="band">
 <div class="wrap">
 <div class="head2"><div class="num">Sources</div><h2><span>出典</span></h2></div>
 <div class="body">
-<ul><li>kompou 1.3.0 付属の文書：<code class="nb">README.md</code>、<code class="nb">docs/platforms.md</code>、<code class="nb">docs/macos.md</code>、<code class="nb">docs/signing.md</code>、<code class="nb">docs/compatibility.md</code>、<code class="nb">docs/uninstall.md</code></li><li><a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub：Actions runner pricing</a></li><li><a href="https://learn.microsoft.com/en-us/intune/intune-service/apps/lob-apps-macos">Microsoft：macOS の基幹業務アプリを Intune に追加</a></li><li><a href="https://learn.microsoft.com/en-us/intune/intune-service/apps/macos-unmanaged-pkg">Microsoft：アンマネージド macOS PKG アプリを Intune に追加</a></li><li><a href="https://learn.microsoft.com/en-us/intune/intune-service/apps/lob-apps-windows">Microsoft：Windows の基幹業務アプリを Intune に追加</a></li><li><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/changes/deprecated/removed-and-deprecated-client">Microsoft：Configuration Manager で廃止されたクライアント</a></li><li><a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">Microsoft：SmartScreen の評価</a></li><li><a href="https://developer.apple.com/forums/thread/671582">Apple Developer Forums：スクリプトでのルート証明書の信頼</a></li><li><a href="https://v2.tauri.app/distribute/windows-installer/">Tauri：Windows Installer</a></li><li><a href="https://wiki.gnome.org/msitools">GNOME：msitools</a>、<a href="https://formulae.brew.sh/formula/msitools">Homebrew：msitools</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/jpackage.html">Oracle：jpackage コマンド</a></li></ul>
+<ul><li>kompou 1.3.0 付属の文書：<code class="nb">README.md</code>、<code class="nb">docs/platforms.md</code>、<code class="nb">docs/macos.md</code>、<code class="nb">docs/signing.md</code>、<code class="nb">docs/compatibility.md</code>、<code class="nb">docs/uninstall.md</code></li><li>追記分：kompou 1.4.3 付属の <code class="nb">docs/compatibility.md</code>、<code class="nb">docs/macos.md</code>、<code class="nb">docs/signing.md</code>、<code class="nb">docs/platforms.md</code> と、<a href="https://github.com/cocotone/kompou/releases">kompou のリリース一覧</a></li><li><a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub：Actions runner pricing</a></li><li><a href="https://learn.microsoft.com/en-us/intune/intune-service/apps/lob-apps-macos">Microsoft：macOS の基幹業務アプリを Intune に追加</a></li><li><a href="https://learn.microsoft.com/en-us/intune/intune-service/apps/macos-unmanaged-pkg">Microsoft：アンマネージド macOS PKG アプリを Intune に追加</a></li><li><a href="https://learn.microsoft.com/en-us/intune/intune-service/apps/lob-apps-windows">Microsoft：Windows の基幹業務アプリを Intune に追加</a></li><li><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/changes/deprecated/removed-and-deprecated-client">Microsoft：Configuration Manager で廃止されたクライアント</a></li><li><a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">Microsoft：SmartScreen の評価</a></li><li><a href="https://developer.apple.com/forums/thread/671582">Apple Developer Forums：スクリプトでのルート証明書の信頼</a></li><li><a href="https://v2.tauri.app/distribute/windows-installer/">Tauri：Windows Installer</a></li><li><a href="https://wiki.gnome.org/msitools">GNOME：msitools</a>、<a href="https://formulae.brew.sh/formula/msitools">Homebrew：msitools</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/jpackage.html">Oracle：jpackage コマンド</a></li></ul>
 </div>
 </div>
 </section>

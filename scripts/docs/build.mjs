@@ -161,7 +161,7 @@ const EN = {
   期待できる効果: 'Benefit', 検証の状況: 'Evidence', 次のステップ: 'Next Step',
   結論: 'Summary', 環境: 'Environment', 結果: 'Result', 追加で確かめたこと: 'More Checks',
   失敗の原因と切り分け: 'Failures', 未検証の項目: 'Not Yet', 表を更新するには: 'Update',
-  確かめ方: 'Method', 'kompou の実際の仕様': 'Specs', '企画書・スライドとの食い違いと修正案': 'Differences',
+  現状の追記: 'Update', 確かめ方: 'Method', 'kompou の実際の仕様': 'Specs', '企画書・スライドとの食い違いと修正案': 'Differences',
   ユースケースごとの判断: 'Decisions', 作業計画: 'Plan', 実装して分かったこと: 'Learned', 出典: 'Sources',
   提案の一覧: 'Overview', 'v1.3.0 を公開する': 'Release', 'pkg / dmg の正式対応の条件を決める': 'Support',
   '`cargo kompou` を提供する': 'Cargo', '公式の GitHub Action を提供する': 'CI', 'MDM 向けのプリセットと登録情報の出力': 'MDM',
@@ -191,10 +191,8 @@ for (const dir of Object.keys(cases)) if (!list.some((c) => c.dir === dir)) prob
 // docs/build-report.md の表から、作った記録を取る
 const report = read('docs/build-report.md');
 const measured = report.match(/計測日：(\S+)/)[1];
-// 後から追加し、別の版と日付で計測したもの。全件を測り直したら消す
-const LATER = { 'game-release': 'kompou 1.4.3<br>2026-12-29' };
-const measuredWith = (dir) => LATER[dir] ?? `kompou 1.3.0（公開前）<br>${measured}`;
-const measuredAll = `${measuredWith('')}${Object.keys(LATER).length ? `<br>${Object.keys(LATER).length} 件だけ 1.4.3 で計測` : ''}`;
+const version = report.match(/^\| kompou \| (\d+\.\d+\.\d+)/m)[1]; // 「環境」の表の kompou の版
+const measuredWith = `kompou ${version}<br>${measured}`;
 const packages = [...report.matchAll(/^\| ([a-z0-9-]+) \| (MSI|pkg|dmg) \| (\S+) \| (\S+) \| (\S+) \| ([^|]+) \| `([^`]+)` \| ([^|]+) \|$/gm)]
   .map(([, dir, type, host, result, time, size, file, note]) => ({ dir, type, host, result, time: Number(time), size, file, note }));
 
@@ -245,7 +243,7 @@ function recordFor(dir, kind) {
   if (kind === 'root') {
     return strip('Build Record', '作成の記録', seal(packages), [
       ['サンプル', `${list.length} 件すべて作成<small>インストーラは計 ${packages.length} 個</small>`],
-      ['環境', `Mac 1 台<small>${measuredAll}</small>`],
+      ['環境', `Mac 1 台<small>${measuredWith}</small>`],
       ['kompou の料金', '無料<small>MIT ライセンスのオープンソース</small>'],
       ['実機への導入', '未検証<small>Windows と Mac で、これから確かめる</small>', 'yet'],
     ]);
@@ -256,14 +254,14 @@ function recordFor(dir, kind) {
     return strip('Build Record', '検証の記録', seal(packages), [
       ['サンプル', `${new Set(packages.map((p) => p.dir)).size} 件`],
       ['インストーラ', `${packages.length} 個中 ${ok} 個が成功<small>MSI ${n('MSI')}、pkg ${n('pkg')}、dmg ${n('dmg')}</small>`],
-      ['環境', `Mac 1 台<small>${measuredAll}</small>`],
+      ['環境', `Mac 1 台<small>${measuredWith}</small>`],
       ['実機への導入', '未検証<small>Windows と Mac で、これから確かめる</small>', 'yet'],
     ]);
   }
   if (kind === 'findings') {
     const n = read('docs/findings.md').match(/^\| \d+ \| /gm).length;
     return strip('Research', '調査の記録', '', [
-      ['対象', 'kompou 1.3.0<small>macOS 版の配布物（公開前）</small>'],
+      ['対象', 'kompou 1.3.0<small>調査時は公開前。1.4.3 での現状を追記</small>'],
       ['修正案', `${n} 件<small>企画書とスライドの記述について</small>`],
       ['ユースケース', '成り立たないものはなし<small>営業資料に書く前に直す前提は複数ある</small>'],
       ['MDM での配布', '未検証<small>公式文書の条件だけを確認</small>', 'yet'],
@@ -279,7 +277,7 @@ function recordFor(dir, kind) {
   }
   if (kind === 'setup') {
     return strip('Requirements', '使うもの', '', [
-      ['kompou', '1.3.0 以降<small>まだ公開されていない</small>', 'yet'],
+      ['kompou', `1.3.0 以降<small>最新版を推奨。検証は ${version}</small>`],
       ['そのほか', 'jq、bash<small>サンプルごとの追加は、各サンプルの手順に記載</small>'],
       ['全部をビルド', `<code>scripts/build-all</code><small>Apple M4 の Mac で<br>${report.match(/全体で (.+?)かかりました/)[1]}</small>`],
     ]);
@@ -298,7 +296,7 @@ function recordFor(dir, kind) {
   return strip('Build Record', '作成の記録', seal(rows), [
     ['作った形式', `${types.join(' / ')}<small>Windows 用${types.length > 1 ? 'と Mac 用' : ''}<br>計 ${rows.length} 個</small>`],
     ...(times.length ? [['作成の時間', `${slow < 1 ? '1 つあたり 1 秒未満' : `1 つあたり最長 ${slow.toFixed(1)} 秒`}<small>プログラムのビルドは含まない</small>`]] : []),
-    ['環境', `Mac 1 台<small>${measuredWith(dir)}</small>`],
+    ['環境', `Mac 1 台<small>${measuredWith}</small>`],
     ['実機への導入', '未検証<small>確認の手順はサンプルに用意</small>', 'yet'],
   ]);
 }

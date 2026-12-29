@@ -333,6 +333,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="kicker">足りない機能と、その直し方</div>
 <h1><span>kompou 本体への提案</span></h1>
 <p class="lead">14 件のサンプルを kompou 1.3.0 で作って分かった、足りない機能と改善案です。1 件ずつ、そのまま Issue として起票できる形にしています。起票はまだしていません。</p>
+<p class="lead">本文は 2026-12-19 時点の内容です。2026-12-29 に kompou 1.4.3 と照らし合わせ、それぞれに「現状」を書き足しました。</p>
 <div class="btns"><a class="btn primary" href="#提案の一覧">提案の一覧を見る</a><a class="btn" href="./findings.html">調査結果</a></div>
 </div>
 <svg class="art" viewBox="0 0 520 462" role="img" aria-label="14 件のサンプルを作って困った点から、足りない機能と改善案をまとめた">
@@ -357,22 +358,22 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="body">
 <p>優先度は、ユースケースへの影響で決めています。</p>
 <ul><li><strong>高</strong>：これがないと、営業で説明している価値が成り立たない、または伝わらない</li><li><strong>中</strong>：なくても使えるが、サンプル側で自作の処理が必要だった</li><li><strong>低</strong>：困る場面が限られる</li></ul>
-<div class="tbl scroll" tabindex="0"><table>
-<thead><tr><th scope="col">#</th><th scope="col">提案</th><th scope="col">優先度</th><th scope="col">関係するユースケース</th></tr></thead>
+<div class="tbl scroll wide" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">提案</th><th scope="col">優先度</th><th scope="col">関係するユースケース</th><th scope="col">1.4.3 での状況</th></tr></thead>
 <tbody>
-<tr><td>1</td><td data-l="提案"><a href="#1-v130-を公開する">v1.3.0 を公開する</a></td><td data-l="優先度">高</td><td data-l="関係するユースケース">すべて</td></tr>
-<tr><td>2</td><td data-l="提案"><a href="#2-pkg--dmg-の正式対応の条件を決める">pkg / dmg の正式対応の条件を決める</a></td><td data-l="優先度">高</td><td data-l="関係するユースケース">pkg を使うものすべて</td></tr>
-<tr><td>3</td><td data-l="提案"><a href="#3-cargo-kompou-を提供する"><code class="nb">cargo kompou</code> を提供する</a></td><td data-l="優先度">高</td><td data-l="関係するユースケース">Rust、Tauri、AI で作ったツール</td></tr>
-<tr><td>4</td><td data-l="提案"><a href="#4-公式の-github-action-を提供する">公式の GitHub Action を提供する</a></td><td data-l="優先度">高</td><td data-l="関係するユースケース">CI の集約、分業型のリリース</td></tr>
-<tr><td>5</td><td data-l="提案"><a href="#5-mdm-向けのプリセットと登録情報の出力">MDM 向けのプリセットと登録情報の出力</a></td><td data-l="優先度">高</td><td data-l="関係するユースケース">MDM、社内設定、エージェント</td></tr>
-<tr><td>6</td><td data-l="提案"><a href="#6-inspect-と-diff-で危険な設定の中身まで表示する"><code class="nb">inspect</code> と <code class="nb">diff</code> で、危険な設定の中身まで表示する</a></td><td data-l="優先度">高</td><td data-l="関係するユースケース">MSI の検査</td></tr>
-<tr><td>7</td><td data-l="提案"><a href="#7-証明書ストアへの登録を宣言で書けるようにする">証明書ストアへの登録を宣言で書けるようにする</a></td><td data-l="優先度">中</td><td data-l="関係するユースケース">社内設定</td></tr>
-<tr><td>8</td><td data-l="提案"><a href="#8-app-の組み立てとユニバーサル化を支援する"><code class="nb">.app</code> の組み立てとユニバーサル化を支援する</a></td><td data-l="優先度">中</td><td data-l="関係するユースケース">純 Rust の GUI、Go の CLI</td></tr>
-<tr><td>9</td><td data-l="提案"><a href="#9-1-つの定義から複数のパッケージをまとめて作る">1 つの定義から複数のパッケージをまとめて作る</a></td><td data-l="優先度">中</td><td data-l="関係するユースケース">エージェント</td></tr>
-<tr><td>10</td><td data-l="提案"><a href="#10-macos--linux-でも-ice-に相当する検査をする">macOS / Linux でも ICE に相当する検査をする</a></td><td data-l="優先度">中</td><td data-l="関係するユースケース">Mac で MSI を作るものすべて</td></tr>
-<tr><td>11</td><td data-l="提案"><a href="#11-ランタイムが必要なアプリの起動方法を用意する">ランタイムが必要なアプリの起動方法を用意する</a></td><td data-l="優先度">中</td><td data-l="関係するユースケース">Java</td></tr>
-<tr><td>12</td><td data-l="提案"><a href="#12-配布物に入っている文書のリンク切れを直す">配布物に入っている文書のリンク切れを直す</a></td><td data-l="優先度">低</td><td data-l="関係するユースケース">導入を検討する人、AI エージェント</td></tr>
-<tr><td>13</td><td data-l="提案"><a href="#13---baseline-の警告でビルドを失敗にできるようにする"><code class="nb">--baseline</code> の警告で、ビルドを失敗にできるようにする</a></td><td data-l="優先度">中</td><td data-l="関係するユースケース">MSI の移行、Windows 版のリリース</td></tr>
+<tr><td>1</td><td data-l="提案"><a href="#1-v130-を公開する">v1.3.0 を公開する</a></td><td data-l="優先度">高</td><td data-l="関係するユースケース">すべて</td><td data-l="1.4.3 での状況">対応済み</td></tr>
+<tr><td>2</td><td data-l="提案"><a href="#2-pkg--dmg-の正式対応の条件を決める">pkg / dmg の正式対応の条件を決める</a></td><td data-l="優先度">高</td><td data-l="関係するユースケース">pkg を使うものすべて</td><td data-l="1.4.3 での状況">ほぼ対応済み</td></tr>
+<tr><td>3</td><td data-l="提案"><a href="#3-cargo-kompou-を提供する"><code class="nb">cargo kompou</code> を提供する</a></td><td data-l="優先度">高</td><td data-l="関係するユースケース">Rust、Tauri、AI で作ったツール</td><td data-l="1.4.3 での状況">未対応</td></tr>
+<tr><td>4</td><td data-l="提案"><a href="#4-公式の-github-action-を提供する">公式の GitHub Action を提供する</a></td><td data-l="優先度">高</td><td data-l="関係するユースケース">CI の集約、分業型のリリース</td><td data-l="1.4.3 での状況">一部対応</td></tr>
+<tr><td>5</td><td data-l="提案"><a href="#5-mdm-向けのプリセットと登録情報の出力">MDM 向けのプリセットと登録情報の出力</a></td><td data-l="優先度">高</td><td data-l="関係するユースケース">MDM、社内設定、エージェント</td><td data-l="1.4.3 での状況">未対応</td></tr>
+<tr><td>6</td><td data-l="提案"><a href="#6-inspect-と-diff-で危険な設定の中身まで表示する"><code class="nb">inspect</code> と <code class="nb">diff</code> で、危険な設定の中身まで表示する</a></td><td data-l="優先度">高</td><td data-l="関係するユースケース">MSI の検査</td><td data-l="1.4.3 での状況">一部対応</td></tr>
+<tr><td>7</td><td data-l="提案"><a href="#7-証明書ストアへの登録を宣言で書けるようにする">証明書ストアへの登録を宣言で書けるようにする</a></td><td data-l="優先度">中</td><td data-l="関係するユースケース">社内設定</td><td data-l="1.4.3 での状況">未対応</td></tr>
+<tr><td>8</td><td data-l="提案"><a href="#8-app-の組み立てとユニバーサル化を支援する"><code class="nb">.app</code> の組み立てとユニバーサル化を支援する</a></td><td data-l="優先度">中</td><td data-l="関係するユースケース">純 Rust の GUI、Go の CLI</td><td data-l="1.4.3 での状況">未対応</td></tr>
+<tr><td>9</td><td data-l="提案"><a href="#9-1-つの定義から複数のパッケージをまとめて作る">1 つの定義から複数のパッケージをまとめて作る</a></td><td data-l="優先度">中</td><td data-l="関係するユースケース">エージェント</td><td data-l="1.4.3 での状況">未対応</td></tr>
+<tr><td>10</td><td data-l="提案"><a href="#10-macos--linux-でも-ice-に相当する検査をする">macOS / Linux でも ICE に相当する検査をする</a></td><td data-l="優先度">中</td><td data-l="関係するユースケース">Mac で MSI を作るものすべて</td><td data-l="1.4.3 での状況">未対応</td></tr>
+<tr><td>11</td><td data-l="提案"><a href="#11-ランタイムが必要なアプリの起動方法を用意する">ランタイムが必要なアプリの起動方法を用意する</a></td><td data-l="優先度">中</td><td data-l="関係するユースケース">Java</td><td data-l="1.4.3 での状況">未対応</td></tr>
+<tr><td>12</td><td data-l="提案"><a href="#12-配布物に入っている文書のリンク切れを直す">配布物に入っている文書のリンク切れを直す</a></td><td data-l="優先度">低</td><td data-l="関係するユースケース">導入を検討する人、AI エージェント</td><td data-l="1.4.3 での状況">一部対応</td></tr>
+<tr><td>13</td><td data-l="提案"><a href="#13---baseline-の警告でビルドを失敗にできるようにする"><code class="nb">--baseline</code> の警告で、ビルドを失敗にできるようにする</a></td><td data-l="優先度">中</td><td data-l="関係するユースケース">MSI の移行、Windows 版のリリース</td><td data-l="1.4.3 での状況">未対応</td></tr>
 </tbody></table></div>
 </div>
 </div>
@@ -381,6 +382,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>01</b>Release</div><h2><span>v1.3.0 を</span><span>公開する</span></h2></div>
 <div class="body">
+<p class="label">現状（2026-12-29、kompou 1.4.3）</p>
+<p>v1.3.0 は 2026-12-20 に、macOS、Windows、Linux 向けに公開されました。最新は 2026-12-27 公開の v1.4.3 です。公開版の 1.4.3 で、<code class="nb">kompou targets</code> に pkg と dmg が出ることと、<code class="nb">scripts/build-all</code> が通ることを、macOS で確かめました。Windows と Linux では動かしていません。</p>
 <p class="label">背景</p>
 <p>公開中の最新版は v1.2.0 で、<code class="nb">--target pkg</code> を <code class="nb">KOMPOU0005</code> で拒否します。v1.3.0 のタグと配布ファイルは 404 でした（2026-12-19 に確認）。このリポジトリのサンプルのうち、pkg / dmg を作るものは、お客様の手元ではまだ動きません。</p>
 <p class="label">提案</p>
@@ -394,6 +397,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>02</b>Support</div><h2><span>pkg / dmg の正式対応の条件を決める</span></h2></div>
 <div class="body">
+<p class="label">現状（2026-12-29、kompou 1.4.3）</p>
+<p>付属の <code class="nb">docs/compatibility.md</code> は、1.3.0 以降の pkg / dmg を互換性の約束に含めています。対象は macOS 13 以降です。<code class="nb">docs/macos.md</code> によると、新規インストール、アップグレード、アンインストールは、CI と VM の macOS で確かめられています。実際の MDM で配布した記録は、付属の文書に見当たりません。</p>
 <p class="label">背景</p>
 <p>pkg / dmg は「実験的」で、互換性の約束の対象外です。調達の担当者に、業務で使ってよいかを聞かれたときに答えられません。</p>
 <p class="label">提案</p>
@@ -407,6 +412,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>03</b>Cargo</div><h2><span><code class="nb">cargo kompou</code> を</span><span>提供する</span></h2></div>
 <div class="body">
+<p class="label">現状（2026-12-29、kompou 1.4.3）</p>
+<p>付属の文書に <code class="nb">cargo kompou</code> の記載はなく、crates.io にも見つかりませんでした。</p>
 <p class="label">背景</p>
 <p>企画書の中心となる構想ですが、まだありません。<a href="../ai-built-tools/README.html">ai-built-tools</a> では、<code class="nb">Cargo.toml</code> を読んで MSI / pkg / dmg を作るスクリプトを試作しました。必要だった情報は、名前、バージョン、説明、会社名、<code class="nb">upgradeCode</code>、pkg の識別子です。前の 3 つは <code class="nb">Cargo.toml</code> の標準の項目から取れ、残りは <code>[package.metadata.kompou]</code> に書きました。</p>
 <p>「設定なしで作れる」を実現するうえでの問題は <code class="nb">upgradeCode</code> です。製品ごとに固定しないとアップグレードできないため、初回に作って保存する必要があります。</p>
@@ -421,6 +428,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>04</b>CI</div><h2><span>公式の GitHub Action を</span><span>提供する</span></h2></div>
 <div class="body">
+<p class="label">現状（2026-12-29、kompou 1.4.3）</p>
+<p>公式の Action は見つかりませんでした。代わりに、<code class="nb">install.sh</code> と <code class="nb">install.ps1</code> で版を指定して入れられ、ダウンロードしたファイルの SHA-256 も検査されます。CI に書く例は <code class="nb">docs/install.md</code> にあります。</p>
 <p class="label">背景</p>
 <p><a href="../ci-runner-consolidation/README.html">ci-runner-consolidation</a> のワークフローでは、kompou のダウンロード、検証、展開を自分で書く必要があります。利用者がコピーして使うテンプレートとしては長く、間違えやすい部分です。</p>
 <p class="label">提案</p>
@@ -434,6 +443,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>05</b>MDM</div><h2><span>MDM 向けのプリセットと登録情報の出力</span></h2></div>
 <div class="body">
+<p class="label">現状（2026-12-29、kompou 1.4.3）</p>
+<p>プリセットと、登録情報を出すコマンドはありません。<code class="nb">docs/macos.md</code> に、管理ツールから入れるときの注意が載っています。Intune と Jamf Pro の条件には触れていません。</p>
 <p class="label">背景</p>
 <p>MDM で配るには、パッケージの条件と、登録画面に入れる値の両方が必要です。Intune の場合、「管理対象の macOS 基幹業務アプリ」には、Developer ID Installer 証明書での署名、単一のアプリ、入れ子のパッケージがないこと、などの条件があります。kompou が作る pkg は機能ごとのパッケージを束ねた形なので、条件に合うかを作る前に知る方法がありません。</p>
 <p><a href="../it-admin-mdm-packaging/README.html">it-admin-mdm-packaging</a> では、製品コードやコマンドなどの登録値を <code class="nb">inspect</code> の結果から自作のスクリプトで書き出しました。</p>
@@ -448,6 +459,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>06</b>Inspection</div><h2><span><code class="nb">inspect</code> と <code class="nb">diff</code> で、</span><span>危険な設定の中身まで表示する</span></h2></div>
 <div class="body">
+<p class="label">現状（2026-12-29、kompou 1.4.3）</p>
+<p>サンプルの MSI では、タスクが実行するプログラムのパスが出ます。タスクの引数と時刻、ファイアウォールのポート番号は、<code class="nb">inspect</code> にも <code class="nb">diff</code> にも出ません（実行）。</p>
 <p class="label">背景</p>
 <p><a href="../msi-inspection/README.html">msi-inspection</a> で、ファイアウォールのポート開放とタスクの登録を含む MSI を調べました。<code class="nb">inspect</code> と <code class="nb">diff</code> に出るのは <code class="nb">Readme_Firewall1</code>、<code class="nb">Readme_Task1</code> という処理の名前だけで、<strong>どのポートを開けるのか、何をいつ実行するのかは表示されません</strong>。名前は MSI の作成者が自由に付けられるので、名前だけでは安全かどうかを判断できません。</p>
 <p class="label">提案</p>
@@ -461,6 +474,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>07</b>Certificate</div><h2><span>証明書ストアへの登録を</span><span>宣言で書けるようにする</span></h2></div>
 <div class="body">
+<p class="label">現状（2026-12-29、kompou 1.4.3）</p>
+<p><code class="nb">docs/definition.md</code> と <code class="nb">msi.d.ts</code> に、証明書ストアへ登録する書き方はありません。</p>
 <p class="label">背景</p>
 <p>企画書では社内のルート証明書を配る例を挙げていますが、ファイルを置くだけでは OS に信頼されません。Windows では、証明書ストアに登録する処理を自分で書く必要があります。macOS では、スクリプトから無人で信頼させる方法を Apple がサポートしていないため、MDM の証明書プロファイルを使うのが正規の方法です。</p>
 <p class="label">提案</p>
@@ -474,6 +489,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>08</b>App Bundle</div><h2><span><code class="nb">.app</code> の組み立てとユニバーサル化を</span><span>支援する</span></h2></div>
 <div class="body">
+<p class="label">現状（2026-12-29、kompou 1.4.3）</p>
+<p>付属の文書に、<code class="nb">.app</code> の組み立てや、CPU ごとの実行ファイルをまとめる機能の記載はありません。</p>
 <p class="label">背景</p>
 <p>macOS の GUI アプリは <code class="nb">.app</code> という決まった形のフォルダで、Intel と Apple シリコンの両方に対応するには 2 つの実行ファイルを 1 つにまとめます。Apple の <code class="nb">lipo</code> は macOS にしかないため、Linux の CI 1 台で完結させるには別の手段が必要です。<a href="../ci-runner-consolidation/README.html">ci-runner-consolidation</a> では、この処理を自作しました（<code class="nb">makefat.go</code>）。<a href="../rust-gui-release/README.html">rust-gui-release</a> では <code class="nb">.app</code> をスクリプトで組み立てています。</p>
 <p class="label">提案</p>
@@ -487,6 +504,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>09</b>Batch</div><h2><span>1 つの定義から複数のパッケージを</span><span>まとめて作る</span></h2></div>
 <div class="body">
+<p class="label">現状（2026-12-29、kompou 1.4.3）</p>
+<p>値の一覧から複数のパッケージを作る機能はありません。1 回の起動で複数作れるのは、言語の違い（<code class="nb">--culture</code>）だけです。</p>
 <p class="label">背景</p>
 <p><a href="../saas-agent-distribution/README.html">saas-agent-distribution</a> では、顧客ごとに kompou を起動し、設定を環境変数で渡しています。違うのは小さな設定ファイル 1 つだけなのに、毎回、定義の読み込みと、エージェント本体の圧縮をやり直しています。</p>
 <p class="label">提案</p>
@@ -500,6 +519,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>10</b>Validation</div><h2><span>macOS / Linux でも ICE に</span><span>相当する検査をする</span></h2></div>
 <div class="body">
+<p class="label">現状（2026-12-29、kompou 1.4.3）</p>
+<p>macOS で <code class="nb">--validate</code> を付けると、1.4.3 でも <code class="nb">KOMPOU5003</code> で失敗します（実行）。</p>
 <p class="label">背景</p>
 <p><code class="nb">--validate</code>（ICE 検証）は Windows でしか動きません。「Mac だけで MSI を作れる」と説明しても、標準的な検査のために Windows が 1 回必要です。</p>
 <p class="label">提案</p>
@@ -513,6 +534,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>11</b>Launcher</div><h2><span>ランタイムが必要なアプリの起動方法を</span><span>用意する</span></h2></div>
 <div class="body">
+<p class="label">現状（2026-12-29、kompou 1.4.3）</p>
+<p>付属の文書に、起動用のプログラムを用意する機能の記載はありません。</p>
 <p class="label">背景</p>
 <p>Java の <code class="nb">jpackage</code> は、インストーラだけでなく起動用の exe と <code class="nb">.app</code> も作ります。<a href="../java-app-packaging/README.html">java-app-packaging</a> では代わりに <code class="nb">.cmd</code> とシェルスクリプトを使いました。コマンドラインのツールには十分ですが、画面のあるアプリでは、起動時に黒い画面が出る、独自のアイコンが付かない、といった差が出ます。</p>
 <p class="label">提案</p>
@@ -526,6 +549,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>12</b>Documents</div><h2><span>配布物に入っている文書のリンク切れを直す</span></h2></div>
 <div class="body">
+<p class="label">現状（2026-12-29、kompou 1.4.3）</p>
+<p><code class="nb">signing.schema.json</code> は、1.4.2 から配布物に入りました。<code class="nb">README.ja.md</code>、<code class="nb">SECURITY.md</code>、<code class="nb">types/msi.d.ts</code> は、いまも入っていません。<code class="nb">README.md</code> と <code class="nb">docs/</code> の相対リンクを数えると、148 か所がリンク切れでした。多くは開発者向けの文書から、ソースのファイルに向けたものです。調査時の約 60 件とは数え方が違う可能性があり、増減は比べられません。</p>
 <p class="label">背景</p>
 <p>macOS 版の配布物（1.3.0）に入っている <code class="nb">README.md</code> と <code class="nb">docs/</code> には、配布物に含まれないファイルへの相対リンクが約 60 件あります。多くは、ソースのリポジトリにはあると思われるファイルです。利用者が最初に開く可能性が高いものは次のとおりです。</p>
 <ul><li><code class="nb">README.ja.md</code>（日本語の README）、<code class="nb">SECURITY.md</code></li><li><code class="nb">types/msi.d.ts</code>（配布物では、ルートの <code class="nb">msi.d.ts</code> にある）</li><li><code class="nb">signing.schema.json</code>。署名の手引きが、設定ファイルから参照する例を挙げているが、配布物に見当たらない</li></ul>
@@ -540,6 +565,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>13</b>Baseline</div><h2><span><code class="nb">--baseline</code> の警告で、</span><span>ビルドを失敗に</span><span>できるようにする</span></h2></div>
 <div class="body">
+<p class="label">現状（2026-12-29、kompou 1.4.3）</p>
+<p>1.4.3 でも、<code class="nb">KOMPOU6001</code> と <code class="nb">KOMPOU6002</code> は警告だけで、終了コードは 0 です。<code class="nb">--warnings-as-errors</code> は、知らないオプションとして拒否されます（実行）。<code class="nb">docs/compatibility.md</code> には、警告でコマンドを失敗させないことが約束として書かれています。</p>
 <p class="label">背景</p>
 <p><code class="nb">kompou build --baseline</code> は、前の版から正しく更新できるかを調べます。ただし、版が前より低い場合（<code class="nb">KOMPOU6002</code>）や、<code class="nb">upgradeCode</code> が変わった場合（<code class="nb">KOMPOU6001</code>）は警告だけで、MSI は作られ、終了コードは 0 です（部品の番号の衝突 <code class="nb">KOMPOU6010</code> はエラーになります）。CI では、警告に気づかないまま公開してしまうおそれがあります。</p>
 <p>サンプルでは、出力に <code class="nb">warning KOMPOU60</code> があれば失敗にする処理を <a href="../scripts/lib.sh">scripts/lib.sh</a> に書きました。</p>

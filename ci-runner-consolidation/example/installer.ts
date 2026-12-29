@@ -25,5 +25,5 @@ export default defineProduct({
       environment: mac ? undefined : [{ name: "PATH", value: "[BIN]", part: "last" }],
     },
   },
-  macos: { pkg: { identifier: "com.example.relay", minimumSystemVersion: "12.0" } },
+  macos: { pkg: { identifier: "com.example.relay", minimumSystemVersion: "13.0" } },
 });

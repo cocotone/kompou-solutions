@@ -37,7 +37,7 @@ export default defineProduct({
   // 最後の画面に「起動する」のチェックを出す（MSI のみ）
   ui: mac ? undefined : { dialogs: "folder", installDirectory: "APP", launch: { file: "AppExe" } },
   macos: {
-    pkg: { identifier: "com.example.palette.pkg", minimumSystemVersion: "12.0" },
+    pkg: { identifier: "com.example.palette.pkg", minimumSystemVersion: "13.0" },
     dmg: { volumeName: "Palette" },
   },
 });

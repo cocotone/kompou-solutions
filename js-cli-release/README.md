@@ -49,7 +49,7 @@ Deno の機能で、ツールを 1 つの実行ファイルにまとめます。
 - サンプルと手順：[example/](./example/)
 - 所要時間とサイズ：[ビルド検証の記録](../docs/build-report.md)
 
-Mac 用（pkg / dmg）の作成は、公開前の kompou 1.3.0 の試験的な機能です。
+作った pkg / dmg の動作対象は、macOS 13 以降です（kompou 1.4.3 の文書による）。
 
 ## 関連資料
 

@@ -63,7 +63,7 @@ export default defineProduct({
   macos: {
     pkg: {
       identifier: "com.example.agent",
-      minimumSystemVersion: "12.0",
+      minimumSystemVersion: "13.0",
       postinstall: "macos/scripts/postinstall",
       uninstaller: { script: "macos/scripts/uninstall" },
     },

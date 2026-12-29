@@ -26,6 +26,6 @@ export default defineProduct({
     },
   },
   macos: {
-    pkg: { identifier: "com.example.csvstat", minimumSystemVersion: "12.0", hostArchitectures: ["arm64"] },
+    pkg: { identifier: "com.example.csvstat", minimumSystemVersion: "13.0", hostArchitectures: ["arm64"] },
   },
 });

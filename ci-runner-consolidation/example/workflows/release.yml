@@ -9,8 +9,8 @@ permissions:
   contents: read
 
 env:
-  # pkg / dmg は 1.3.0 以降で作れる。2026-12-19 時点で 1.3.0 は未公開なので、公開後に動く
-  KOMPOU_VERSION: "1.3.0"
+  # pkg / dmg は 1.3.0 以降で作れる。1.3.5 と 1.4.0 にセキュリティの修正があるので、1.4.0 以降を使う
+  KOMPOU_VERSION: "1.4.3"
 
 jobs:
   installers:
