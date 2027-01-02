@@ -24,7 +24,7 @@
 
 ## 結果
 
-`scripts/build-in-tart.sh` で、まっさらな仮想マシンの中で `scripts/build-all.sh` を動かした結果です。15 件の全体で 6 分 42 秒かかりました。
+`scripts/build-in-tart.sh` で、まっさらな仮想マシンの中で `scripts/build-all.sh` を動かした結果です。15 件の全体で 4 分 46 秒かかりました。
 
 **数値の見方**
 
@@ -44,34 +44,34 @@
 | windows-release-from-mac | MSI | macOS | 成功 | 0.12 | 704 KB | `greet-1.1.0-x64.msi` | inspect で読めた（1 ファイル） |
 | internal-tools-and-configs | MSI | macOS | 成功 | 0.02 | 28 KB | `it-settings-1.0.0.msi` | inspect で読めた（6 ファイル） |
 | internal-tools-and-configs | pkg | macOS | 成功 | 0.02 | 18 KB | `it-settings-1.0.0.pkg` | pkgutil で展開できた（5 ファイル） |
-| internal-tools-and-configs | dmg | macOS | 成功 | 0.02 | 25 KB | `it-settings-1.0.0.dmg` | hdiutil の検証に合格 |
+| internal-tools-and-configs | dmg | macOS | 成功 | 0.03 | 25 KB | `it-settings-1.0.0.dmg` | hdiutil の検証に合格 |
 | it-admin-mdm-packaging | MSI | macOS | 成功 | 0.13 | 804 KB | `VendorViewer-4.2.0.msi` | inspect で読めた（2 ファイル） |
 | it-admin-mdm-packaging | pkg | macOS | 成功 | 0.24 | 1.4 MB | `VendorViewer-4.2.0.pkg` | pkgutil で展開できた（3 ファイル） |
-| it-admin-mdm-packaging | dmg | macOS | 成功 | 0.27 | 1.4 MB | `VendorViewer-4.2.0.dmg` | hdiutil の検証に合格 |
+| it-admin-mdm-packaging | dmg | macOS | 成功 | 0.28 | 1.4 MB | `VendorViewer-4.2.0.dmg` | hdiutil の検証に合格 |
 | ci-runner-consolidation | MSI | macOS | 成功 | 0.12 | 748 KB | `relay-1.0.0.msi` | inspect で読めた（1 ファイル） |
 | ci-runner-consolidation | pkg | macOS | 成功 | 0.23 | 1.4 MB | `relay-1.0.0.pkg` | pkgutil で展開できた（1 ファイル） |
 | ci-runner-consolidation | dmg | macOS | 成功 | 0.27 | 1.4 MB | `relay-1.0.0.dmg` | hdiutil の検証に合格 |
 | split-build-and-packaging | MSI | macOS | 成功 | 0.03 | 140 KB | `signboard.msi` | inspect で読めた（1 ファイル） |
 | split-build-and-packaging | pkg | macOS | 成功 | 0.02 | 27 KB | `signboard.pkg` | pkgutil で展開できた（3 ファイル） |
-| split-build-and-packaging | dmg | macOS | 成功 | 0.03 | 36 KB | `signboard.dmg` | hdiutil の検証に合格 |
+| split-build-and-packaging | dmg | macOS | 成功 | 0.02 | 36 KB | `signboard.dmg` | hdiutil の検証に合格 |
 | saas-agent-distribution | MSI | macOS | 成功 | - | 1.2 MB | `example-agent-1.0.0-acme.msi` | 中の設定が顧客と一致 |
 | saas-agent-distribution | pkg | macOS | 成功 | - | 2.2 MB | `example-agent-1.0.0-acme.pkg` | 取り出したエージェントが顧客の設定を読んだ |
 | saas-agent-distribution | MSI | macOS | 成功 | - | 1.2 MB | `example-agent-1.0.0-globex.msi` | 中の設定が顧客と一致 |
 | saas-agent-distribution | pkg | macOS | 成功 | - | 2.2 MB | `example-agent-1.0.0-globex.pkg` | 取り出したエージェントが顧客の設定を読んだ |
 | saas-agent-distribution | MSI | macOS | 成功 | - | 1.2 MB | `example-agent-1.0.0-initech.msi` | 中の設定が顧客と一致 |
 | saas-agent-distribution | pkg | macOS | 成功 | - | 2.2 MB | `example-agent-1.0.0-initech.pkg` | 取り出したエージェントが顧客の設定を読んだ |
-| tauri-app-release | MSI | macOS | 成功 | 0.60 | 2.5 MB | `memo.msi` | inspect で読めた（1 ファイル） |
-| tauri-app-release | pkg | macOS | 成功 | 0.70 | 3.8 MB | `memo.pkg` | pkgutil で展開できた（3 ファイル） |
-| tauri-app-release | dmg | macOS | 成功 | 0.82 | 3.8 MB | `memo.dmg` | hdiutil の検証に合格 |
-| rust-gui-release | MSI | macOS | 成功 | 0.90 | 2.9 MB | `palette.msi` | inspect で読めた（1 ファイル） |
-| rust-gui-release | pkg | macOS | 成功 | 1.33 | 4.5 MB | `palette.pkg` | pkgutil で展開できた（2 ファイル） |
-| rust-gui-release | dmg | macOS | 成功 | 1.61 | 4.5 MB | `palette.dmg` | hdiutil の検証に合格 |
-| java-app-packaging | MSI | macOS | 成功 | 1.86 | 18.2 MB | `ledger.msi` | inspect で読めた（94 ファイル） |
-| java-app-packaging | pkg | macOS | 成功 | 2.44 | 16.8 MB | `ledger.pkg` | pkgutil で展開できた（45 ファイル） |
-| java-app-packaging | dmg | macOS | 成功 | 3.25 | 16.7 MB | `ledger.dmg` | hdiutil の検証に合格 |
-| js-cli-release | MSI | macOS | 成功 | 4.76 | 31.8 MB | `csvstat.msi` | inspect で読めた（1 ファイル） |
-| js-cli-release | pkg | macOS | 成功 | 2.81 | 28.5 MB | `csvstat.pkg` | pkgutil で展開できた（1 ファイル） |
-| js-cli-release | dmg | macOS | 成功 | 3.57 | 28.4 MB | `csvstat.dmg` | hdiutil の検証に合格 |
+| tauri-app-release | MSI | macOS | 成功 | 0.40 | 2.5 MB | `memo.msi` | inspect で読めた（1 ファイル） |
+| tauri-app-release | pkg | macOS | 成功 | 0.51 | 3.8 MB | `memo.pkg` | pkgutil で展開できた（3 ファイル） |
+| tauri-app-release | dmg | macOS | 成功 | 0.61 | 3.8 MB | `memo.dmg` | hdiutil の検証に合格 |
+| rust-gui-release | MSI | macOS | 成功 | 0.41 | 2.9 MB | `palette.msi` | inspect で読めた（1 ファイル） |
+| rust-gui-release | pkg | macOS | 成功 | 0.51 | 4.5 MB | `palette.pkg` | pkgutil で展開できた（2 ファイル） |
+| rust-gui-release | dmg | macOS | 成功 | 0.63 | 4.5 MB | `palette.dmg` | hdiutil の検証に合格 |
+| java-app-packaging | MSI | macOS | 成功 | 0.85 | 18.2 MB | `ledger.msi` | inspect で読めた（94 ファイル） |
+| java-app-packaging | pkg | macOS | 成功 | 1.15 | 16.8 MB | `ledger.pkg` | pkgutil で展開できた（45 ファイル） |
+| java-app-packaging | dmg | macOS | 成功 | 1.62 | 16.7 MB | `ledger.dmg` | hdiutil の検証に合格 |
+| js-cli-release | MSI | macOS | 成功 | 4.14 | 31.8 MB | `csvstat.msi` | inspect で読めた（1 ファイル） |
+| js-cli-release | pkg | macOS | 成功 | 2.79 | 28.5 MB | `csvstat.pkg` | pkgutil で展開できた（1 ファイル） |
+| js-cli-release | dmg | macOS | 成功 | 3.54 | 28.4 MB | `csvstat.dmg` | hdiutil の検証に合格 |
 | ai-built-tools | MSI | macOS | 成功 | - | 156 KB | `todo-count-1.0.0.msi` | inspect で読めた（1 ファイル） |
 | ai-built-tools | pkg | macOS | 成功 | - | 321 KB | `todo-count-1.0.0.pkg` | pkgutil で展開できた（1 ファイル） |
 | ai-built-tools | dmg | macOS | 成功 | - | 332 KB | `todo-count-1.0.0.dmg` | hdiutil の検証に合格 |
@@ -86,45 +86,45 @@
 | installer-migration | MSI | macOS | 成功 | 0.02 | 24 KB | `legacy-3.2.0.msi` | inspect で読めた（2 ファイル） |
 | installer-migration | MSI | macOS | 成功 | - | 24 KB | `rebuilt.msi` | 元の MSI と違いなし |
 | installer-migration | MSI | macOS | 成功 | 0.02 | 24 KB | `legacy-3.3.0.msi` | inspect で読めた（2 ファイル） |
-| game-release | MSI | macOS | 成功 | 0.72 | 4.7 MB | `StarGo-1.0.0.msi` | inspect で読めた（2 ファイル） |
-| game-release | pkg | macOS | 成功 | 1.32 | 7.8 MB | `StarGo-1.0.0.pkg` | pkgutil で展開できた（3 ファイル） |
-| game-release | dmg | macOS | 成功 | 1.47 | 7.8 MB | `StarGo-1.0.0.dmg` | hdiutil の検証に合格 |
-| game-release | MSI | macOS | 成功 | 0.80 | 5.3 MB | `StarTetra-1.0.0.msi` | inspect で読めた（2 ファイル） |
-| game-release | pkg | macOS | 成功 | 1.49 | 9.0 MB | `StarTetra-1.0.0.pkg` | pkgutil で展開できた（3 ファイル） |
-| game-release | dmg | macOS | 成功 | 1.75 | 8.9 MB | `StarTetra-1.0.0.dmg` | hdiutil の検証に合格 |
-| game-release | MSI | macOS | 成功 | 0.61 | 4.8 MB | `StarLua-1.0.0.msi` | inspect で読めた（9 ファイル） |
-| game-release | pkg | macOS | 成功 | 1.25 | 9.9 MB | `StarLua-1.0.0.pkg` | pkgutil で展開できた（174 ファイル） |
-| game-release | dmg | macOS | 成功 | 1.54 | 9.9 MB | `StarLua-1.0.0.dmg` | hdiutil の検証に合格 |
+| game-release | MSI | macOS | 成功 | 0.70 | 4.7 MB | `StarGo-1.0.0.msi` | inspect で読めた（2 ファイル） |
+| game-release | pkg | macOS | 成功 | 1.28 | 7.8 MB | `StarGo-1.0.0.pkg` | pkgutil で展開できた（3 ファイル） |
+| game-release | dmg | macOS | 成功 | 1.58 | 7.8 MB | `StarGo-1.0.0.dmg` | hdiutil の検証に合格 |
+| game-release | MSI | macOS | 成功 | 0.86 | 5.3 MB | `StarTetra-1.0.0.msi` | inspect で読めた（2 ファイル） |
+| game-release | pkg | macOS | 成功 | 1.66 | 9.0 MB | `StarTetra-1.0.0.pkg` | pkgutil で展開できた（3 ファイル） |
+| game-release | dmg | macOS | 成功 | 1.99 | 8.9 MB | `StarTetra-1.0.0.dmg` | hdiutil の検証に合格 |
+| game-release | MSI | macOS | 成功 | 0.60 | 4.8 MB | `StarLua-1.0.0.msi` | inspect で読めた（9 ファイル） |
+| game-release | pkg | macOS | 成功 | 1.21 | 9.9 MB | `StarLua-1.0.0.pkg` | pkgutil で展開できた（174 ファイル） |
+| game-release | dmg | macOS | 成功 | 1.48 | 9.9 MB | `StarLua-1.0.0.dmg` | hdiutil の検証に合格 |
 
 ### ビルドなど、パッケージング以外の工程
 
 | ユースケース | 工程 | ホスト OS | 結果 | 所要時間（秒） |
 | --- | --- | --- | --- | ---: |
-| windows-release-from-mac | cargo xwin build（x86_64-pc-windows-msvc） | macOS | 成功 | 0.86 |
-| it-admin-mdm-packaging | ダミーのアプリを用意 | macOS | 成功 | 6.84 |
-| ci-runner-consolidation | go build（Windows、macOS の Intel と Apple シリコン） | macOS | 成功 | 0.30 |
+| windows-release-from-mac | cargo xwin build（x86_64-pc-windows-msvc） | macOS | 成功 | 0.82 |
+| it-admin-mdm-packaging | ダミーのアプリを用意 | macOS | 成功 | 6.60 |
+| ci-runner-consolidation | go build（Windows、macOS の Intel と Apple シリコン） | macOS | 成功 | 0.31 |
 | split-build-and-packaging | Windows 版をビルド（CI では Windows の runner） | macOS | 成功 | 0.16 |
-| split-build-and-packaging | macOS 版をビルド（CI では macOS の runner） | macOS | 成功 | 55.54 |
-| saas-agent-distribution | エージェントをビルド | macOS | 成功 | 3.69 |
-| saas-agent-distribution | 顧客 3 社分の MSI と pkg をまとめて生成 | macOS | 成功 | 0.60 |
-| tauri-app-release | Windows 版をビルド（cargo-xwin） | macOS | 成功 | 61.87 |
-| tauri-app-release | macOS 版をビルド（ユニバーサル） | macOS | 成功 | 78.26 |
-| tauri-app-release | ビルド結果を集める | macOS | 成功 | 0.05 |
-| rust-gui-release | Windows 版をビルド（cargo-xwin） | macOS | 成功 | 37.66 |
-| rust-gui-release | macOS 版をビルド（Intel と Apple シリコン） | macOS | 成功 | 77.93 |
-| rust-gui-release | .app を組み立てる | macOS | 成功 | 0.10 |
-| java-app-packaging | javac と jar | macOS | 成功 | 1.23 |
-| java-app-packaging | jlink：macOS 用の実行環境 | macOS | 成功 | 3.09 |
-| java-app-packaging | jlink：Windows 用の実行環境 | macOS | 成功 | 2.95 |
-| js-cli-release | deno compile（Windows x64、macOS Apple シリコン） | macOS | 成功 | 2.38 |
-| ai-built-tools | to-installer.sh rust-tool（ビルドから 3 形式の作成まで） | macOS | 成功 | 0.78 |
-| ai-built-tools | to-installer.sh go-tool（ビルドから 3 形式の作成まで） | macOS | 成功 | 1.43 |
+| split-build-and-packaging | macOS 版をビルド（CI では macOS の runner） | macOS | 成功 | 53.30 |
+| saas-agent-distribution | エージェントをビルド | macOS | 成功 | 3.43 |
+| saas-agent-distribution | 顧客 3 社分の MSI と pkg をまとめて生成 | macOS | 成功 | 0.59 |
+| tauri-app-release | Windows 版をビルド（cargo-xwin） | macOS | 成功 | 36.68 |
+| tauri-app-release | macOS 版をビルド（ユニバーサル） | macOS | 成功 | 45.37 |
+| tauri-app-release | ビルド結果を集める | macOS | 成功 | 0.04 |
+| rust-gui-release | Windows 版をビルド（cargo-xwin） | macOS | 成功 | 23.61 |
+| rust-gui-release | macOS 版をビルド（Intel と Apple シリコン） | macOS | 成功 | 51.14 |
+| rust-gui-release | .app を組み立てる | macOS | 成功 | 0.06 |
+| java-app-packaging | javac と jar | macOS | 成功 | 0.49 |
+| java-app-packaging | jlink：macOS 用の実行環境 | macOS | 成功 | 1.27 |
+| java-app-packaging | jlink：Windows 用の実行環境 | macOS | 成功 | 1.32 |
+| js-cli-release | deno compile（Windows x64、macOS Apple シリコン） | macOS | 成功 | 1.47 |
+| ai-built-tools | to-installer.sh rust-tool（ビルドから 3 形式の作成まで） | macOS | 成功 | 0.79 |
+| ai-built-tools | to-installer.sh go-tool（ビルドから 3 形式の作成まで） | macOS | 成功 | 1.39 |
 | audio-plugin-release | ダミーのプラグインを用意 | macOS | 成功 | 0.02 |
 | msi-inspection | 2.0.0 を審査（1.0.0 と比較） | macOS | 成功 | 0.03 |
 | installer-migration | 変換して作り直し、元と比べる | macOS | 成功 | 0.03 |
 | installer-migration | 次の版の定義を作る | macOS | 成功 | 0.01 |
-| game-release | StarGo をビルド（go build：Windows、macOS の Intel と Apple シリコン） | macOS | 成功 | 11.39 |
-| game-release | StarTetra をビルド（同上。3D と音も、追加の道具なしで入る） | macOS | 成功 | 4.22 |
+| game-release | StarGo をビルド（go build：Windows、macOS の Intel と Apple シリコン） | macOS | 成功 | 11.21 |
+| game-release | StarTetra をビルド（同上。3D と音も、追加の道具なしで入る） | macOS | 成功 | 3.43 |
 | game-release | LÖVE の配布物を用意（初回はダウンロード） | macOS | 成功 | 0.03 |
 | game-release | StarLua を組み立てる | macOS | 成功 | 0.24 |
 
