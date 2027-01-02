@@ -6,8 +6,9 @@
 # ローカルに入れたツール（cargo-xwin、Go、JDK、LLVM など）とそのキャッシュ
 /.tools/
 
-# ビルド成果物
+# ビルド成果物（kompou-out は、kompou-gui の出力先）
 out/
+kompou-out/
 target/
 node_modules/
 build/

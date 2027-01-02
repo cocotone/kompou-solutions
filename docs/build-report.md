@@ -5,8 +5,8 @@
 ## 結論
 
 - 15 件のサンプルは、この Mac ですべてビルドできました。失敗とスキップは 0 件です。
-- 15 件とも、公開中の最新版 kompou 1.4.3 で測り直しました。
-- インストーラ 1 つの作成は、最も長いもので約 4 秒でした。多くは 1 秒かかっていません。
+- 15 件とも、公開中の最新版 Kompou 1.4.3 で測り直しました。
+- インストーラー 1 つの作成は、最も長いもので約 4 秒でした。多くは 1 秒かかっていません。
 - 確かめたのは「作れること」と「中身が想定どおりであること」です。**Windows と Mac の実機へのインストールは、1 件も行っていません。**
 
 ## 環境
@@ -14,7 +14,7 @@
 | 項目 | 内容 |
 | --- | --- |
 | ホスト | macOS 27.3.1、Apple M4、メモリ 32 GB。バッテリーで駆動 |
-| kompou | 1.4.3（macOS universal 版。2026-12-27 公開） |
+| Kompou | 1.4.3（macOS universal 版。2026-12-27 公開） |
 | Rust | 1.101.0、cargo-xwin 0.25.0、tauri-cli 2.10.0 |
 | そのほか | Go 1.27.5、JDK 25.0.5.1（Temurin）、Deno 2.9.10、Swift 6.4.4 |
 
@@ -128,17 +128,18 @@
 
 ## 追加で確かめたこと
 
-特に書いていないものは、2026-12-29 に kompou 1.4.3 で確かめました。
+特に書いていないものは、2026-12-29 に Kompou 1.4.3 で確かめました。2027-01-02 に Kompou と公式サイトの更新を確かめ、公開版が 1.4.3 のままだったので、上の表は測り直していません。
 
 | 内容 | 結果 |
 | --- | --- |
 | 顧客 100 社分のエージェント（MSI と pkg、計 200 個）の一括生成 | 4 つ同時で 15.2 秒、1 つずつで 56.3 秒 |
-| kompou とは別の道具（pymsi）で MSI を読む | サンプルの 23 個すべて読めた（あとで加えた StarTetra は含まない） |
+| Kompou とは別の道具（pymsi）で MSI を読む | サンプルの 23 個すべて読めた（あとで加えた StarTetra は含まない） |
 | 同じ入力から 2 回作った pkg / dmg の比較（`SOURCE_DATE_EPOCH` を固定） | バイト単位で一致 |
-| Apple シリコン版と Intel 版（Rosetta）の kompou で作った pkg の比較 | バイト単位で一致 |
-| WiX で作られた公開中の MSI（GitHub CLI）の変換と作り直し | 成功。違いは、kompou の文書が動作に影響しないとしている種類だけ |
-| 日本語の製品名 | 既定のままでは失敗し、`--culture ja-JP` を付けるか、エラーの案内どおりに文字コードと言語を指定すると成功 |
-| kompou 1.2.0 で pkg を作る（2026-12-19 に確認） | `KOMPOU0005` で失敗。pkg / dmg に対応したのは 1.3.0 から |
+| Apple シリコン版と Intel 版（Rosetta）の Kompou で作った pkg の比較 | バイト単位で一致 |
+| WiX で作られた公開中の MSI（GitHub CLI）の変換と作り直し | 成功。違いは、Kompou の文書が動作に影響しないとしている種類だけ |
+| 日本語の製品名（2027-01-02 に確認） | MSI は、既定のままでは失敗し（`KOMPOU3001`）、`--culture ja-JP` を付けると成功。pkg / dmg は、既定のまま成功 |
+| `kompou init` が作るひな形（2027-01-02 に確認） | 同じ定義から、MSI / pkg / dmg の 3 つとも成功 |
+| Kompou 1.2.0 で pkg を作る（2026-12-19 に確認） | `KOMPOU0005` で失敗。pkg / dmg に対応したのは 1.3.0 から |
 | GitHub Actions のワークフロー 3 つの構文検査（actionlint） | 指摘なし |
 
 GUI ライブラリを、Mac から Windows 向けにビルドした結果です。Tauri と egui は今回の計測、Iced と GPUI は 2026-12-19 の結果です。
@@ -154,8 +155,8 @@ GUI ライブラリを、Mac から Windows 向けにビルドした結果です
 | 起きたこと | 原因 | 対応 |
 | --- | --- | --- |
 | GPUI のリリースビルドが止まる | GPUI 側の制約。シェーダーの変換に、Windows 専用の `fxc.exe` を使う | Windows で変換したファイルを渡す方法がある（未検証） |
-| Mac で `--validate` が失敗する（`KOMPOU5003`） | kompou 側の制約。ICE 検証は Windows の機能を使う | Windows で検証する。[提案 10](./proposals.md#10-macos--linux-でも-ice-に相当する検査をする) |
-| ファイアウォールのポート番号が `inspect` に出ない | kompou 側の制約 | 処理の名前で気づけるところまでを検査。[提案 6](./proposals.md#6-inspect-と-diff-で危険な設定の中身まで表示する) |
+| Mac で `--validate` が失敗する（`KOMPOU5003`） | Kompou 側の制約。ICE 検証は Windows の機能を使う | Windows で検証する。[提案 10](./proposals.md#10-macos--linux-でも-ice-に相当する検査をする) |
+| ファイアウォールのポート番号が `inspect` に出ない | Kompou 側の制約 | 処理の名前で気づけるところまでを検査。[提案 6](./proposals.md#6-inspect-と-diff-で危険な設定の中身まで表示する) |
 | Tauri の Windows 版がリンクで失敗 | サンプル側の問題。`+crt-static` の指定が Tauri の設定とぶつかった | 指定を外した |
 | egui の Windows 版が `File exists` で失敗 | 手順の問題。`cargo-xwin` を 2 つ同時に動かした | 1 つずつ動かす。`build-all` は順番に実行する |
 | Java の Windows 用の実行環境が作れない | JDK の配布物に jmods が含まれていない | 別に配布されている jmods を使う |
@@ -165,9 +166,9 @@ GUI ライブラリを、Mac から Windows 向けにビルドした結果です
 
 | 項目 | 必要なもの | 手順 |
 | --- | --- | --- |
-| Windows でのインストール、アップグレード、アンインストール、ICE 検証 | Windows の検証機か VM | [実機での確認](./setup.md#実機での確認) |
-| macOS での pkg のインストールとアンインストール | 検証用の Mac か VM | 同上 |
-| Windows、Linux 上での作成（特に「Windows で pkg を作る」） | 各 OS と、その OS 用の kompou 1.4.3 | 各 `example/README.md` |
+| Windows でのインストール、アップグレード、アンインストール、ICE 検証 | Windows の検証機か VM。付属の `extras/sandbox-e2e` も使える | [実機での確認](./setup.md#実機での確認) |
+| macOS での pkg のインストールとアンインストール | 検証用の Mac か VM。付属の `extras/tart-e2e` も使える | 同上 |
+| Windows、Linux 上での作成（特に「Windows で pkg を作る」） | 各 OS と、その OS 用の Kompou 1.4.3 | 各 `example/README.md` |
 | GitHub Actions での実行 | GitHub のリポジトリ | [ci-runner-consolidation](../ci-runner-consolidation/example/) |
 | 本物の証明書での署名と、Apple の公証 | コード署名証明書、Developer ID、jsign、rcodesign | [split-build-and-packaging](../split-build-and-packaging/example/) |
 | Intune、Jamf Pro、Configuration Manager での配布 | 各 MDM のテスト環境 | [it-admin-mdm-packaging](../it-admin-mdm-packaging/example/) |

@@ -4,8 +4,8 @@
 ビルド環境：プログラムを作る（exe と .app） 2. 作成環境
 （鍵なし）：署名するものを並べる（kompou stage） 3. 署名環境
 （鍵あり）：プログラムに署名（kompou sign） 4. 作成環境
-（鍵なし）：インストーラを作る（build --payload） 5. 署名環境
-（鍵あり）：インストーラに署名（Mac は公証も） 6. 作成環境
+（鍵なし）：インストーラーを作る（build --payload） 5. 署名環境
+（鍵あり）：インストーラーに署名（Mac は公証も） 6. 作成環境
 （鍵なし）：公開する</desc>
 <rect width="1000" height="483" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">鍵を持つ作業だけを切り離す</text>
@@ -48,13 +48,13 @@
 <rect x="570" y="212.1" width="116" height="104.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
 <rect x="570" y="212.1" width="116" height="3" fill="#1a47b8"/>
 <text x="580" y="236.1" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">04</text>
-<text x="580" y="258.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">インストーラを</text>
+<text x="580" y="258.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">インストーラーを</text>
 <text x="580" y="278.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">作る</text>
 <text x="580" y="298.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">build --payload</text>
 <rect x="708" y="344.3" width="116" height="104.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
 <rect x="708" y="344.3" width="116" height="3" fill="#1a47b8"/>
 <text x="718" y="368.2" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">05</text>
-<text x="718" y="390.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">インストーラに</text>
+<text x="718" y="390.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">インストーラーに</text>
 <text x="718" y="410.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">署名</text>
 <text x="718" y="431" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">Mac は公証も</text>
 <rect x="846" y="231.1" width="116" height="66.2" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>

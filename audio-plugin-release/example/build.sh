@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# プラクティス（定番の入れ方の定義集）から作った定義で、プラグインのインストーラを作る。
+# プラクティス（定番の入れ方の定義集）から作った定義で、プラグインのインストーラーを作る。
 . "$(dirname "$0")/../../scripts/lib.sh"
 begin audio-plugin-release
 step "ダミーのプラグインを用意" ./make-dummy-plugins.sh

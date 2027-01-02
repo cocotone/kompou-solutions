@@ -12,7 +12,7 @@
 ## 必要なもの
 
 - macOS または Linux（実行して確かめたのは macOS だけ。Linux では macOS 用の実行環境を作るために、macOS 用の jmods も要る）
-- kompou、`jq`（[共通の準備](../../docs/setup.md)）
+- Kompou、`jq`（[共通の準備](../../docs/setup.md)）
 - JDK 25
 - **Windows 用の jmods**（JDK の部品をまとめたファイル）。JDK と同じ版のもの
 
@@ -28,13 +28,13 @@ export WINDOWS_JMODS=/path/to/windows-jmods
 
 1. `javac` と `jar` で `ledger.jar` を作る
 2. `jlink` で、必要な部品だけの実行環境を OS ごとに作る
-3. kompou で MSI / pkg / dmg にする
+3. Kompou で MSI / pkg / dmg にする
 
 自分のアプリに使うときは、`build.sh` の `MODULES` に必要なモジュールを書きます。`jdeps --print-module-deps <アプリ>.jar` で調べられます。
 
 ## 起動のしかた
 
-`jpackage` が作る起動用の exe や `.app` は、kompou では作れません。このサンプルでは、代わりに短いスクリプト（[launcher/](./launcher/)）を入れ、`ledger` コマンドで起動します。
+`jpackage` が作る起動用の exe や `.app` は、Kompou では作れません。このサンプルでは、代わりに短いスクリプト（[launcher/](./launcher/)）を入れ、`ledger` コマンドで起動します。
 
 画面のあるアプリでは、起動時に黒い画面が出る、独自のアイコンが付かないなどの差が出ます。その場合は、起動用の exe を別に用意します。
 

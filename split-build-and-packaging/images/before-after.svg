@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 467" width="1000" height="467" role="img" aria-label="署名の鍵の、これまでとこれから">
 <title>署名の鍵の、これまでとこれから</title>
-<desc>これまで：Windows でビルド → その場で作成と署名 → Mac でビルド → その場で作成と署名 → 公開。鍵が複数の環境にあり、確かめる場所も漏れる危険も増える kompou を使うと：各 OS でビルド → 1 か所に集めて作成 → 署名だけを行う → 公開。鍵に触れる人と環境を、1 か所に絞れる</desc>
+<desc>これまで：Windows でビルド → その場で作成と署名 → Mac でビルド → その場で作成と署名 → 公開。鍵が複数の環境にあり、確かめる場所も漏れる危険も増える Kompou を使うと：各 OS でビルド → 1 か所に集めて作成 → 署名だけを行う → 公開。鍵に触れる人と環境を、1 か所に絞れる</desc>
 <rect width="1000" height="467" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">署名の鍵の、これまでとこれから</text>
 <path d="M343.6 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
@@ -26,7 +26,7 @@
 <path d="M166 218.3 l9 9 M175 218.3 l-9 9" fill="none" stroke="#a8433f" stroke-width="2" />
 <text x="192" y="226.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#a8433f">鍵が複数の環境にあり、確かめる場所も漏れる危険も増える</text>
 <rect x="28" y="265.2" width="944" height="181.2" fill="#14398f"/>
-<text x="97" y="350" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">kompou</text>
+<text x="97" y="350" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Kompou</text>
 <text x="97" y="373.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">を使うと</text>
 <circle cx="253.5" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="238.4" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 15 8 24l9 9M31 15l9 9-9 9M27 11l-6 26"/></g></svg>
 <text x="253.5" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">各 OS でビルド</text>

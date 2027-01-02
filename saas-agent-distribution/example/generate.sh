@@ -8,7 +8,7 @@ LIST=${1:-customers/customers.json}
 JOBS=${2:-4}
 export KOMPOU=${KOMPOU:-kompou} AGENT_VERSION=${AGENT_VERSION:-1.0.0}
 
-# ID はフォルダ名とファイル名になるので、使える文字を限る。値が欠けた顧客があれば、何も作らずに止める
+# ID はフォルダー名とファイル名になるので、使える文字を限る。値が欠けた顧客があれば、何も作らずに止める
 jq -e 'length > 0
   and all(.[]; (.id | test("^[a-z0-9][a-z0-9-]*$")) and (.tenantId | length > 0) and (.endpoint | startswith("https://")))
   and (map(.id) | length == (unique | length))' "$LIST" >/dev/null || {

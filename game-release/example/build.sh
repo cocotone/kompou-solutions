@@ -10,7 +10,7 @@ export APP_VERSION=1.0.0
 LOVE_CACHE=${LOVE_CACHE_DIR:-$ROOT/.tools/love}
 
 # ---- Ebitengine と、その上で動く tetra3d：exe 1 つにまとまる ----
-# go_game <フォルダ> <ゲームの名前>
+# go_game <フォルダー> <ゲームの名前>
 go_game() {
   local a f=$1 name=$2 app=$1/dist/mac/$2.app
   rm -rf $f/dist $f/build; mkdir -p $f/build $f/dist/windows $app/Contents/{MacOS,Resources}

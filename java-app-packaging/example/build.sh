@@ -2,7 +2,7 @@
 # Java アプリに専用の実行環境を付けて、jpackage を使わずに MSI / pkg / dmg にする。
 #
 #   JAVA_HOME      このマシンの JDK（jlink を含む）
-#   WINDOWS_JMODS  Windows 用 JDK の jmods フォルダ。JAVA_HOME と同じ版のもの
+#   WINDOWS_JMODS  Windows 用 JDK の jmods フォルダー。JAVA_HOME と同じ版のもの
 . "$(dirname "$0")/../../scripts/lib.sh"
 begin java-app-packaging
 [ -n "${JAVA_HOME:-}" ] || JAVA_HOME=$ROOT/.tools/jdk-mac/Contents/Home

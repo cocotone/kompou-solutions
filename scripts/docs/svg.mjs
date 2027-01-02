@@ -1,4 +1,4 @@
-// 図の部品。色と形は kompou の公式サイト（kompou-site の cocotone.css）に合わせる：
+// 図の部品。色と形は Kompou の公式サイト（kompou-site の cocotone.css）に合わせる：
 // 角丸なし、細い罫線、白い円に線画のアイコン、ブルーの階調。
 // HTML に埋め込んでもページに影響しないよう、<style> は使わず属性で書く。
 
@@ -185,8 +185,8 @@ export function who(title, { cols, edges }) {
   return doc(title, cols.map((c) => `${c.org}：${c.roles.map((q) => `${q[1]}は「${q[3]}」`).join('、')}`).join('。'), bottom + 34, out);
 }
 
-// 比較：これまでの流れと、kompou を使った流れ
-export function compare(title, { before, after, labels = ['これまで', 'kompou を使うと'] }) {
+// 比較：これまでの流れと、Kompou を使った流れ
+export function compare(title, { before, after, labels = ['これまで', 'Kompou を使うと'] }) {
   const out = [head(title)]; let y = TOP;
   const lane = (data, label, dark) => {
     const lw = 138, x0 = M + lw, n = data.steps.length, gap = 30, sw = (W - M - 16 - x0 - gap * (n - 1)) / n;

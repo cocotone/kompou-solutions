@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 489" width="1000" height="489" role="img" aria-label="リリースの、これまでとこれから">
 <title>リリースの、これまでとこれから</title>
-<desc>これまで：タグを打つ → Linux でビルド → Windows で MSI を作る → macOS で pkg を作る → 公開。インストーラを作るためだけに、OS ごとの環境を動かしている kompou を使うと：タグを打つ → Linux でビルド → 同じ Linux で MSI と pkg → 公開。1 つのジョブで、両 OS のインストーラがそろう</desc>
+<desc>これまで：タグを打つ → Linux でビルド → Windows で MSI を作る → macOS で pkg を作る → 公開。インストーラーを作るためだけに、OS ごとの環境を動かしている Kompou を使うと：タグを打つ → Linux でビルド → 同じ Linux で MSI と pkg → 公開。1 つのジョブで、両 OS のインストーラーがそろう</desc>
 <rect width="1000" height="489" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">リリースの、これまでとこれから</text>
 <path d="M343.6 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
@@ -25,9 +25,9 @@
 <path d="M761 112 L847 112" fill="none" stroke="#5f84e6" stroke-width="1.6" /><polygon points="853,112 845.8,108.5 845.8,115.5" fill="#5f84e6"/>
 <path d="M166 224 H956" fill="none" stroke="#d5dcec" stroke-width="1" />
 <path d="M166 240 l9 9 M175 240 l-9 9" fill="none" stroke="#a8433f" stroke-width="2" />
-<text x="192" y="248.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#a8433f">インストーラを作るためだけに、OS ごとの環境を動かしている</text>
+<text x="192" y="248.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#a8433f">インストーラーを作るためだけに、OS ごとの環境を動かしている</text>
 <rect x="28" y="286.9" width="944" height="181.2" fill="#14398f"/>
-<text x="97" y="371.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">kompou</text>
+<text x="97" y="371.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Kompou</text>
 <text x="97" y="395" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">を使うと</text>
 <circle cx="253.5" cy="332.9" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="238.4" y="317.8" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 15 8 24l9 9M31 15l9 9-9 9M27 11l-6 26"/></g></svg>
 <text x="253.5" y="382" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">タグを打つ</text>
@@ -43,5 +43,5 @@
 <path d="M699.5 332.9 L826.5 332.9" fill="none" stroke="#9db5f2" stroke-width="1.6" /><polygon points="832.5,332.9 825.3,329.4 825.3,336.4" fill="#9db5f2"/>
 <path d="M166 423.2 H956" fill="none" stroke="#4a66ad" stroke-width="1" />
 <path d="M166 444.2 l4 4.5 l7.5 -9" fill="none" stroke="#9db5f2" stroke-width="2" />
-<text x="192" y="447.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">1 つのジョブで、両 OS のインストーラがそろう</text>
+<text x="192" y="447.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">1 つのジョブで、両 OS のインストーラーがそろう</text>
 </svg>

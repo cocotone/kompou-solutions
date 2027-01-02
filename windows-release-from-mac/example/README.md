@@ -3,16 +3,16 @@
 ## このサンプルで確かめられること
 
 - Mac で `cargo-xwin` を使い、`x86_64-pc-windows-msvc` 向けにビルドできること
-- そのバイナリを、Mac 上の kompou で MSI にできること
+- そのバイナリを、Mac 上の Kompou で MSI にできること
 - 前の版からアップグレードできる組み合わせかを、MSI を作るときに検査できること
-- インストーラの画面を、インストールせずに画像（SVG）で確かめられること
+- インストーラーの画面を、インストールせずに画像（SVG）で確かめられること
 
 ![図：サンプルの中で起きること](./images/build.svg)
 
 ## 必要なもの
 
 - macOS または Linux（実行して確かめたのは macOS だけ）
-- kompou、`jq`（[共通の準備](../../docs/setup.md)）
+- Kompou、`jq`（[共通の準備](../../docs/setup.md)）
 - Rust と `cargo-xwin`
 
 ```sh
@@ -31,10 +31,10 @@ cargo install cargo-xwin --locked
 `build.sh` が行うことは、次の 3 つです。
 
 1. `cargo xwin build` で `greet.exe` を作る
-2. kompou で `out/greet-1.0.0-x64.msi` を作る
+2. Kompou で `out/greet-1.0.0-x64.msi` を作る
 3. 版番号を 1.1.0 にした MSI を、`--baseline` で 1.0.0 と比べながら作る
 
-インストーラの中身は [installer.ts](./installer.ts) に書いてあります。`greet.exe` を `C:\Program Files\Greet CLI` に置き、そのフォルダを PATH に追加します。
+インストーラーの中身は [installer.ts](./installer.ts) に書いてあります。`greet.exe` を `C:\Program Files\Greet CLI` に置き、そのフォルダーを PATH に追加します。
 
 ![図：前の版から更新できるかを、作るときに確かめる](./images/upgrade-check.svg)
 
@@ -44,7 +44,7 @@ cargo install cargo-xwin --locked
 
 - `out/greet-1.0.0-x64.msi` に、`C:\Program Files\Greet CLI\greet.exe` が入っている
 - `out/greet-1.1.0-x64.msi` が、1.0.0 からのアップグレードの検査に合格する
-- `out/preview/` の SVG を開くと、ライセンス表示やフォルダ選択の画面が見られる
+- `out/preview/` の SVG を開くと、ライセンス表示やフォルダー選択の画面が見られる
 
 **未検証：** Windows の実機での動作と ICE 検証。管理者のコマンドプロンプトで、次の順に確かめます。
 

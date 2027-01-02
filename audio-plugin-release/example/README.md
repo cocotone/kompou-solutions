@@ -2,8 +2,8 @@
 
 ## このサンプルで確かめられること
 
-- VST3、CLAP、Audio Unit のプラグインを、OS ごとに決まった場所へ入れるインストーラを作れること
-- kompou 付属の「プラクティス」（定番の入れ方の定義集）から、定義を作れること
+- VST3、CLAP、Audio Unit のプラグインを、OS ごとに決まった場所へ入れるインストーラーを作れること
+- Kompou 付属の「プラクティス」（定番の入れ方の定義集）から、定義を作れること
 
 プラグインは形だけのダミーで、音楽制作ソフト（DAW）では読み込めません。
 
@@ -14,7 +14,7 @@
 | 中身 | Windows | macOS |
 | --- | --- | --- |
 | VST3 | `C:\Program Files\Common Files\VST3` | `/Library/Audio/Plug-Ins/VST3` |
-| CLAP | `C:\Program Files\Common Files\CLAP` | （このサンプルには含まない） |
+| CLAP | `C:\Program Files\Common Files\CLAP` | `/Library/Audio/Plug-Ins/CLAP`（定義集は対応。このサンプルには含まない） |
 | Audio Unit | （macOS だけの形式） | `/Library/Audio/Plug-Ins/Components` |
 | プリセット | `C:\ProgramData\VST3 Presets\...` | `/Library/Audio/Presets/...` |
 
@@ -23,7 +23,7 @@
 ## 必要なもの
 
 - macOS、Linux、Windows（Git Bash）のどれか（実行して確かめたのは macOS だけ）
-- kompou、`jq`（[共通の準備](../../docs/setup.md)）
+- Kompou、`jq`（[共通の準備](../../docs/setup.md)）
 
 ## 手順
 
@@ -35,6 +35,17 @@
 2. Windows 用の定義から MSI を、macOS 用の定義から pkg / dmg を作る
 
 自分のプラグインを使うときは、ダミーと同じ場所に置き、`build.sh` の「ダミーのプラグインを用意」の行を外します。定義の会社名、製品名、`upgradeCode`（`kompou guid` で新しく作る）も変えてください。
+
+自分のプラグイン用の定義を、一から作ることもできます。`upgradeCode` も新しく作られます。
+
+```sh
+kompou init my-plugin/windows --practice audio-plugin --lang ja \
+  --set "vendor=会社名" --set "plugin=製品名" --set formats=vst3,clap
+kompou init my-plugin/macos --practice audio-plugin-macos --lang ja \
+  --set "vendor=会社名" --set "plugin=製品名" --set identifier=com.example.product --set formats=vst3,au,clap
+```
+
+選べる形式は、Windows が VST3、CLAP、AAX、LV2、macOS はそれに Audio Unit を加えた 5 つです。サンプルの 2 つの定義も同じ方法で作り、プリセットの場所を書き足しました。
 
 ## 確認方法
 

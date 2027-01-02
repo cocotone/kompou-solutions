@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 369" width="1000" height="369" role="img" aria-label="人が決めること、AI に任せること">
 <title>人が決めること、AI に任せること</title>
-<desc>人が決める：会社名と識別子、署名をするか、配ってよい中身か。AI に任せる：番号の作成と記録、作成の実行、入る場所の報告。kompou が行う：MSI / pkg / dmg の作成、書き間違いの指摘。</desc>
+<desc>人が決める：会社名と識別子、署名をするか、配ってよい中身か。AI に任せる：番号の作成と記録、作成の実行、入る場所の報告。Kompou が行う：MSI / pkg / dmg の作成、書き間違いの指摘。</desc>
 <rect width="1000" height="369" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">人が決めること、AI に任せること</text>
 <path d="M357.6 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
@@ -32,7 +32,7 @@
 <text x="380.7" y="316.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">未検証の点も伝える</text>
 <rect x="673.3" y="66" width="298.7" height="282.6" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
 <circle cx="713.3" cy="104" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="700" y="90.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="6"/><path d="M24 8v7M24 33v7M8 24h7M33 24h7M13 13l5 5M30 30l5 5M35 13l-5 5M18 30l-5 5"/></g></svg>
-<text x="745.3" y="99.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="16" font-weight="700" fill="#14398f">kompou が行う</text>
+<text x="745.3" y="99.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="16" font-weight="700" fill="#14398f">Kompou が行う</text>
 <text x="745.3" y="122.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">毎回、同じ結果になること</text>
 <rect x="689.3" y="138" width="266.7" height="59.5" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
 <text x="703.3" y="162.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#14398f">MSI / pkg / dmg の作成</text>

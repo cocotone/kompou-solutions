@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Rust か Go のツールのフォルダを渡すと、ビルドして MSI / pkg / dmg を作る。
-# 企画書の「cargo kompou」が提供する体験を、いまの kompou で試すための試作。
+# Rust か Go のツールのフォルダーを渡すと、ビルドして MSI / pkg / dmg を作る。
+# 企画書の「cargo kompou」が提供する体験を、いまの Kompou で試すための試作。
 #
-#   ./to-installer.sh <プロジェクトのフォルダ> <出力フォルダ> [msi pkg dmg]
+#   ./to-installer.sh <プロジェクトのフォルダー> <出力フォルダー> [msi pkg dmg]
 #
 # 名前やバージョンは、Rust は Cargo.toml、Go は kompou.json から読む。
 set -euo pipefail

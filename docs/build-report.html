@@ -4,15 +4,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ビルド検証の記録 | kompou solutions</title>
-<meta name="description" content="kompou のサンプルで、何を確かめ、何が未検証かの記録です。">
+<title>ビルド検証の記録 | Kompou solutions</title>
+<meta name="description" content="Kompou のサンプルで、何を確かめ、何が未検証かの記録です。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=Noto+Sans+JP:wght@500;700;900&amp;family=Orbitron:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 /* 生成する HTML のスタイル。
-   色、書体、余白、部品の形は、kompou の公式サイト（kompou-site の cocotone.css と「導入資料」）に合わせている。
-   角丸は使わず、細い罫線と柔らかい影でまとめる。色は kompou の青。ティールは COCOTONE のロゴだけに使う */
+   色、書体、余白、部品の形は、Kompou の公式サイト（kompou-site の cocotone.css と「導入資料」）に合わせている。
+   角丸は使わず、細い罫線と柔らかい影でまとめる。色は Kompou の青。ティールは COCOTONE のロゴだけに使う */
 :root{
   --bg:#ffffff; --band:#f3f5fb; --card:#ffffff; --gray:#eceff8;
   --blue:#1a47b8; --blue-deep:#14398f; --blue-mid:#3361d8; --blue-soft:#5f84e6; --blue-pale:#c9d6f7; --blue-wash:#e8eefd;
@@ -292,7 +292,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
     <filter id="l-ground" x="-20%" y="-20%" width="140%" height="160%">
     <feDropShadow dx="0" dy="0.75" stdDeviation="0.75" flood-color="#000" flood-opacity="0.22"/>
     </filter>
-  </defs><symbol id="cctn-logo" viewBox="0 0 182 26" fill="currentColor"><g transform="translate(0.252 0.24)"><g transform="translate(0 0)"><path d="M106.34,14.071a2.879,2.879,0,0,1-3.031,2.821H99.73a2.877,2.877,0,0,1-3.03-2.821V9.76a2.878,2.878,0,0,1,3.03-2.821h3.578A2.879,2.879,0,0,1,106.34,9.76Zm-3.031-9.885H99.73c-3.948,0-6.542,2.3-6.542,5.128v5.2c0,2.827,2.594,5.128,6.542,5.128h3.578c3.948,0,6.542-2.3,6.542-5.128v-5.2c0-2.827-2.594-5.128-6.542-5.128" transform="translate(32.925 1.365)" /><path d="M79.174,14.071a2.879,2.879,0,0,1-3.031,2.821H72.564a2.877,2.877,0,0,1-3.03-2.821V9.76a2.878,2.878,0,0,1,3.03-2.821h3.578A2.879,2.879,0,0,1,79.174,9.76ZM76.142,4.186H72.564c-3.948,0-6.542,2.3-6.542,5.128v5.2c0,2.827,2.594,5.128,6.542,5.128h3.578c3.948,0,6.542-2.3,6.542-5.128v-5.2c0-2.827-2.594-5.128-6.542-5.128" transform="translate(23.327 1.365)" /><path d="M129.5,7.012h8.809V4.259H129.5c-3.948,0-6.542,2.3-6.542,5.13v5.006c0,2.829,2.594,5.13,6.542,5.13h8.809V16.771H129.5a2.879,2.879,0,0,1-3.031-2.821v-.683h11.783V10.515H126.466V9.833A2.879,2.879,0,0,1,129.5,7.012" transform="translate(43.442 1.389)" /><path d="M53.238,9.388V14.4c0,2.827,2.594,5.128,6.542,5.128h7.886V16.646H59.907a2.879,2.879,0,0,1-3.03-2.821V9.959a2.879,2.879,0,0,1,3.03-2.821h7.759V4.26H59.78c-3.948,0-6.542,2.3-6.542,5.128" transform="translate(18.81 1.389)" /><path d="M51.861,14.071a2.879,2.879,0,0,1-3.031,2.821H45.252a2.878,2.878,0,0,1-3.031-2.821V9.76a2.879,2.879,0,0,1,3.031-2.821h3.577A2.879,2.879,0,0,1,51.861,9.76ZM48.829,4.186H45.252c-3.949,0-6.543,2.3-6.543,5.128v5.2c0,2.827,2.594,5.128,6.543,5.128h3.577c3.948,0,6.542-2.3,6.542-5.128v-5.2c0-2.827-2.594-5.128-6.542-5.128" transform="translate(13.677 1.365)" /><path d="M25.925,9.388V14.4c0,2.827,2.594,5.128,6.542,5.128h7.886V16.646H32.594a2.879,2.879,0,0,1-3.03-2.821V9.959a2.879,2.879,0,0,1,3.03-2.821h7.759V4.26H32.467c-3.948,0-6.542,2.3-6.542,5.128" transform="translate(9.16 1.389)" /><path d="M121.5,16.491c0,.158-.322.217-.411.077L114.715,5.89a3.754,3.754,0,0,0-3.207-1.678c-2.738,0-3.6,1.04-3.6,2.985V19.476h3.512V7.323c0-.159.321-.219.41-.077l6.378,10.676a3.752,3.752,0,0,0,3.209,1.679c2.736,0,3.6-1.04,3.6-2.985V4.337H121.5Z" transform="translate(38.125 1.374)" /><path d="M79.627,7.19h6.384V19.444H89.65V7.19h6.385V4.312H79.627Z" transform="translate(28.134 1.406)" /><path d="M11.637,5.913A7.771,7.771,0,0,1,13.882.453H5.572A5.252,5.252,0,0,0,0,5.913a5.252,5.252,0,0,0,5.572,5.46h8.311a7.771,7.771,0,0,1-2.245-5.46" transform="translate(0 0.147)" /><path d="M16.875,8.861a2.8,2.8,0,1,1,2.86-2.8,2.831,2.831,0,0,1-2.86,2.8m0-8.861A6.123,6.123,0,0,0,10.69,6.061a6.186,6.186,0,0,0,12.369,0A6.123,6.123,0,0,0,16.875,0" transform="translate(3.777 0)" /><path d="M11.914,16.2a7.771,7.771,0,0,1-2.245,5.46H17.98a5.253,5.253,0,0,0,5.572-5.46,5.253,5.253,0,0,0-5.572-5.46H9.669a7.771,7.771,0,0,1,2.245,5.46" transform="translate(3.416 3.502)" /><path d="M6.281,13.543a2.8,2.8,0,1,1-2.86,2.8,2.831,2.831,0,0,1,2.86-2.8m0,8.861a6.061,6.061,0,1,0,0-12.12,6.061,6.061,0,1,0,0,12.12" transform="translate(0.034 3.354)" /></g></g></symbol><symbol id="kompou-logo" viewBox="0 0 635 171"><g transform="translate(-14.04 -27.26) scale(4.40833)">
+  </defs><symbol id="cctn-logo" viewBox="0 0 182 26" fill="currentColor"><g transform="translate(0.252 0.24)"><g transform="translate(0 0)"><path d="M106.34,14.071a2.879,2.879,0,0,1-3.031,2.821H99.73a2.877,2.877,0,0,1-3.03-2.821V9.76a2.878,2.878,0,0,1,3.03-2.821h3.578A2.879,2.879,0,0,1,106.34,9.76Zm-3.031-9.885H99.73c-3.948,0-6.542,2.3-6.542,5.128v5.2c0,2.827,2.594,5.128,6.542,5.128h3.578c3.948,0,6.542-2.3,6.542-5.128v-5.2c0-2.827-2.594-5.128-6.542-5.128" transform="translate(32.925 1.365)" /><path d="M79.174,14.071a2.879,2.879,0,0,1-3.031,2.821H72.564a2.877,2.877,0,0,1-3.03-2.821V9.76a2.878,2.878,0,0,1,3.03-2.821h3.578A2.879,2.879,0,0,1,79.174,9.76ZM76.142,4.186H72.564c-3.948,0-6.542,2.3-6.542,5.128v5.2c0,2.827,2.594,5.128,6.542,5.128h3.578c3.948,0,6.542-2.3,6.542-5.128v-5.2c0-2.827-2.594-5.128-6.542-5.128" transform="translate(23.327 1.365)" /><path d="M129.5,7.012h8.809V4.259H129.5c-3.948,0-6.542,2.3-6.542,5.13v5.006c0,2.829,2.594,5.13,6.542,5.13h8.809V16.771H129.5a2.879,2.879,0,0,1-3.031-2.821v-.683h11.783V10.515H126.466V9.833A2.879,2.879,0,0,1,129.5,7.012" transform="translate(43.442 1.389)" /><path d="M53.238,9.388V14.4c0,2.827,2.594,5.128,6.542,5.128h7.886V16.646H59.907a2.879,2.879,0,0,1-3.03-2.821V9.959a2.879,2.879,0,0,1,3.03-2.821h7.759V4.26H59.78c-3.948,0-6.542,2.3-6.542,5.128" transform="translate(18.81 1.389)" /><path d="M51.861,14.071a2.879,2.879,0,0,1-3.031,2.821H45.252a2.878,2.878,0,0,1-3.031-2.821V9.76a2.879,2.879,0,0,1,3.031-2.821h3.577A2.879,2.879,0,0,1,51.861,9.76ZM48.829,4.186H45.252c-3.949,0-6.543,2.3-6.543,5.128v5.2c0,2.827,2.594,5.128,6.543,5.128h3.577c3.948,0,6.542-2.3,6.542-5.128v-5.2c0-2.827-2.594-5.128-6.542-5.128" transform="translate(13.677 1.365)" /><path d="M25.925,9.388V14.4c0,2.827,2.594,5.128,6.542,5.128h7.886V16.646H32.594a2.879,2.879,0,0,1-3.03-2.821V9.959a2.879,2.879,0,0,1,3.03-2.821h7.759V4.26H32.467c-3.948,0-6.542,2.3-6.542,5.128" transform="translate(9.16 1.389)" /><path d="M121.5,16.491c0,.158-.322.217-.411.077L114.715,5.89a3.754,3.754,0,0,0-3.207-1.678c-2.738,0-3.6,1.04-3.6,2.985V19.476h3.512V7.323c0-.159.321-.219.41-.077l6.378,10.676a3.752,3.752,0,0,0,3.209,1.679c2.736,0,3.6-1.04,3.6-2.985V4.337H121.5Z" transform="translate(38.125 1.374)" /><path d="M79.627,7.19h6.384V19.444H89.65V7.19h6.385V4.312H79.627Z" transform="translate(28.134 1.406)" /><path d="M11.637,5.913A7.771,7.771,0,0,1,13.882.453H5.572A5.252,5.252,0,0,0,0,5.913a5.252,5.252,0,0,0,5.572,5.46h8.311a7.771,7.771,0,0,1-2.245-5.46" transform="translate(0 0.147)" /><path d="M16.875,8.861a2.8,2.8,0,1,1,2.86-2.8,2.831,2.831,0,0,1-2.86,2.8m0-8.861A6.123,6.123,0,0,0,10.69,6.061a6.186,6.186,0,0,0,12.369,0A6.123,6.123,0,0,0,16.875,0" transform="translate(3.777 0)" /><path d="M11.914,16.2a7.771,7.771,0,0,1-2.245,5.46H17.98a5.253,5.253,0,0,0,5.572-5.46,5.253,5.253,0,0,0-5.572-5.46H9.669a7.771,7.771,0,0,1,2.245,5.46" transform="translate(3.416 3.502)" /><path d="M6.281,13.543a2.8,2.8,0,1,1-2.86,2.8,2.831,2.831,0,0,1,2.86-2.8m0,8.861a6.061,6.061,0,1,0,0-12.12,6.061,6.061,0,1,0,0,12.12" transform="translate(0.034 3.354)" /></g></g></symbol><symbol id="kompou-logo" viewBox="0 0 635 173"><g transform="translate(-14.04 -27.26) scale(4.40833)">
   <g filter="url(#l-ground)">
   <rect x="6" y="15" width="36" height="27" rx="2" fill="url(#l-body)"/>
   <path d="M21,15 H27 V23.5 L21,25 Z" fill="url(#l-tape)"/>
@@ -306,7 +306,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
   </g>
   </g>
   <g transform="translate(199.52 6.28) scale(1)"><g fill="#1B1B1B"><path transform="translate(-7.02 100) scale(0.056818 -0.056818)" d="M312.1 349.3V682.2Q363.4 742.7 414.9 802.2Q466.3 861.8 517.9 921.5Q569.5 981.2 621.4 1041.1L1017.3 1490H1342.8L711.4 780H692ZM123.5 0V1490H388.5V1042.6V686V558.7V0ZM1045.2 0 565.8 705.2 726.2 908.4 1352.8 0Z"/><path transform="translate(133.89 100) scale(0.056818 -0.056818)" d="M111.6 0V1056H356.1V825.6H337.2Q366.1 909.8 416.8 965.7Q467.4 1021.6 533.9 1049.5Q600.3 1077.4 673.8 1077.4Q795.6 1077.4 883.9 1007.5Q972.2 937.5 991.8 825.6H959.3Q980.1 901 1030.6 957.6Q1081 1014.2 1153.9 1045.8Q1226.9 1077.4 1313.9 1077.4Q1413.9 1077.4 1494.1 1034Q1574.3 990.6 1620.9 905.9Q1667.6 821.3 1667.6 697V0H1414.8V661Q1414.8 765.3 1357.4 814.2Q1300 863.1 1219.3 863.1Q1155.7 863.1 1109.4 835.8Q1063.1 808.4 1037.8 760.1Q1012.4 711.8 1012.4 648.2V0H766.8V672.6Q766.8 759.3 713 811.2Q659.2 863.1 575.1 863.1Q518.5 863.1 470.4 836.4Q422.4 809.8 393.4 757.9Q364.4 706 364.4 630.3V0Z"/><path transform="translate(234.17 100) scale(0.056818 -0.056818)" d="M111.6 -418V1056H360.4V908.6H363.5Q396.4 965.1 445 1002.5Q493.6 1039.9 554.5 1058.7Q615.4 1077.4 683.4 1077.4Q819.6 1077.4 922.1 1008.1Q1024.6 938.7 1081.9 815Q1139.3 691.4 1139.3 528.7Q1139.3 364.6 1082.5 240.7Q1025.6 116.8 923 47.7Q820.4 -21.4 682 -21.4Q613.3 -21.4 554.1 -1.4Q494.9 18.6 447.5 58.6Q400.1 98.6 367.1 158.6H364.4V-418ZM622.5 189.5Q701.2 189.5 759.7 228.9Q818.2 268.4 851 344.1Q883.8 419.9 883.8 528.7Q883.8 638.2 851 713.6Q818.2 789 759.7 828.4Q701.2 867.8 622.5 867.8Q540.4 867.8 479 825.9Q417.6 783.9 384 707.8Q350.4 631.8 350.4 528.7Q350.4 426.3 384 349.9Q417.6 273.5 479 231.5Q540.4 189.5 622.5 189.5Z"/><path transform="translate(367.19 100) scale(0.056818 -0.056818)" d="M488.1 -21.4Q378.1 -21.4 292.9 26.5Q207.6 74.4 159.6 167.8Q111.6 261.1 111.6 396.4V1056H364.4V436.5Q364.4 320.4 420.5 260.2Q476.6 200.1 577.3 200.1Q643.5 200.1 695.7 227.1Q747.9 254.2 778 311.6Q808.2 369.1 808.2 458.9V1056H1061V0H812.5V268.6H862Q811 128 718.5 53.3Q626 -21.4 488.1 -21.4Z"/></g><g fill="#1A47B8"><path transform="translate(68.38 100) scale(0.056818 -0.056818)" d="M583.6 -24Q428.6 -24 311.1 45.4Q193.6 114.8 128.1 238.8Q62.6 362.8 62.6 526.7Q62.6 691.2 128.1 815.7Q193.6 940.2 311.1 1010.1Q428.6 1080 583.6 1080Q739.6 1080 856.6 1010.1Q973.6 940.2 1039.1 815.7Q1104.6 691.2 1104.6 526.7Q1104.6 362.8 1039.1 238.8Q973.6 114.8 856.6 45.4Q739.6 -24 583.6 -24ZM583.6 186.9Q664.9 186.9 724.4 228Q783.8 269 816.4 345.6Q849 422.1 849 526.7Q849 633 816.4 709.3Q783.8 785.7 724.4 827.4Q664.9 869.1 583.6 869.1Q503.3 869.1 443.3 827.7Q383.4 786.3 350.8 709.6Q318.2 633 318.2 526.7Q318.2 421.5 350.8 345.3Q383.4 269 443 228Q502.7 186.9 583.6 186.9Z"/><path transform="translate(301.67 100) scale(0.056818 -0.056818)" d="M583.6 -24Q428.6 -24 311.1 45.4Q193.6 114.8 128.1 238.8Q62.6 362.8 62.6 526.7Q62.6 691.2 128.1 815.7Q193.6 940.2 311.1 1010.1Q428.6 1080 583.6 1080Q739.6 1080 856.6 1010.1Q973.6 940.2 1039.1 815.7Q1104.6 691.2 1104.6 526.7Q1104.6 362.8 1039.1 238.8Q973.6 114.8 856.6 45.4Q739.6 -24 583.6 -24ZM583.6 186.9Q664.9 186.9 724.4 228Q783.8 269 816.4 345.6Q849 422.1 849 526.7Q849 633 816.4 709.3Q783.8 785.7 724.4 827.4Q664.9 869.1 583.6 869.1Q503.3 869.1 443.3 827.7Q383.4 786.3 350.8 709.6Q318.2 633 318.2 526.7Q318.2 421.5 350.8 345.3Q383.4 269 443 228Q502.7 186.9 583.6 186.9Z"/></g></g>
-  <text x="200.52" y="157.89" fill="#5C5C5C" font-family="'Segoe UI Variable Text', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18">Windows Installer packages from TypeScript</text></symbol><symbol id="kompou-box" viewBox="3 6 42 39">
+  <text x="200.52" y="157.89" fill="#5C5C5C" font-family="'Segoe UI Variable Text', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27.6">Installer as Code</text></symbol><symbol id="kompou-box" viewBox="3 6 42 39">
   <g filter="url(#l-ground)">
   <rect x="6" y="15" width="36" height="27" rx="2" fill="url(#l-body)"/>
   <path d="M21,15 H27 V23.5 L21,25 Z" fill="url(#l-tape)"/>
@@ -321,7 +321,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
   </symbol></svg>
 <header class="top"><div class="wrap">
 <a class="logo" href="https://www.cocotone.jp/" aria-label="株式会社COCOTONE"><svg viewBox="0 0 182 26" aria-hidden="true"><use href="#cctn-logo"/></svg></a>
-<a class="prod" href="https://cocotone.github.io/kompou/" aria-label="kompou の公式サイト"><svg viewBox="0 0 635 171" aria-hidden="true"><use href="#kompou-logo"/></svg></a><span class="doclabel">検証の記録</span>
+<a class="prod" href="https://cocotone.github.io/kompou/" aria-label="Kompou の公式サイト"><svg viewBox="0 0 635 173" aria-hidden="true"><use href="#kompou-logo"/></svg></a><span class="doclabel">検証の記録</span>
 <nav aria-label="資料の切り替え"><a href="../README.html">一覧</a><a href="../docs/build-report.html" aria-current="page">検証の記録</a><a href="../docs/findings.html">調査結果</a><a href="../docs/proposals.html">提案</a><a href="../docs/setup.html">準備</a></nav>
 </div></header>
 <main>
@@ -347,7 +347,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </svg>
 </div>
 <aside class="record strip" aria-label="検証の記録"><div><div class="en">Build Record</div><div class="title">検証の記録</div></div>
-<dl><div><dt>サンプル</dt><dd>15 件</dd></div><div><dt>インストーラ</dt><dd>55 個中 55 個が成功<small>MSI 24、pkg 17、dmg 14</small></dd></div><div><dt>環境</dt><dd>Mac 1 台<small>kompou 1.4.3<br>2026-12-29</small></dd></div><div><dt>実機への導入</dt><dd class="yet">未検証<small>Windows と Mac で、これから確かめる</small></dd></div></dl><div class="seal"><b>作成<br>成功</b><small>BUILD OK</small></div></aside>
+<dl><div><dt>サンプル</dt><dd>15 件</dd></div><div><dt>インストーラー</dt><dd>55 個中 55 個が成功<small>MSI 24、pkg 17、dmg 14</small></dd></div><div><dt>環境</dt><dd>Mac 1 台<small>Kompou 1.4.3<br>2026-12-29</small></dd></div><div><dt>実機への導入</dt><dd class="yet">未検証<small>Windows と Mac で、これから確かめる</small></dd></div></dl><div class="seal"><b>作成<br>成功</b><small>BUILD OK</small></div></aside>
 <nav class="chips" aria-label="この資料の内容"><a href="#結論"><b>01</b>結論</a><a href="#環境"><b>02</b>環境</a><a href="#結果"><b>03</b>結果</a><a href="#追加で確かめたこと"><b>04</b>追加で確かめたこと</a><a href="#失敗の原因と切り分け"><b>05</b>失敗の原因と切り分け</a><a href="#未検証の項目"><b>06</b>未検証の項目</a><a href="#表を更新するには"><b>07</b>表を更新するには</a></nav>
 </div>
 </div>
@@ -355,7 +355,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>01</b>Summary</div><h2><span>結論</span></h2></div>
 <div class="body">
-<ul><li>15 件のサンプルは、この Mac ですべてビルドできました。失敗とスキップは 0 件です。</li><li>15 件とも、公開中の最新版 kompou 1.4.3 で測り直しました。</li><li>インストーラ 1 つの作成は、最も長いもので約 4 秒でした。多くは 1 秒かかっていません。</li><li>確かめたのは「作れること」と「中身が想定どおりであること」です。<strong>Windows と Mac の実機へのインストールは、1 件も行っていません。</strong></li></ul>
+<ul><li>15 件のサンプルは、この Mac ですべてビルドできました。失敗とスキップは 0 件です。</li><li>15 件とも、公開中の最新版 Kompou 1.4.3 で測り直しました。</li><li>インストーラー 1 つの作成は、最も長いもので約 4 秒でした。多くは 1 秒かかっていません。</li><li>確かめたのは「作れること」と「中身が想定どおりであること」です。<strong>Windows と Mac の実機へのインストールは、1 件も行っていません。</strong></li></ul>
 </div>
 </div>
 </section>
@@ -367,7 +367,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <thead><tr><th scope="col">項目</th><th scope="col">内容</th></tr></thead>
 <tbody>
 <tr><td>ホスト</td><td data-l="内容">macOS 27.3.1、Apple M4、メモリ 32 GB。バッテリーで駆動</td></tr>
-<tr><td>kompou</td><td data-l="内容">1.4.3（macOS universal 版。2026-12-27 公開）</td></tr>
+<tr><td>Kompou</td><td data-l="内容">1.4.3（macOS universal 版。2026-12-27 公開）</td></tr>
 <tr><td>Rust</td><td data-l="内容">1.101.0、cargo-xwin 0.25.0、tauri-cli 2.10.0</td></tr>
 <tr><td>そのほか</td><td data-l="内容">Go 1.27.5、JDK 25.0.5.1（Temurin）、Deno 2.9.10、Swift 6.4.4</td></tr>
 </tbody></table></div>
@@ -480,17 +480,18 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>04</b>More Checks</div><h2><span>追加で確かめたこと</span></h2></div>
 <div class="body">
-<p>特に書いていないものは、2026-12-29 に kompou 1.4.3 で確かめました。</p>
+<p>特に書いていないものは、2026-12-29 に Kompou 1.4.3 で確かめました。2027-01-02 に Kompou と公式サイトの更新を確かめ、公開版が 1.4.3 のままだったので、上の表は測り直していません。</p>
 <div class="tbl scroll" tabindex="0"><table>
 <thead><tr><th scope="col">内容</th><th scope="col">結果</th></tr></thead>
 <tbody>
 <tr><td>顧客 100 社分のエージェント（MSI と pkg、計 200 個）の一括生成</td><td data-l="結果">4 つ同時で 15.2 秒、1 つずつで 56.3 秒</td></tr>
-<tr><td>kompou とは別の道具（pymsi）で MSI を読む</td><td data-l="結果">サンプルの 23 個すべて読めた（あとで加えた StarTetra は含まない）</td></tr>
+<tr><td>Kompou とは別の道具（pymsi）で MSI を読む</td><td data-l="結果">サンプルの 23 個すべて読めた（あとで加えた StarTetra は含まない）</td></tr>
 <tr><td>同じ入力から 2 回作った pkg / dmg の比較（<code class="nb">SOURCE_DATE_EPOCH</code> を固定）</td><td data-l="結果">バイト単位で一致</td></tr>
-<tr><td>Apple シリコン版と Intel 版（Rosetta）の kompou で作った pkg の比較</td><td data-l="結果">バイト単位で一致</td></tr>
-<tr><td>WiX で作られた公開中の MSI（GitHub CLI）の変換と作り直し</td><td data-l="結果">成功。違いは、kompou の文書が動作に影響しないとしている種類だけ</td></tr>
-<tr><td>日本語の製品名</td><td data-l="結果">既定のままでは失敗し、<code class="nb">--culture ja-JP</code> を付けるか、エラーの案内どおりに文字コードと言語を指定すると成功</td></tr>
-<tr><td>kompou 1.2.0 で pkg を作る（2026-12-19 に確認）</td><td data-l="結果"><code class="nb">KOMPOU0005</code> で失敗。pkg / dmg に対応したのは 1.3.0 から</td></tr>
+<tr><td>Apple シリコン版と Intel 版（Rosetta）の Kompou で作った pkg の比較</td><td data-l="結果">バイト単位で一致</td></tr>
+<tr><td>WiX で作られた公開中の MSI（GitHub CLI）の変換と作り直し</td><td data-l="結果">成功。違いは、Kompou の文書が動作に影響しないとしている種類だけ</td></tr>
+<tr><td>日本語の製品名（2027-01-02 に確認）</td><td data-l="結果">MSI は、既定のままでは失敗し（<code class="nb">KOMPOU3001</code>）、<code class="nb">--culture ja-JP</code> を付けると成功。pkg / dmg は、既定のまま成功</td></tr>
+<tr><td><code class="nb">kompou init</code> が作るひな形（2027-01-02 に確認）</td><td data-l="結果">同じ定義から、MSI / pkg / dmg の 3 つとも成功</td></tr>
+<tr><td>Kompou 1.2.0 で pkg を作る（2026-12-19 に確認）</td><td data-l="結果"><code class="nb">KOMPOU0005</code> で失敗。pkg / dmg に対応したのは 1.3.0 から</td></tr>
 <tr><td>GitHub Actions のワークフロー 3 つの構文検査（actionlint）</td><td data-l="結果">指摘なし</td></tr>
 </tbody></table></div>
 <p>GUI ライブラリを、Mac から Windows 向けにビルドした結果です。Tauri と egui は今回の計測、Iced と GPUI は 2026-12-19 の結果です。</p>
@@ -512,8 +513,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <thead><tr><th scope="col">起きたこと</th><th scope="col">原因</th><th scope="col">対応</th></tr></thead>
 <tbody>
 <tr><td>GPUI のリリースビルドが止まる</td><td data-l="原因">GPUI 側の制約。シェーダーの変換に、Windows 専用の <code class="nb">fxc.exe</code> を使う</td><td data-l="対応">Windows で変換したファイルを渡す方法がある（未検証）</td></tr>
-<tr><td>Mac で <code class="nb">--validate</code> が失敗する（<code class="nb">KOMPOU5003</code>）</td><td data-l="原因">kompou 側の制約。ICE 検証は Windows の機能を使う</td><td data-l="対応">Windows で検証する。<a href="./proposals.html#10-macos--linux-でも-ice-に相当する検査をする">提案 10</a></td></tr>
-<tr><td>ファイアウォールのポート番号が <code class="nb">inspect</code> に出ない</td><td data-l="原因">kompou 側の制約</td><td data-l="対応">処理の名前で気づけるところまでを検査。<a href="./proposals.html#6-inspect-と-diff-で危険な設定の中身まで表示する">提案 6</a></td></tr>
+<tr><td>Mac で <code class="nb">--validate</code> が失敗する（<code class="nb">KOMPOU5003</code>）</td><td data-l="原因">Kompou 側の制約。ICE 検証は Windows の機能を使う</td><td data-l="対応">Windows で検証する。<a href="./proposals.html#10-macos--linux-でも-ice-に相当する検査をする">提案 10</a></td></tr>
+<tr><td>ファイアウォールのポート番号が <code class="nb">inspect</code> に出ない</td><td data-l="原因">Kompou 側の制約</td><td data-l="対応">処理の名前で気づけるところまでを検査。<a href="./proposals.html#6-inspect-と-diff-で危険な設定の中身まで表示する">提案 6</a></td></tr>
 <tr><td>Tauri の Windows 版がリンクで失敗</td><td data-l="原因">サンプル側の問題。<code class="nb">+crt-static</code> の指定が Tauri の設定とぶつかった</td><td data-l="対応">指定を外した</td></tr>
 <tr><td>egui の Windows 版が <code class="nb">File exists</code> で失敗</td><td data-l="原因">手順の問題。<code class="nb">cargo-xwin</code> を 2 つ同時に動かした</td><td data-l="対応">1 つずつ動かす。<code class="nb">build-all</code> は順番に実行する</td></tr>
 <tr><td>Java の Windows 用の実行環境が作れない</td><td data-l="原因">JDK の配布物に jmods が含まれていない</td><td data-l="対応">別に配布されている jmods を使う</td></tr>
@@ -529,9 +530,9 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="tbl scroll" tabindex="0"><table>
 <thead><tr><th scope="col">項目</th><th scope="col">必要なもの</th><th scope="col">手順</th></tr></thead>
 <tbody>
-<tr><td>Windows でのインストール、アップグレード、アンインストール、ICE 検証</td><td data-l="必要なもの">Windows の検証機か VM</td><td data-l="手順"><a href="./setup.html#実機での確認">実機での確認</a></td></tr>
-<tr><td>macOS での pkg のインストールとアンインストール</td><td data-l="必要なもの">検証用の Mac か VM</td><td data-l="手順">同上</td></tr>
-<tr><td>Windows、Linux 上での作成（特に「Windows で pkg を作る」）</td><td data-l="必要なもの">各 OS と、その OS 用の kompou 1.4.3</td><td data-l="手順">各 <code class="nb">example/README.md</code></td></tr>
+<tr><td>Windows でのインストール、アップグレード、アンインストール、ICE 検証</td><td data-l="必要なもの">Windows の検証機か VM。付属の <code class="nb">extras/sandbox-e2e</code> も使える</td><td data-l="手順"><a href="./setup.html#実機での確認">実機での確認</a></td></tr>
+<tr><td>macOS での pkg のインストールとアンインストール</td><td data-l="必要なもの">検証用の Mac か VM。付属の <code class="nb">extras/tart-e2e</code> も使える</td><td data-l="手順">同上</td></tr>
+<tr><td>Windows、Linux 上での作成（特に「Windows で pkg を作る」）</td><td data-l="必要なもの">各 OS と、その OS 用の Kompou 1.4.3</td><td data-l="手順">各 <code class="nb">example/README.md</code></td></tr>
 <tr><td>GitHub Actions での実行</td><td data-l="必要なもの">GitHub のリポジトリ</td><td data-l="手順"><a href="../ci-runner-consolidation/example/README.html">ci-runner-consolidation</a></td></tr>
 <tr><td>本物の証明書での署名と、Apple の公証</td><td data-l="必要なもの">コード署名証明書、Developer ID、jsign、rcodesign</td><td data-l="手順"><a href="../split-build-and-packaging/example/README.html">split-build-and-packaging</a></td></tr>
 <tr><td>Intune、Jamf Pro、Configuration Manager での配布</td><td data-l="必要なもの">各 MDM のテスト環境</td><td data-l="手順"><a href="../it-admin-mdm-packaging/example/README.html">it-admin-mdm-packaging</a></td></tr>

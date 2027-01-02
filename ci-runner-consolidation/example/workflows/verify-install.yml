@@ -1,4 +1,4 @@
-# 作ったインストーラを、実際の Windows と macOS で確かめる。
+# 作ったインストーラーを、実際の Windows と macOS で確かめる。
 # インストールの確認だけは対象の OS が要る。毎回ではなく、手動かリリース前に動かす。
 name: verify-install
 on:
@@ -34,7 +34,7 @@ jobs:
           name: installers
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
-      - name: Install kompou
+      - name: Install Kompou
         run: irm https://raw.githubusercontent.com/cocotone/kompou/main/install.ps1 | iex
       - name: ICE validation
         run: kompou validate "relay-$env:APP_VERSION.msi"

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# 既存の MSI を kompou の定義に変換し、作り直したものが元と同じかを比べる。
+# 既存の MSI を Kompou の定義に変換し、作り直したものが元と同じかを比べる。
 #
-#   ./migrate.sh <既存の.msi> <出力フォルダ>
+#   ./migrate.sh <既存の.msi> <出力フォルダー>
 set -euo pipefail
 KOMPOU=${KOMPOU:-kompou}
 msi=$1 out=$2

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 465" width="1000" height="465" role="img" aria-label="プラグインを作ってから使えるまで">
 <title>プラグインを作ってから使えるまで</title>
-<desc>1. 開発者：プラグインを作る（Windows と Mac で） 2. 開発者：1 か所に集める（署名もここで） 3. 作成用の PC 1 台：インストーラを作る（MSI、pkg、dmg） 4. 開発者：実際のソフトで確認（主要な制作ソフト） 5. 音楽を作る人：PC に入れる 6. 音楽を作る人：一覧に出てくる</desc>
+<desc>1. 開発者：プラグインを作る（Windows と Mac で） 2. 開発者：1 か所に集める（署名もここで） 3. 作成用の PC 1 台：インストーラーを作る（MSI、pkg、dmg） 4. 開発者：実際のソフトで確認（主要な制作ソフト） 5. 音楽を作る人：PC に入れる 6. 音楽を作る人：一覧に出てくる</desc>
 <rect width="1000" height="465" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">プラグインを作ってから使えるまで</text>
 <path d="M363.4 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
@@ -33,7 +33,7 @@
 <rect x="432" y="230" width="116" height="104.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
 <rect x="432" y="230" width="116" height="3" fill="#1a47b8"/>
 <text x="442" y="253.9" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">03</text>
-<text x="442" y="276" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">インストーラを</text>
+<text x="442" y="276" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">インストーラーを</text>
 <text x="442" y="296.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">作る</text>
 <text x="442" y="316.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">MSI、pkg、dmg</text>
 <rect x="570" y="88.9" width="116" height="104.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>

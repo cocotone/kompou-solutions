@@ -12,7 +12,7 @@
 ## 必要なもの
 
 - macOS、Windows（Git Bash）、Linux のどれか（実行して確かめたのは macOS だけ）
-- kompou、`jq`（[共通の準備](../../docs/setup.md)）
+- Kompou、`jq`（[共通の準備](../../docs/setup.md)）
 - Go（ダミーのアプリを作るときだけ）
 
 ## 手順

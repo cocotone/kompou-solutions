@@ -38,7 +38,7 @@ export const cases = {
       cols: [
         { org: '配る側（会社の IT 部門）', roles: [
           ['person', '情シス', 'VPN 設定、証明書、フォントを管理する', '直すのは 1 か所。両 OS に同じ版を配れる', 1],
-          ['code', '社内の開発チーム', '社内ツールを作る', 'インストーラの作り方を OS ごとに覚えなくてよい']] },
+          ['code', '社内の開発チーム', '社内ツールを作る', 'インストーラーの作り方を OS ごとに覚えなくてよい']] },
         { org: '受け取る側（社員）', roles: [
           ['win', 'Windows の社員', 'VPN や社内ツールを使う', '手順書を見ながら設定しなくてよい'],
           ['laptop', 'Mac の社員', 'VPN や社内ツールを使う', 'Windows の人と同じ設定が届く'],
@@ -52,7 +52,7 @@ export const cases = {
       steps: [[0, '設定を変える', 'payload/ のファイル'], [0, '版を上げる', '1.0.0 → 1.1.0'], [1, 'まとめて作る', 'MSI、pkg、dmg'], [2, '検証機で確かめる', '導入と削除'], [0, 'MDM などで配る', ''], [2, '新しい設定になる', '']] }],
     'certificate': ['nest', '証明書は、置くことと信頼させることを分ける', {
       cols: [
-        { icon: 'box', title: 'このインストーラが行うこと', note: 'ファイルを置く', items: [['VPN の設定', '決まったフォルダに置く'], ['証明書のファイル', '置くだけ。まだ信頼されない'], ['フォント、社内ツール', 'すぐに使える状態にする']] },
+        { icon: 'box', title: 'このインストーラーが行うこと', note: 'ファイルを置く', items: [['VPN の設定', '決まったフォルダーに置く'], ['証明書のファイル', '置くだけ。まだ信頼されない'], ['フォント、社内ツール', 'すぐに使える状態にする']] },
         { icon: 'shield', title: 'MDM などで行うこと', note: 'PC に信頼させる', kind: 'hi', items: [['Windows', 'グループポリシーか、MDM の証明書プロファイル', 'hi'], ['Mac', 'MDM の証明書プロファイル', 'hi']] },
       ], note: 'Mac では、スクリプトから無人で証明書を信頼させる方法を、Apple がサポートしていません。' }],
     'example/locations': ['grid', '同じ中身が、OS ごとの決まった場所に入る', {
@@ -81,7 +81,7 @@ export const cases = {
       lanes: [['look', '審査の担当者'], ['laptop', '手元の PC'], ['globe', '提供元']],
       steps: [[0, 'MSI を受け取る', '前の版も用意する'], [1, '報告書を作る', 'review.sh'], [0, '増えた点を見る', '自動起動、常駐など'], [2, '分からない点に答える', 'ポート番号など'], [0, '検証機で確かめる', 'ウイルス対策の確認も'], [0, '配るかを決める', '報告書を記録に残す']] }],
     'visibility': ['grid', '報告書で分かること、分からないこと', {
-      heads: ['調べるもの', 'いまの kompou で見えるか', '足りないときの確かめ方'], widths: [270, 360, 314],
+      heads: ['調べるもの', 'いまの Kompou で見えるか', '足りないときの確かめ方'], widths: [270, 360, 314],
       rows: [['file', '置かれるファイル', ['ok', '場所と大きさが分かる'], '-'], ['gear', '自動起動などの設定', ['ok', '登録される場所と名前が分かる'], '-'], ['clock', '常駐するサービス', ['ok', '名前と、動かすアカウントが分かる'], '-'], ['globe', 'ファイアウォール', ['part', '処理があることだけ分かる'], 'ポート番号を提供元に聞く'], ['clock', '定期的に動くタスク', ['part', '動かすプログラムの場所まで分かる'], '引数と時刻を提供元に聞く'], ['shield', '安全かどうか', ['no', '分からない'], 'ウイルス対策ソフトと検証機で確かめる']] }],
     'example/build': ['pipe', 'サンプルの中で起きること', {
       inputs: [['incoming-src/', '「届いた MSI」の代わりの元データ'], ['review.sh', '報告書を作るスクリプト']],
@@ -123,22 +123,22 @@ export const cases = {
       cols: [
         { org: 'ソフトウェアの提供会社', roles: [
           ['code', '開発チーム', 'タグを打ってリリースする', '直すワークフローが 1 つになる', 1],
-          ['ci', 'CI の管理者', '実行環境と費用を管理する', 'インストーラ作成のための Mac 環境を減らせる', 1],
+          ['ci', 'CI の管理者', '実行環境と費用を管理する', 'インストーラー作成のための Mac 環境を減らせる', 1],
           ['coin', '予算の責任者', 'CI の費用を見る', '高い単価の利用時間を減らせる']] },
         { org: '利用者', roles: [['win', 'Windows の利用者', 'アプリを使う', 'これまでどおり MSI で入れられる'], ['laptop', 'Mac の利用者', 'アプリを使う', 'これまでどおり pkg で入れられる']] },
       ], edges: ['リリースを\n公開する'] }],
     'before-after': ['compare', 'リリースの、これまでとこれから', {
-      before: { steps: [['code', 'タグを打つ', ''], ['ci', 'Linux でビルド', ''], ['win', 'Windows で MSI を作る', '1 分 $0.010', 1], ['laptop', 'macOS で pkg を作る', '1 分 $0.062', 1], ['globe', '公開', '']], result: 'インストーラを作るためだけに、OS ごとの環境を動かしている' },
-      after: { steps: [['code', 'タグを打つ', ''], ['ci', 'Linux でビルド', ''], ['box', '同じ Linux で MSI と pkg', '1 分 $0.006'], ['globe', '公開', '']], result: '1 つのジョブで、両 OS のインストーラがそろう' } }],
+      before: { steps: [['code', 'タグを打つ', ''], ['ci', 'Linux でビルド', ''], ['win', 'Windows で MSI を作る', '1 分 $0.010', 1], ['laptop', 'macOS で pkg を作る', '1 分 $0.062', 1], ['globe', '公開', '']], result: 'インストーラーを作るためだけに、OS ごとの環境を動かしている' },
+      after: { steps: [['code', 'タグを打つ', ''], ['ci', 'Linux でビルド', ''], ['box', '同じ Linux で MSI と pkg', '1 分 $0.006'], ['globe', '公開', '']], result: '1 つのジョブで、両 OS のインストーラーがそろう' } }],
     'workflow': ['swim', 'タグを打ってから公開するまで', {
       lanes: [['code', '開発者'], ['ci', 'Linux の CI 1 台'], ['win', '検証用の Windows / Mac']],
-      steps: [[0, 'タグを打つ', 'v1.0.0'], [1, 'プログラムを作る', '両 OS 用'], [1, 'インストーラを作る', 'MSI、pkg、dmg'], [2, '実機で確かめる', 'リリース前だけ動かす'], [0, '署名して公開する', '']] }],
+      steps: [[0, 'タグを打つ', 'v1.0.0'], [1, 'プログラムを作る', '両 OS 用'], [1, 'インストーラーを作る', 'MSI、pkg、dmg'], [2, '実機で確かめる', 'リリース前だけ動かす'], [0, '署名して公開する', '']] }],
     'cost': ['bars', '1 分あたりの料金（GitHub Actions の標準の環境）', {
       rows: [['ci', 'Linux', 0.006, '$0.006（基準）', 1], ['win', 'Windows', 0.010, '$0.010（約 1.7 倍）'], ['laptop', 'macOS', 0.062, '$0.062（約 10.3 倍）']],
-      note: '出典：GitHub「Actions runner pricing」（2026-12-19 に確認）。減らせるのは、インストーラを作るためだけの時間です。プログラムのビルドやテストに使っている時間は残ります。' }],
+      note: '出典：GitHub「Actions runner pricing」（2026-12-19 に確認）。減らせるのは、インストーラーを作るためだけの時間です。プログラムのビルドやテストに使っている時間は残ります。' }],
     'example/build': ['pipe', 'サンプルの中で起きること', {
       inputs: [['app/', 'コマンドのソース（Go）'], ['makefat.go', 'Intel 用と Apple シリコン用を 1 つにまとめる'], ['installer.ts', '両 OS 共通の定義']],
-      steps: [['Windows 用を作る', 'GOOS=windows go build'], ['Mac 用を 2 種類作り、1 つにまとめる', 'GOOS=darwin go build'], ['インストーラを作る', 'kompou build']],
+      steps: [['Windows 用を作る', 'GOOS=windows go build'], ['Mac 用を 2 種類作り、1 つにまとめる', 'GOOS=darwin go build'], ['インストーラーを作る', 'kompou build']],
       outputs: [['relay-1.0.0.msi', 'Windows 用'], ['relay-1.0.0.pkg', 'Mac 用'], ['relay-1.0.0.dmg', 'Mac 用のディスクイメージ']],
       checks: ['プログラムが、MSI と pkg の決めた場所に入っている', 'pkg から取り出したプログラムが起動する'] }],
   },
@@ -148,7 +148,7 @@ export const cases = {
       cols: [
         { org: 'ソフトウェアの提供会社', roles: [
           ['code', '各 OS の開発者', 'プログラムを作る', '署名の鍵を持たずに済む'],
-          ['box', 'リリースの担当者', 'インストーラを作る', '手順が 1 か所にまとまる', 1],
+          ['box', 'リリースの担当者', 'インストーラーを作る', '手順が 1 か所にまとまる', 1],
           ['key', '署名の責任者', '署名用の鍵を守る', '鍵の置き場所が 1 か所になる', 1]] },
         { org: '受け取る側', roles: [['shield', '顧客の情シス', '本物かを確かめて配る', '提供元を署名で確かめられる'], ['person', '利用者', 'アプリを使う', '偽物を入れる危険が減る']] },
       ], edges: ['署名済みの\nものを渡す'] }],
@@ -157,7 +157,7 @@ export const cases = {
       after: { steps: [['code', '各 OS でビルド', '鍵は不要'], ['box', '1 か所に集めて作成', '鍵は不要'], ['key', '署名だけを行う', '鍵はここだけ'], ['globe', '公開', '']], result: '鍵に触れる人と環境を、1 か所に絞れる' } }],
     'workflow': ['swim', '鍵を持つ作業だけを切り離す', {
       lanes: [['code', '各 OS の\nビルド環境'], ['box', '作成環境\n（鍵なし）'], ['key', '署名環境\n（鍵あり）']],
-      steps: [[0, 'プログラムを作る', 'exe と .app'], [1, '署名するものを並べる', 'kompou stage'], [2, 'プログラムに署名', 'kompou sign'], [1, 'インストーラを作る', 'build --payload'], [2, 'インストーラに署名', 'Mac は公証も'], [1, '公開する', '']] }],
+      steps: [[0, 'プログラムを作る', 'exe と .app'], [1, '署名するものを並べる', 'kompou stage'], [2, 'プログラムに署名', 'kompou sign'], [1, 'インストーラーを作る', 'build --payload'], [2, 'インストーラーに署名', 'Mac は公証も'], [1, '公開する', '']] }],
     'signing-status': ['grid', '署名の検証は、どこまで済んだか', {
       heads: ['項目', 'このサンプルでの状況', '本番で必要なもの'], widths: [280, 330, 334],
       rows: [['gear', '署名の設定', ['ok', '設定の確認だけ済み（鍵は読んでいない）'], '自社の証明書に合わせて書き換える'], ['box', '鍵を分ける流れ', ['ok', '練習用の署名で、最後まで通した'], '同じ流れを使う'], ['win', 'Windows 用の署名', ['none', '未検証'], 'コード署名証明書と jsign など'], ['laptop', 'Mac 用の署名と公証', ['none', '未検証'], 'Developer ID の証明書 2 種類と rcodesign など']] }],
@@ -172,7 +172,7 @@ export const cases = {
     'who': ['who', '誰が引き継ぎ、誰が助かるか', {
       cols: [
         { org: 'ソフトウェアの提供会社', roles: [
-          ['person', '前の担当者', 'いまのインストーラを作った', '記憶ではなく、ファイルで引き継げる'],
+          ['person', '前の担当者', 'いまのインストーラーを作った', '記憶ではなく、ファイルで引き継げる'],
           ['code', '新しい担当者', '作り方を引き継ぐ', '設定を読んで直せるようになる', 1],
           ['team', '製品の責任者', '製品を出し続ける', '特定の人や PC に頼らなくてよい', 1]] },
         { org: '顧客', roles: [['shield', '顧客の情シス', '新しい版に更新する', 'これまでと同じ手順で更新できる'], ['person', '利用者', '製品を使い続ける', '入れ直しの手間がない']] },
@@ -198,22 +198,22 @@ export const cases = {
           ['code', 'Java の開発者', '業務アプリを作る', 'OS ごとの PC を用意しなくてよい', 1],
           ['chat', '問い合わせの窓口', '導入の質問に答える', 'Java の入れ方を案内しなくてよい', 1]] },
         { org: '利用する側', roles: [['cloud', '情シス', '社員の PC に配る', 'Java を別に管理しなくてよい'], ['person', '利用者', 'アプリを使う', 'Java を入れる作業がない']] },
-      ], edges: ['Java 込みの\nインストーラ'] }],
+      ], edges: ['Java 込みの\nインストーラー'] }],
     'before-after': ['compare', 'Java アプリを配るときの、これまでとこれから', {
       before: { steps: [['code', 'アプリを作る', 'どの OS でも動く'], ['win', 'Windows で作成', 'jpackage', 1], ['laptop', 'Mac で作成', 'jpackage をもう一度', 1], ['person', '利用者が入れる', '']], result: 'アプリは 1 つなのに、作成には配る先の OS がすべて必要' },
-      after: { steps: [['code', 'アプリを作る', 'どの OS でも動く'], ['gear', '必要な Java だけを選ぶ', 'OS ごとに、同じ PC で'], ['box', '両 OS 分を作る', '1 台で'], ['person', '利用者が入れる', '']], result: '1 台で、Java 込みのインストーラが両 OS 分そろう' } }],
+      after: { steps: [['code', 'アプリを作る', 'どの OS でも動く'], ['gear', '必要な Java だけを選ぶ', 'OS ごとに、同じ PC で'], ['box', '両 OS 分を作る', '1 台で'], ['person', '利用者が入れる', '']], result: '1 台で、Java 込みのインストーラーが両 OS 分そろう' } }],
     'workflow': ['swim', 'アプリを作ってから利用者に届くまで', {
       lanes: [['code', '開発者'], ['laptop', '作成用の PC 1 台'], ['person', '利用者']],
-      steps: [[0, 'アプリを直す', 'Java のソース'], [1, 'アプリをまとめる', 'ledger.jar'], [1, '実行環境を作る', 'jlink を OS ごとに'], [1, 'インストーラを作る', 'MSI、pkg、dmg'], [0, '実機で確かめる', 'Java のない PC で'], [2, '入れて使う', 'ledger コマンド']] }],
-    'contents': ['nest', 'インストーラの中身と、別に用意するもの', {
+      steps: [[0, 'アプリを直す', 'Java のソース'], [1, 'アプリをまとめる', 'ledger.jar'], [1, '実行環境を作る', 'jlink を OS ごとに'], [1, 'インストーラーを作る', 'MSI、pkg、dmg'], [0, '実機で確かめる', 'Java のない PC で'], [2, '入れて使う', 'ledger コマンド']] }],
+    'contents': ['nest', 'インストーラーの中身と、別に用意するもの', {
       cols: [
         { icon: 'win', title: 'Windows 用の MSI', note: 'Java がない PC でも動く', items: [['ledger.jar', '両 OS で同じアプリ', 'hi'], ['Windows 用の Java', '必要な部品だけ'], ['ledger.cmd', '起動用の短いスクリプト']] },
         { icon: 'laptop', title: 'Mac 用の pkg', note: 'Java がない Mac でも動く', items: [['ledger.jar', '両 OS で同じアプリ', 'hi'], ['Mac 用の Java', '必要な部品だけ'], ['ledger', '起動用の短いスクリプト']] },
-        { icon: 'window', title: '画面のあるアプリでは', note: 'kompou の外で用意する', items: [['起動用の exe や .app', 'jpackage は作るが、kompou は作らない', 'no']] },
+        { icon: 'window', title: '画面のあるアプリでは', note: 'Kompou の外で用意する', items: [['起動用の exe や .app', 'jpackage は作るが、Kompou は作らない', 'no']] },
       ] }],
     'example/build': ['pipe', 'サンプルの中で起きること', {
       inputs: [['src/', 'アプリのソース（Java）'], ['launcher/', '起動用のスクリプト'], ['JAVA_HOME', 'このマシンの JDK 25'], ['WINDOWS_JMODS', 'Windows 用の Java の部品']],
-      steps: [['アプリを 1 つのファイルにする', 'javac / jar'], ['Mac 用の実行環境を作る', 'jlink'], ['Windows 用の実行環境を作る', 'jlink --module-path'], ['インストーラを作る', 'kompou build']],
+      steps: [['アプリを 1 つのファイルにする', 'javac / jar'], ['Mac 用の実行環境を作る', 'jlink'], ['Windows 用の実行環境を作る', 'jlink --module-path'], ['インストーラーを作る', 'kompou build']],
       outputs: [['ledger.msi', 'Windows 用'], ['ledger.pkg', 'Mac 用'], ['ledger.dmg', 'Mac 用のディスクイメージ']],
       checks: ['MSI に、アプリと Windows 用の java.exe が入っている', 'pkg から取り出した実行環境で、アプリが動く'] }],
   },
@@ -223,16 +223,16 @@ export const cases = {
       cols: [
         { org: 'プラグインのメーカー', roles: [
           ['code', 'プラグインの開発者', '各 OS でプラグインを作る', '置き場所を、形式ごとに調べなくてよい', 1],
-          ['box', 'リリースの担当者', 'インストーラを作る', '両 OS 分を 1 台で作れる', 1],
+          ['box', 'リリースの担当者', 'インストーラーを作る', '両 OS 分を 1 台で作れる', 1],
           ['chat', 'サポートの担当者', '導入の質問に答える', '入れる場所の間違いによる質問が減る']] },
-        { org: '音楽を作る人', roles: [['music', '作曲家、エンジニア', '音楽制作ソフトで使う', 'フォルダを探してコピーしなくてよい', 1], ['laptop', 'スタジオの管理者', '複数の PC に入れる', '同じインストーラで、同じ場所に入る']] },
-      ], edges: ['インストーラを公開'] }],
+        { org: '音楽を作る人', roles: [['music', '作曲家、エンジニア', '音楽制作ソフトで使う', 'フォルダーを探してコピーしなくてよい', 1], ['laptop', 'スタジオの管理者', '複数の PC に入れる', '同じインストーラーで、同じ場所に入る']] },
+      ], edges: ['インストーラーを公開'] }],
     'before-after': ['compare', 'プラグインを届けるときの、これまでとこれから', {
       before: { steps: [['music', 'プラグインを作る', '各 OS で'], ['look', '置き場所を調べる', '形式と OS ごとに', 1], ['gear', 'OS ごとに作る', '別々の道具', 1], ['person', '利用者が入れる', '手でコピーする場合も', 1]], result: '場所を間違えると、音楽制作ソフトに出てこない' },
       after: { steps: [['music', 'プラグインを作る', '各 OS で'], ['file', '定義集を選ぶ', '正しい場所が入っている'], ['box', '両 OS 分を作る', '1 台で'], ['person', '利用者が入れる', '開くだけ']], result: 'プリセットも含めて、決まった場所に入る' } }],
     'workflow': ['swim', 'プラグインを作ってから使えるまで', {
       lanes: [['code', '開発者'], ['laptop', '作成用の PC 1 台'], ['music', '音楽を作る人']],
-      steps: [[0, 'プラグインを作る', 'Windows と Mac で'], [0, '1 か所に集める', '署名もここで'], [1, 'インストーラを作る', 'MSI、pkg、dmg'], [0, '実際のソフトで確認', '主要な制作ソフト'], [2, 'PC に入れる', ''], [2, '一覧に出てくる', '']] }],
+      steps: [[0, 'プラグインを作る', 'Windows と Mac で'], [0, '1 か所に集める', '署名もここで'], [1, 'インストーラーを作る', 'MSI、pkg、dmg'], [0, '実際のソフトで確認', '主要な制作ソフト'], [2, 'PC に入れる', ''], [2, '一覧に出てくる', '']] }],
     'example/locations': ['grid', 'プラグインが入る場所', {
       heads: ['中身', 'Windows での場所', 'Mac での場所'], widths: [200, 372, 372], mono: true,
       rows: [['music', 'VST3', 'C:\\Program Files\\Common Files\\VST3', '/Library/Audio/Plug-Ins/VST3'], ['music', 'CLAP', 'C:\\Program Files\\Common Files\\CLAP', ['none', 'このサンプルには含まない']], ['music', 'Audio Unit', ['none', 'Mac だけの形式'], '/Library/Audio/Plug-Ins/Components'], ['file', 'プリセット', 'C:\\ProgramData\\VST3 Presets\\', '/Library/Audio/Presets/']] }],
@@ -249,11 +249,11 @@ export const cases = {
         { org: '個人・小規模チーム', roles: [
           ['laptop', '開発者', 'Mac でプログラムを作る', 'Windows 機や VM に移らずに MSI を作れる', 1],
           ['box', 'リリースの担当者', 'Windows 版を公開する', 'リリースの作業が Mac 1 台で終わる', 1]] },
-        { org: '受け取る側', roles: [['cloud', '企業の情シス', '社員の PC に配る', '一括で配りやすい MSI で受け取れる'], ['win', 'Windows の利用者', 'アプリを使う', 'インストーラを開くだけで入る']] },
+        { org: '受け取る側', roles: [['cloud', '企業の情シス', '社員の PC に配る', '一括で配りやすい MSI で受け取れる'], ['win', 'Windows の利用者', 'アプリを使う', 'インストーラーを開くだけで入る']] },
       ], edges: ['MSI を\n公開する'] }],
     'before-after': ['compare', 'Windows 版を出すときの、これまでとこれから', {
-      before: { steps: [['laptop', 'Mac で開発する', ''], ['code', 'Windows 用にビルド', 'Mac でできる'], ['stop', 'Windows に移る', '実機か VM か CI', 1], ['box', 'MSI を作る', 'Windows 用の道具', 1], ['globe', '公開', '']], result: 'インストーラを作る工程だけが、Windows に縛られている' },
-      after: { steps: [['laptop', 'Mac で開発する', ''], ['code', 'Windows 用にビルド', 'cargo-xwin'], ['box', '同じ Mac で MSI を作る', 'kompou'], ['globe', '公開', '']], result: 'ビルドから MSI の作成まで、Mac だけで終わる' } }],
+      before: { steps: [['laptop', 'Mac で開発する', ''], ['code', 'Windows 用にビルド', 'Mac でできる'], ['stop', 'Windows に移る', '実機か VM か CI', 1], ['box', 'MSI を作る', 'Windows 用の道具', 1], ['globe', '公開', '']], result: 'インストーラーを作る工程だけが、Windows に縛られている' },
+      after: { steps: [['laptop', 'Mac で開発する', ''], ['code', 'Windows 用にビルド', 'cargo-xwin'], ['box', '同じ Mac で MSI を作る', 'Kompou'], ['globe', '公開', '']], result: 'ビルドから MSI の作成まで、Mac だけで終わる' } }],
     'workflow': ['swim', 'コードを直してから公開するまで', {
       lanes: [['person', '開発者'], ['laptop', 'Mac 1 台'], ['win', '検証用の Windows']],
       steps: [[0, 'コードを直す', ''], [1, 'Windows 用にビルド', 'cargo xwin build'], [1, 'MSI を作る', 'kompou build'], [1, '前の版と比べる', '更新できるかを検査'], [2, '動作を確かめる', '導入、更新、削除'], [0, '署名して公開する', '']] }],
@@ -264,7 +264,7 @@ export const cases = {
     'example/build': ['pipe', 'サンプルの中で起きること', {
       inputs: [['app/', 'コマンド greet のソース（Rust）'], ['installer.ts', '置き場所と PATH の定義'], ['assets/license.txt', '画面に出す使用許諾']],
       steps: [['Windows 用の greet.exe を作る', 'cargo xwin build'], ['1.0.0 の MSI を作る', 'kompou build'], ['1.1.0 を作り、1.0.0 と比べる', 'kompou build --baseline'], ['画面を画像にする', 'kompou preview']],
-      outputs: [['greet-1.0.0-x64.msi', '最初の版'], ['greet-1.1.0-x64.msi', '次の版'], ['preview/', 'インストーラの画面の画像']],
+      outputs: [['greet-1.0.0-x64.msi', '最初の版'], ['greet-1.1.0-x64.msi', '次の版'], ['preview/', 'インストーラーの画面の画像']],
       checks: ['greet.exe が、決めた場所に入っている', '1.1.0 が、1.0.0 からの更新の検査に合格する'] }],
   },
 
@@ -278,17 +278,17 @@ export const cases = {
       ], edges: ['MSI を\n渡す'] }],
     'before-after': ['compare', '企業向けの Windows 版の、これまでとこれから', {
       before: { steps: [['laptop', 'Mac で開発する', ''], ['stop', 'Windows に移る', '実機か VM か CI', 1], ['box', 'Tauri で MSI を作る', 'Windows だけの機能', 1], ['cloud', '企業に渡す', '']], result: 'MSI のためだけに、Windows の環境が必要になる' },
-      after: { steps: [['laptop', 'Mac で開発する', ''], ['code', 'Tauri でビルド', 'インストーラは作らない'], ['box', 'kompou で MSI を作る', '同じ Mac で'], ['cloud', '企業に渡す', '']], result: 'アプリの作り方は変えずに、最後の工程だけを置き換える' } }],
+      after: { steps: [['laptop', 'Mac で開発する', ''], ['code', 'Tauri でビルド', 'インストーラーは作らない'], ['box', 'Kompou で MSI を作る', '同じ Mac で'], ['cloud', '企業に渡す', '']], result: 'アプリの作り方は変えずに、最後の工程だけを置き換える' } }],
     'workflow': ['swim', 'アプリを直してから企業に届くまで', {
       lanes: [['person', '開発者'], ['laptop', 'Mac 1 台'], ['win', '検証用の Windows']],
-      steps: [[0, 'アプリを直す', ''], [1, 'Windows 版を作る', 'cargo-xwin'], [1, 'Mac 版を作る', 'Intel と Apple シリコン'], [1, 'インストーラを作る', 'MSI、pkg、dmg'], [2, '動作を確かめる', '画面が出るか'], [0, '署名して渡す', '']] }],
+      steps: [[0, 'アプリを直す', ''], [1, 'Windows 版を作る', 'cargo-xwin'], [1, 'Mac 版を作る', 'Intel と Apple シリコン'], [1, 'インストーラーを作る', 'MSI、pkg、dmg'], [2, '動作を確かめる', '画面が出るか'], [0, '署名して渡す', '']] }],
     'formats': ['grid', 'Mac だけで作れる形式', {
-      heads: ['形式', 'Tauri だけ', 'kompou を足すと'], widths: [300, 322, 322],
+      heads: ['形式', 'Tauri だけ', 'Kompou を足すと'], widths: [300, 322, 322],
       rows: [['window', 'setup.exe\n（個人が入れる用途）', ['ok', '作れる'], ['ok', '作れる（Tauri の機能のまま）']], ['box', 'MSI\n（企業の一括配布）', ['no', '作れない。Windows が必要'], ['ok', '作れる']], ['laptop', 'Mac 用の pkg', ['none', 'このサンプルでは使っていない'], ['ok', '作れる']]],
-      note: 'setup.exe で足りる場合は、kompou は要りません。MSI が必要なときに効果があります。' }],
+      note: 'setup.exe で足りる場合は、Kompou は要りません。MSI が必要なときに効果があります。' }],
     'example/build': ['pipe', 'サンプルの中で起きること', {
       inputs: [['src-tauri/', 'アプリの本体（Rust）'], ['ui/', 'アプリの画面（HTML）'], ['installer.ts', '両 OS 共通の定義']],
-      steps: [['Windows 版を作る', 'cargo tauri build --no-bundle'], ['Mac 版を作る', 'cargo tauri build --bundles app'], ['インストーラを作る', 'kompou build']],
+      steps: [['Windows 版を作る', 'cargo tauri build --no-bundle'], ['Mac 版を作る', 'cargo tauri build --bundles app'], ['インストーラーを作る', 'kompou build']],
       outputs: [['memo.msi', 'Windows 用'], ['memo.pkg', 'Mac 用'], ['memo.dmg', 'Mac 用のディスクイメージ']],
       checks: ['Memo.exe と Memo.app が、決めた場所に入っている', 'Mac 版が、Intel と Apple シリコンの両方に対応している'] }],
   },
@@ -297,20 +297,20 @@ export const cases = {
     'who': ['who', '誰が作り、誰が助かるか', {
       cols: [
         { org: '個人・小規模チーム', roles: [['code', 'Rust の開発者', '画面のあるアプリを作る', 'OS ごとの道具を覚えなくてよい', 1], ['box', 'リリースの担当者', '両 OS 向けに公開する', '1 つの定義を直すだけで済む']] },
-        { org: '利用者', roles: [['win', 'Windows の利用者', 'アプリを使う', 'ほかのアプリと同じ手順で入れられる', 1], ['laptop', 'Mac の利用者', 'アプリを使う', 'アプリケーションフォルダに正しく入る']] },
+        { org: '利用者', roles: [['win', 'Windows の利用者', 'アプリを使う', 'ほかのアプリと同じ手順で入れられる', 1], ['laptop', 'Mac の利用者', 'アプリを使う', 'アプリケーションフォルダーに正しく入る']] },
       ], edges: ['MSI と pkg を公開'] }],
     'before-after': ['compare', '画面のあるアプリを届けるときの、これまでとこれから', {
       before: { steps: [['code', 'アプリを作る', ''], ['look', '道具を探す', 'OS ごとに別', 1], ['gear', '設定を 2 通り書く', '', 1], ['file', 'zip で渡すことも', '入れ方が伝わりにくい', 1]], result: 'アプリはできているのに、届ける形にするところで止まる' },
-      after: { steps: [['code', 'アプリを作る', ''], ['laptop', '両 OS 用にビルド', 'Mac だけで'], ['box', 'インストーラを作る', '1 つの定義から'], ['globe', '公開', '']], result: 'Tauri を使わなくても、両 OS のインストーラがそろう' } }],
+      after: { steps: [['code', 'アプリを作る', ''], ['laptop', '両 OS 用にビルド', 'Mac だけで'], ['box', 'インストーラーを作る', '1 つの定義から'], ['globe', '公開', '']], result: 'Tauri を使わなくても、両 OS のインストーラーがそろう' } }],
     'workflow': ['swim', 'コードを直してから公開するまで', {
       lanes: [['person', '開発者'], ['laptop', 'Mac 1 台'], ['win', '検証用の Windows']],
-      steps: [[0, 'コードを直す', ''], [1, 'Windows 版を作る', 'cargo-xwin'], [1, 'Mac 版を組み立てる', '.app にまとめる'], [1, 'インストーラを作る', 'MSI、pkg、dmg'], [2, '動作を確かめる', '画面が出るか'], [0, '署名して公開する', '']] }],
+      steps: [[0, 'コードを直す', ''], [1, 'Windows 版を作る', 'cargo-xwin'], [1, 'Mac 版を組み立てる', '.app にまとめる'], [1, 'インストーラーを作る', 'MSI、pkg、dmg'], [2, '動作を確かめる', '画面が出るか'], [0, '署名して公開する', '']] }],
     'libraries': ['grid', '使っている画面ライブラリごとの結果', {
       heads: ['ライブラリ', 'Mac だけで Windows 版を作れるか', '確かめた範囲'], widths: [240, 390, 314],
       rows: [['window', 'egui / eframe', ['ok', '作れる'], 'MSI の作成まで（このサンプル）'], ['window', 'Iced', ['ok', '作れる'], 'Windows 用のビルドまで'], ['window', 'GPUI', ['no', '配布用は作れない。Windows での作業が一部必要'], '開発用のビルドは成功、配布用は失敗'], ['window', 'Slint', ['none', '未検証'], '-']] }],
     'example/build': ['pipe', 'サンプルの中で起きること', {
       inputs: [['app/', 'アプリのソース（Rust と egui）'], ['Info.plist', 'Mac アプリの名前と版'], ['installer.ts', '両 OS 共通の定義']],
-      steps: [['Windows 版を作る', 'cargo xwin build'], ['Mac 版を 2 種類作る', 'cargo build'], ['1 つの .app に組み立てる', 'lipo'], ['インストーラを作る', 'kompou build']],
+      steps: [['Windows 版を作る', 'cargo xwin build'], ['Mac 版を 2 種類作る', 'cargo build'], ['1 つの .app に組み立てる', 'lipo'], ['インストーラーを作る', 'kompou build']],
       outputs: [['palette.msi', 'Windows 用'], ['palette.pkg', 'Mac 用'], ['palette.dmg', 'Mac 用のディスクイメージ']],
       checks: ['アプリが、MSI と pkg の決めた場所に入っている', 'Mac 版が両方の CPU に対応し、版の番号を答える'] }],
   },
@@ -319,7 +319,7 @@ export const cases = {
     'who': ['who', '誰が作り、誰が助かるか', {
       cols: [
         { org: 'ゲームを作る側', roles: [
-          ['code', 'ゲームの開発者', 'ゲームを作り、自分で配る', 'Mac 1 台で、両 OS のインストーラまで作れる', 1],
+          ['code', 'ゲームの開発者', 'ゲームを作り、自分で配る', 'Mac 1 台で、両 OS のインストーラーまで作れる', 1],
           ['box', 'リリースの担当者', '両 OS 向けに公開する', 'エンジンが違っても、同じ形の定義で済む']] },
         { org: '遊ぶ側、使う側', roles: [
           ['person', 'ゲームを遊ぶ人', '自社サイトなどから入手する', 'zip を展開せず、開くだけで入れられる', 1],
@@ -327,16 +327,16 @@ export const cases = {
       ], edges: ['MSI と pkg を配る'] }],
     'before-after': ['compare', 'ゲームを届けるときの、これまでとこれから', {
       before: { steps: [['window', 'ゲームを作る', ''], ['file', 'zip にまとめる', 'exe と DLL を一緒に'], ['person', '利用者が展開する', '一部だけ取り出すと動かない', 1], ['look', '起動するものを探す', 'メニューには出てこない', 1]], result: 'ゲームはできているのに、遊び始める前でつまずく' },
-      after: { steps: [['window', 'ゲームを作る', ''], ['laptop', '両 OS 用にそろえる', 'Mac だけで'], ['box', 'インストーラを作る', 'フォルダをそのまま入れる'], ['person', '利用者が入れる', '決まった場所に、全部入る']], result: 'ファイルが多いゲームも、1 つのインストーラで届く' } }],
+      after: { steps: [['window', 'ゲームを作る', ''], ['laptop', '両 OS 用にそろえる', 'Mac だけで'], ['box', 'インストーラーを作る', 'フォルダーをそのまま入れる'], ['person', '利用者が入れる', '決まった場所に、全部入る']], result: 'ファイルが多いゲームも、1 つのインストーラーで届く' } }],
     'workflow': ['swim', 'ゲームを直してから公開するまで', {
       lanes: [['person', '開発者'], ['laptop', 'Mac 1 台'], ['win', '検証用の Windows']],
-      steps: [[0, 'ゲームを直す', ''], [1, '両 OS 用にそろえる', 'ビルド、または組み込み'], [1, 'インストーラを作る', 'MSI、pkg、dmg'], [1, 'Mac 版の画面を確かめる', '自己診断で起動'], [2, '動作を確かめる', '導入、起動、削除'], [0, '署名して公開する', '']] }],
+      steps: [[0, 'ゲームを直す', ''], [1, '両 OS 用にそろえる', 'ビルド、または組み込み'], [1, 'インストーラーを作る', 'MSI、pkg、dmg'], [1, 'Mac 版の画面を確かめる', '自己診断で起動'], [2, '動作を確かめる', '導入、起動、削除'], [0, '署名して公開する', '']] }],
     'engines': ['grid', 'ゲームエンジンごとの、中身の違い', {
-      heads: ['エンジン', 'インストーラに入れるもの', '確かめた範囲'], widths: [220, 410, 314],
+      heads: ['エンジン', 'インストーラーに入れるもの', '確かめた範囲'], widths: [220, 410, 314],
       rows: [['code', 'Ebitengine（Go）', 'ほぼ exe 1 つ。使用許諾の文書を添える', ['ok', '両 OS の作成と、Mac での起動']], ['code', 'tetra3d（Go）', '3D と音が加わっても、ほぼ exe 1 つ', ['ok', '両 OS の作成と、Mac での起動']], ['window', 'LÖVE（Lua）', 'exe と DLL など。Mac 版は 174 個のファイルとリンク', ['ok', '両 OS の作成と、Mac での起動']], ['window', 'Godot', 'exe と、ゲームのデータ', ['none', '未検証']]] }],
     'example/build': ['pipe', 'サンプルの中で起きること', {
       inputs: [['ebitengine/', 'StarGo のソース（Go）'], ['tetra3d/', 'StarTetra のソース（Go）'], ['love/game/', 'StarLua のソース（Lua）'], ['LÖVE の配布物', '公式の zip を取得する'], ['installer.ts', 'ゲームごとに 1 つ']],
-      steps: [['Go の 2 つをビルドする', 'go build'], ['StarLua を組み立てる', 'LÖVE にゲームを組み込む'], ['インストーラを作る', 'kompou build'], ['取り出して起動する', '--selftest']],
+      steps: [['Go の 2 つをビルドする', 'go build'], ['StarLua を組み立てる', 'LÖVE にゲームを組み込む'], ['インストーラーを作る', 'kompou build'], ['取り出して起動する', '--selftest']],
       outputs: [['StarGo-1.0.0.*', 'MSI、pkg、dmg'], ['StarTetra-1.0.0.*', 'MSI、pkg、dmg'], ['StarLua-1.0.0.*', 'MSI、pkg、dmg']],
       checks: ['ゲームと DLL が、決めた場所に入っている', 'pkg から取り出した 3 つのゲームが、Mac で画面を出す'] }],
   },
@@ -345,20 +345,20 @@ export const cases = {
     'who': ['who', '誰が作り、誰が助かるか', {
       cols: [
         { org: 'ツールを作るチーム', roles: [['code', 'JavaScript の開発者', 'ツールを作る', '使い慣れた言語のまま、広く配れる', 1], ['chat', '社内の窓口', '導入を手伝う', 'Node.js の入れ方を案内しなくてよい', 1]] },
-        { org: '使う人たち', roles: [['cloud', '情シス', 'PC へのソフトの導入を管理する', 'MSI や pkg として一括で配れる'], ['person', '開発者以外の社員', 'ツールで作業する', 'インストーラを開くだけで使える', 1]] },
+        { org: '使う人たち', roles: [['cloud', '情シス', 'PC へのソフトの導入を管理する', 'MSI や pkg として一括で配れる'], ['person', '開発者以外の社員', 'ツールで作業する', 'インストーラーを開くだけで使える', 1]] },
       ], edges: ['土台ごと\n1 つにして配る'] }],
     'before-after': ['compare', 'ツールを使い始めるまでの、これまでとこれから', {
       before: { steps: [['person', '使いたい人', ''], ['stop', 'Node.js を入れる', '権限がないことも', 1], ['code', 'npm install', '開発者向けの操作', 1], ['gear', '版を合わせる', '違うと動かないことも', 1], ['window', '使える', '']], result: '開発者以外の人は、使い始める前に止まってしまう' },
-      after: { steps: [['person', '使いたい人', ''], ['box', 'インストーラを開く', 'または情シスが配る'], ['window', '使える', '']], result: '土台が中に入っているので、準備がいらない' } }],
+      after: { steps: [['person', '使いたい人', ''], ['box', 'インストーラーを開く', 'または情シスが配る'], ['window', '使える', '']], result: '土台が中に入っているので、準備がいらない' } }],
     'workflow': ['swim', 'ツールを直してから届くまで', {
       lanes: [['code', '開発者'], ['laptop', '作成用の PC 1 台'], ['person', '使う人']],
-      steps: [[0, 'ツールを直す', 'TypeScript'], [1, 'テストする', 'deno test'], [1, '1 つのファイルにする', 'deno compile'], [1, 'インストーラを作る', 'MSI、pkg、dmg'], [0, '実機で確かめる', ''], [2, '入れて使う', 'csvstat']] }],
+      steps: [[0, 'ツールを直す', 'TypeScript'], [1, 'テストする', 'deno test'], [1, '1 つのファイルにする', 'deno compile'], [1, 'インストーラーを作る', 'MSI、pkg、dmg'], [0, '実機で確かめる', ''], [2, '入れて使う', 'csvstat']] }],
     'choice': ['ladder', 'この方法が向いているか', {
-      questions: [['使う人は、全員が開発者ですか', 'code', 'npm のままで十分', '利用者の PC に Node.js があるなら、インストーラは要らない'], ['Node.js 専用の部品を使っていますか', 'look', '先に、まとめられるかを試す', 'そのままでは動かないことがある'], ['ファイルの大きさに制限がありますか', 'file', '大きさを確かめてから決める', '土台を含むので、小さなツールでも約 30 MB になった（サンプルの実測）']],
+      questions: [['使う人は、全員が開発者ですか', 'code', 'npm のままで十分', '利用者の PC に Node.js があるなら、インストーラーは要らない'], ['Node.js 専用の部品を使っていますか', 'look', '先に、まとめられるかを試す', 'そのままでは動かないことがある'], ['ファイルの大きさに制限がありますか', 'file', '大きさを確かめてから決める', '土台を含むので、小さなツールでも約 30 MB になった（サンプルの実測）']],
       last: ['box', 'この方法が向いている', '開発者以外の人や、会社の多くの PC に配る場合に効果がある'] }],
     'example/build': ['pipe', 'サンプルの中で起きること', {
       inputs: [['main.ts', 'CSV を集計するツール'], ['main_test.ts', '動作を確かめるテスト'], ['installer.ts', '両 OS 共通の定義']],
-      steps: [['テストを通す', 'deno test'], ['Windows 用と Mac 用の実行ファイルを作る', 'deno compile --target'], ['インストーラを作る', 'kompou build']],
+      steps: [['テストを通す', 'deno test'], ['Windows 用と Mac 用の実行ファイルを作る', 'deno compile --target'], ['インストーラーを作る', 'kompou build']],
       outputs: [['csvstat.msi', 'Windows 用'], ['csvstat.pkg', 'Mac 用（Apple シリコン）'], ['csvstat.dmg', 'Mac 用のディスクイメージ']],
       checks: ['ツールが、MSI と pkg の決めた場所に入っている', 'pkg から取り出したツールが、CSV を集計する'] }],
   },
@@ -373,18 +373,18 @@ export const cases = {
     'before-after': ['compare', 'AI で作ったツールを渡すときの、これまでとこれから', {
       before: { steps: [['ai', 'ツールができる', '短い時間で'], ['look', '配り方を調べる', 'OS ごとに違う', 1], ['stop', 'ここで止まる', '別の知識が必要', 1]], result: '便利なツールが、作った人の PC だけで動いている' },
       after: { steps: [['ai', 'ツールができる', '短い時間で'], ['box', '1 コマンドで作成', 'MSI、pkg、dmg'], ['shield', '人が確かめて署名', ''], ['team', 'みんなが使う', '']], result: '作ったツールが、ほかの人に渡せる形になる' } }],
-    'workflow': ['swim', '「インストーラも作って」と頼んでから', {
+    'workflow': ['swim', '「インストーラーも作って」と頼んでから', {
       lanes: [['person', '作った人'], ['ai', 'AI エージェント'], ['shield', '確認の担当者']],
       steps: [[0, 'AI に頼む', ''], [1, '手順書を読む', 'AGENTS.md'], [0, '会社名などを答える', '最初の 1 回だけ'], [1, '3 つの形式を作る', 'to-installer.sh'], [2, '中身を確かめる', '署名するかを決める'], [0, 'ほかの人に渡す', '']] }],
     'roles': ['nest', '人が決めること、AI に任せること', {
       cols: [
         { icon: 'person', title: '人が決める', note: '任せてはいけないこと', kind: 'hi', items: [['会社名と識別子', '公開後は変えられない', 'hi'], ['署名をするか', '会社の名前で配ることになる', 'hi'], ['配ってよい中身か', 'AI が作った部分も確かめる', 'hi']] },
         { icon: 'ai', title: 'AI に任せる', note: '手順書に沿って行うこと', items: [['番号の作成と記録', '最初の 1 回だけ'], ['作成の実行', 'エラーの案内に沿って直す'], ['入る場所の報告', '未検証の点も伝える']] },
-        { icon: 'gear', title: 'kompou が行う', note: '毎回、同じ結果になること', items: [['MSI / pkg / dmg の作成', '1 つの定義から'], ['書き間違いの指摘', '直し方も表示する']] },
+        { icon: 'gear', title: 'Kompou が行う', note: '毎回、同じ結果になること', items: [['MSI / pkg / dmg の作成', '1 つの定義から'], ['書き間違いの指摘', '直し方も表示する']] },
       ] }],
     'example/build': ['pipe', 'サンプルの中で起きること', {
       inputs: [['rust-tool/', 'Rust のツール todo-count'], ['go-tool/', 'Go のツール slugify'], ['to-installer.sh', '1 コマンドで作る試作']],
-      steps: [['言語を見分け、名前と版を読む', 'Cargo.toml / kompou.json'], ['Windows 用と Mac 用を作る', 'cargo / go build'], ['インストーラを作る', 'kompou build']],
+      steps: [['言語を見分け、名前と版を読む', 'Cargo.toml / kompou.json'], ['Windows 用と Mac 用を作る', 'cargo / go build'], ['インストーラーを作る', 'kompou build']],
       outputs: [['todo-count-1.0.0.*', 'MSI、pkg、dmg'], ['slugify-1.0.0.*', 'MSI、pkg、dmg']],
       checks: ['ツールが、決めた場所に入っている', 'pkg から取り出した 2 つのツールが動く'] }],
   },
@@ -392,9 +392,9 @@ export const cases = {
 
 // 一覧ページ（ルートの README）の図
 export const root = {
-  'overview': ['chain', 'kompou が引き受けるところ', {
+  'overview': ['chain', 'Kompou が引き受けるところ', {
     nodes: [['file', '配りたいもの', 'アプリ、設定、フォント、社内ツールなど'], ['code', '1 つの定義', '名前、版、置き場所を書く'], ['box', 'MSI / pkg / dmg', '1 台の PC で両 OS 分を作る', 'hi'], ['team', '受け取る人', 'いつもの手順で入れる']],
-    edges: ['まとめる', 'kompou が作る', '署名して配る'], note: '署名には、お客様の証明書と専用の道具を使います。実際の Windows や Mac での動作確認も必要です。' }],
+    edges: ['まとめる', 'Kompou が作る', '署名して配る'], note: '署名には、お客様の証明書と専用の道具を使います。実際の Windows や Mac での動作確認も必要です。' }],
   'who': ['nest', '立場ごとの、役に立つユースケース', {
     cols: [
       { icon: 'shield', title: '企業の情シス', note: 'ソフトを選び、配る人', items: [['MDM で配布するパッケージを作る', '普段の PC で両 OS 分'], ['社内ツールや設定を配る', '直すのは 1 か所'], ['届いた MSI を、入れる前に調べる', '前の版との違いも分かる']] },
@@ -404,13 +404,13 @@ export const root = {
 };
 
 // ページの表紙の絵。items を箱に入れると outs になる。badge は箱に添える印。
-// aria は読み上げ用の説明で、省くと「items を kompou に渡すと outs ができる」になる
+// aria は読み上げ用の説明で、省くと「items を Kompou に渡すと outs ができる」になる
 const WIN = ['win', 'Windows 用', 'MSI'], MAC = ['laptop', 'Mac 用', 'pkg / dmg'];
 export const covers = {
   report: { items: [['code', '15 件のサンプル'], ['laptop', 'Mac 1 台']], badge: 'look', outs: [['file', '作成と中身の', '検証の記録'], ['clock', 'これから確かめる', '未検証の項目']], aria: '15 件のサンプルを Mac 1 台でビルドし、検証の記録と、未検証の項目をまとめた' },
-  findings: { items: [['file', '企画書'], ['laptop', '実際の動作'], ['globe', '公式の文書']], badge: 'look', outs: [['box', 'kompou の', '実際の仕様'], ['file', '食い違いと', '修正案']], aria: '企画書を、実際の動作と公式の文書に照らし、kompou の実際の仕様と、食い違いの修正案をまとめた' },
+  findings: { items: [['file', '企画書'], ['laptop', '実際の動作'], ['globe', '公式の文書']], badge: 'look', outs: [['box', 'Kompou の', '実際の仕様'], ['file', '食い違いと', '修正案']], aria: '企画書を、実際の動作と公式の文書に照らし、Kompou の実際の仕様と、食い違いの修正案をまとめた' },
   proposals: { items: [['code', '14 件のサンプル'], ['chat', '困った点']], badge: 'gear', outs: [['look', '分かったこと', '足りない機能'], ['file', 'Issue にできる', '改善案']], aria: '14 件のサンプルを作って困った点から、足りない機能と改善案をまとめた' },
-  setup: { items: [['box', 'kompou'], ['look', 'jq'], ['code', 'サンプル']], badge: 'gear', outs: [['ci', '15 件を', 'まとめてビルド'], ['win', '検証用の端末で', '実機の確認']], aria: 'kompou、jq、サンプルを用意して、まとめてビルドし、検証用の端末で確認する' },
+  setup: { items: [['box', 'Kompou'], ['look', 'jq'], ['code', 'サンプル']], badge: 'gear', outs: [['ci', '15 件を', 'まとめてビルド'], ['win', '検証用の端末で', '実機の確認']], aria: 'Kompou、jq、サンプルを用意して、まとめてビルドし、検証用の端末で確認する' },
   root: { items: [['code', 'アプリ'], ['gear', '設定'], ['font', 'フォント'], ['file', '証明書']], outs: [WIN, MAC] },
   'it-admin-mdm-packaging': { items: [['window', '他社のアプリ'], ['gear', '会社の設定']], badge: 'cloud', outs: [WIN, MAC] },
   'internal-tools-and-configs': { items: [['globe', 'VPN 設定'], ['shield', '証明書'], ['font', 'フォント'], ['code', '社内ツール']], outs: [WIN, MAC] },
@@ -426,5 +426,5 @@ export const covers = {
   'rust-gui-release': { items: [['window', 'Rust のアプリ'], ['code', '1 つの定義']], outs: [WIN, MAC] },
   'game-release': { items: [['window', 'ゲーム'], ['gear', 'エンジンの部品'], ['file', '使用許諾']], outs: [WIN, MAC] },
   'js-cli-release': { items: [['code', 'JavaScript'], ['gear', '実行の仕組み']], outs: [WIN, MAC] },
-  'ai-built-tools': { items: [['code', 'ツールのフォルダ'], ['file', 'AI への手順書']], badge: 'ai', outs: [WIN, MAC] },
+  'ai-built-tools': { items: [['code', 'ツールのフォルダー'], ['file', 'AI への手順書']], badge: 'ai', outs: [WIN, MAC] },
 };

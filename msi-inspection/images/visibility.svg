@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 498" width="1000" height="498" role="img" aria-label="報告書で分かること、分からないこと">
 <title>報告書で分かること、分からないこと</title>
-<desc>置かれるファイル：いまの kompou で見えるかは場所と大きさが分かる、足りないときの確かめ方は-。自動起動などの設定：いまの kompou で見えるかは登録される場所と名前が分かる、足りないときの確かめ方は-。常駐するサービス：いまの kompou で見えるかは名前と、動かすアカウントが分かる、足りないときの確かめ方は-。ファイアウォール：いまの kompou で見えるかは処理があることだけ分かる、足りないときの確かめ方はポート番号を提供元に聞く。定期的に動くタスク：いまの kompou で見えるかは動かすプログラムの場所まで分かる、足りないときの確かめ方は引数と時刻を提供元に聞く。安全かどうか：いまの kompou で見えるかは分からない、足りないときの確かめ方はウイルス対策ソフトと検証機で確かめる</desc>
+<desc>置かれるファイル：いまの Kompou で見えるかは場所と大きさが分かる、足りないときの確かめ方は-。自動起動などの設定：いまの Kompou で見えるかは登録される場所と名前が分かる、足りないときの確かめ方は-。常駐するサービス：いまの Kompou で見えるかは名前と、動かすアカウントが分かる、足りないときの確かめ方は-。ファイアウォール：いまの Kompou で見えるかは処理があることだけ分かる、足りないときの確かめ方はポート番号を提供元に聞く。定期的に動くタスク：いまの Kompou で見えるかは動かすプログラムの場所まで分かる、足りないときの確かめ方は引数と時刻を提供元に聞く。安全かどうか：いまの Kompou で見えるかは分からない、足りないときの確かめ方はウイルス対策ソフトと検証機で確かめる</desc>
 <rect width="1000" height="498" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">報告書で分かること、分からないこと</text>
 <path d="M383.2 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
 <rect x="28" y="66" width="944" height="38" fill="#14398f"/>
 <text x="44" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">調べるもの</text>
-<text x="314" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">いまの kompou で見えるか</text>
+<text x="314" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">いまの Kompou で見えるか</text>
 <text x="674" y="89" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#ffffff">足りないときの確かめ方</text>
 <rect x="28" y="104" width="944" height="62" fill="#ffffff" stroke="#d5dcec" stroke-width="1"/>
 <circle cx="64" cy="135" r="21" fill="#ffffff" stroke="#c9d6f7"/><svg x="51.8" y="122.8" width="24.4" height="24.4" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7h15l8 8v26H13z"/><path d="M28 7v8h8M19 24h11M19 31h11"/></g></svg>

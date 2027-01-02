@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 515" width="1000" height="515" role="img" aria-label="誰が配り、誰が助かるか">
 <title>誰が配り、誰が助かるか</title>
-<desc>配る側（会社の IT 部門）：情シスは「直すのは 1 か所。両 OS に同じ版を配れる」、社内の開発チームは「インストーラの作り方を OS ごとに覚えなくてよい」。受け取る側（社員）：Windows の社員は「手順書を見ながら設定しなくてよい」、Mac の社員は「Windows の人と同じ設定が届く」、社内の問い合わせ窓口は「どの版が入っているかを、番号で確かめられる」</desc>
+<desc>配る側（会社の IT 部門）：情シスは「直すのは 1 か所。両 OS に同じ版を配れる」、社内の開発チームは「インストーラーの作り方を OS ごとに覚えなくてよい」。受け取る側（社員）：Windows の社員は「手順書を見ながら設定しなくてよい」、Mac の社員は「Windows の人と同じ設定が届く」、社内の問い合わせ窓口は「どの版が入っているかを、番号で確かめられる」</desc>
 <rect width="1000" height="515" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">誰が配り、誰が助かるか</text>
 <path d="M264.2 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
@@ -21,7 +21,7 @@
 <text x="128" y="299.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">社内ツールを作る</text>
 <path d="M128 310.4 H436" fill="none" stroke="#d5dcec" stroke-width="1" />
 <path d="M128 324.4 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
-<text x="148" y="329.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">インストーラの作り方を</text>
+<text x="148" y="329.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">インストーラーの作り方を</text>
 <text x="148" y="349.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">OS ごとに覚えなくてよい</text>
 <path d="M40 284.8 H58" fill="none" stroke="#5f84e6" stroke-width="1.5" />
 <path d="M40 112 V284.8" fill="none" stroke="#5f84e6" stroke-width="1.5" />

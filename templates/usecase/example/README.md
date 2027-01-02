@@ -6,7 +6,7 @@
 
 ## 必要なもの
 
-- TODO（例：macOS、kompou ○.○ 以降）
+- TODO（例：macOS、Kompou ○.○ 以降）
 
 ## 手順
 

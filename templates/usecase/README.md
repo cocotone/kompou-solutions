@@ -21,7 +21,7 @@ TODO：いま何に困っているか。
 | 金額 | TODO（例：runner 代 ○円/月、ライセンス ○円） |
 | 工数 | TODO（例：リリースごとに ○時間） |
 
-## kompou での方法
+## Kompou での方法
 
 TODO：何がどう変わるか。
 
@@ -29,10 +29,10 @@ TODO：図 `images/before-after.svg`（これまでとこれから）と `images
 
 ## 効果
 
-| 項目 | 従来 | kompou 導入後 |
+| 項目 | 従来 | Kompou 導入後 |
 | --- | --- | --- |
 | 必要な環境 | TODO | TODO |
-| 金額 | TODO | kompou は無料（MIT ライセンス）。TODO（要確認）：導入の作業にかかる費用 |
+| 金額 | TODO | Kompou は無料（MIT ライセンス）。TODO（要確認）：導入の作業にかかる費用 |
 | 工数 | TODO | TODO |
 
 ## 技術的な検証

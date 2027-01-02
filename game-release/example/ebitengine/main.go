@@ -89,7 +89,7 @@ func (g *game) Draw(screen *ebiten.Image) {
 
 func (g *game) Layout(int, int) (int, int) { return width, height }
 
-// 記録は、利用者ごとのフォルダに置く。インストール先（Program Files など）には書き込めない
+// 記録は、利用者ごとのフォルダーに置く。インストール先（Program Files など）には書き込めない
 func savePath() (string, error) {
 	dir, err := os.UserConfigDir()
 	return filepath.Join(dir, "StarGo", "save.json"), err

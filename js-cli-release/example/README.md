@@ -10,7 +10,7 @@
 ## 必要なもの
 
 - macOS、Linux、Windows（Git Bash）のどれか（実行して確かめたのは macOS だけ）
-- kompou、`jq`（[共通の準備](../../docs/setup.md)）
+- Kompou、`jq`（[共通の準備](../../docs/setup.md)）
 - [Deno](https://docs.deno.com/runtime/)
 
 ## 手順
@@ -21,7 +21,7 @@
 
 1. 単体テストを通す
 2. `deno compile --target` で、CSV を集計する `csvstat` を OS ごとに作る
-3. kompou で MSI / pkg / dmg にする
+3. Kompou で MSI / pkg / dmg にする
 
 実行ファイルには Deno の本体が入るので、小さなツールでも 1 つ数十 MB 以上になります。実際のサイズは [ビルド検証の記録](../../docs/build-report.md) にあります。
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 467" width="1000" height="467" role="img" aria-label="設定を変えるときの、これまでとこれから">
 <title>設定を変えるときの、これまでとこれから</title>
-<desc>これまで：設定を変える → Windows 用を作る → Mac 用を作る → 配る。同じ作業を 2 回行い、中身がずれる原因にもなる kompou を使うと：設定を変える → 版の番号を上げる → 両 OS 分を作る → 配る。1 回の変更が、両 OS に同じ版として届く</desc>
+<desc>これまで：設定を変える → Windows 用を作る → Mac 用を作る → 配る。同じ作業を 2 回行い、中身がずれる原因にもなる Kompou を使うと：設定を変える → 版の番号を上げる → 両 OS 分を作る → 配る。1 回の変更が、両 OS に同じ版として届く</desc>
 <rect width="1000" height="467" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">設定を変えるときの、これまでとこれから</text>
 <path d="M422.9 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
@@ -24,7 +24,7 @@
 <path d="M166 218.3 l9 9 M175 218.3 l-9 9" fill="none" stroke="#a8433f" stroke-width="2" />
 <text x="192" y="226.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#a8433f">同じ作業を 2 回行い、中身がずれる原因にもなる</text>
 <rect x="28" y="265.2" width="944" height="181.2" fill="#14398f"/>
-<text x="97" y="350" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">kompou</text>
+<text x="97" y="350" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Kompou</text>
 <text x="97" y="373.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">を使うと</text>
 <circle cx="253.5" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="238.4" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="6"/><path d="M24 8v7M24 33v7M8 24h7M33 24h7M13 13l5 5M30 30l5 5M35 13l-5 5M18 30l-5 5"/></g></svg>
 <text x="253.5" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">設定を変える</text>

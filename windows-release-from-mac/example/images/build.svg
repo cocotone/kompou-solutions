@@ -46,7 +46,7 @@
 <rect x="696" y="226" width="276" height="58" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
 <rect x="696" y="226" width="4" height="58" fill="#1a47b8"/>
 <text x="710" y="249.5" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12.5" font-weight="600" fill="#14398f">preview/</text>
-<text x="710" y="268.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">インストーラの画面の画像</text>
+<text x="710" y="268.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">インストーラーの画面の画像</text>
 <path d="M280 124 L308 124" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="314,124 306.8,120.5 306.8,127.5" fill="#3361d8"/>
 <path d="M650 358.1 L673 358.1 L673 255.9 L686 255.9" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="692,255.9 684.8,252.4 684.8,259.4" fill="#3361d8"/>
 <rect x="28" y="408.1" width="944" height="74.3" fill="#ffffff" stroke="#5f84e6" stroke-width="1"/>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 425" width="1000" height="425" role="img" aria-label="サンプルの中で起きること">
 <title>サンプルの中で起きること</title>
-<desc>入力：src-tauri/、ui/、installer.ts。工程：Windows 版を作る → Mac 版を作る → インストーラを作る。成果物：memo.msi、memo.pkg、memo.dmg。検査：Memo.exe と Memo.app が、決めた場所に入っている、Mac 版が、Intel と Apple シリコンの両方に対応している</desc>
+<desc>入力：src-tauri/、ui/、installer.ts。工程：Windows 版を作る → Mac 版を作る → インストーラーを作る。成果物：memo.msi、memo.pkg、memo.dmg。検査：Memo.exe と Memo.app が、決めた場所に入っている、Mac 版が、Intel と Apple シリコンの両方に対応している</desc>
 <rect width="1000" height="425" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">サンプルの中で起きること</text>
 <path d="M284.1 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
@@ -28,7 +28,7 @@
 <path d="M348 231.1 L348 239.1" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="348,245.1 351.5,237.8 344.5,237.8" fill="#3361d8"/>
 <rect x="320" y="245.1" width="330" height="63.5" fill="#14398f"/>
 <text x="348" y="282" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="15" font-weight="600" fill="#9db5f2" text-anchor="middle">03</text>
-<text x="378" y="271.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">インストーラを作る</text>
+<text x="378" y="271.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">インストーラーを作る</text>
 <text x="378" y="290.9" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12" font-weight="500" fill="#d9e2fa">kompou build</text>
 <rect x="696" y="90" width="276" height="58" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
 <rect x="696" y="90" width="4" height="58" fill="#1a47b8"/>

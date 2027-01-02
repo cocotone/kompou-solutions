@@ -11,7 +11,7 @@ build_macos() {
   local a
   for a in aarch64 x86_64; do (cd app && cargo build --release --target $a-apple-darwin); done
 }
-# .app は決まった形のフォルダなので、自分で組み立てる
+# .app は決まった形のフォルダーなので、自分で組み立てる
 collect() {
   rm -rf dist; mkdir -p dist/Palette.app/Contents/MacOS
   cp app/target/x86_64-pc-windows-msvc/release/palette.exe dist/Palette.exe

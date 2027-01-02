@@ -18,7 +18,7 @@
 <rect x="58" y="246.8" width="4" height="100.8" fill="#1a47b8"/>
 <circle cx="96" cy="284.8" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="82.7" y="271.4" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
 <text x="128" y="277" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">リリースの担当者</text>
-<text x="128" y="299.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">インストーラを作る</text>
+<text x="128" y="299.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">インストーラーを作る</text>
 <path d="M128 310.4 H436" fill="none" stroke="#d5dcec" stroke-width="1" />
 <path d="M128 324.4 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
 <text x="148" y="329.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">手順が 1 か所にまとまる</text>

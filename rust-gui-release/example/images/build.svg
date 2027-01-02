@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 503" width="1000" height="503" role="img" aria-label="サンプルの中で起きること">
 <title>サンプルの中で起きること</title>
-<desc>入力：app/、Info.plist、installer.ts。工程：Windows 版を作る → Mac 版を 2 種類作る → 1 つの .app に組み立てる → インストーラを作る。成果物：palette.msi、palette.pkg、palette.dmg。検査：アプリが、MSI と pkg の決めた場所に入っている、Mac 版が両方の CPU に対応し、版の番号を答える</desc>
+<desc>入力：app/、Info.plist、installer.ts。工程：Windows 版を作る → Mac 版を 2 種類作る → 1 つの .app に組み立てる → インストーラーを作る。成果物：palette.msi、palette.pkg、palette.dmg。検査：アプリが、MSI と pkg の決めた場所に入っている、Mac 版が両方の CPU に対応し、版の番号を答える</desc>
 <rect width="1000" height="503" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">サンプルの中で起きること</text>
 <path d="M284.1 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
@@ -33,7 +33,7 @@
 <path d="M348 308.6 L348 316.6" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="348,322.6 351.5,315.4 344.5,315.4" fill="#3361d8"/>
 <rect x="320" y="322.6" width="330" height="63.5" fill="#14398f"/>
 <text x="348" y="359.5" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="15" font-weight="600" fill="#9db5f2" text-anchor="middle">04</text>
-<text x="378" y="349.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">インストーラを作る</text>
+<text x="378" y="349.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">インストーラーを作る</text>
 <text x="378" y="368.5" font-family="'Cascadia Mono',Consolas,'SFMono-Regular',Menlo,monospace" font-size="12" font-weight="500" fill="#d9e2fa">kompou build</text>
 <rect x="696" y="90" width="276" height="58" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
 <rect x="696" y="90" width="4" height="58" fill="#1a47b8"/>

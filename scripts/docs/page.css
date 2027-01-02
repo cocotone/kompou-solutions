@@ -1,6 +1,6 @@
 /* 生成する HTML のスタイル。
-   色、書体、余白、部品の形は、kompou の公式サイト（kompou-site の cocotone.css と「導入資料」）に合わせている。
-   角丸は使わず、細い罫線と柔らかい影でまとめる。色は kompou の青。ティールは COCOTONE のロゴだけに使う */
+   色、書体、余白、部品の形は、Kompou の公式サイト（kompou-site の cocotone.css と「導入資料」）に合わせている。
+   角丸は使わず、細い罫線と柔らかい影でまとめる。色は Kompou の青。ティールは COCOTONE のロゴだけに使う */
 :root{
   --bg:#ffffff; --band:#f3f5fb; --card:#ffffff; --gray:#eceff8;
   --blue:#1a47b8; --blue-deep:#14398f; --blue-mid:#3361d8; --blue-soft:#5f84e6; --blue-pale:#c9d6f7; --blue-wash:#e8eefd;

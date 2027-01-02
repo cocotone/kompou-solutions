@@ -13,7 +13,7 @@ end
 
 function love.load(args)
   for _, a in ipairs(args) do selftest = selftest or a == "--selftest" end
-  -- 記録は、LÖVE が利用者ごとのフォルダに置く。インストール先（Program Files など）には書き込めない
+  -- 記録は、LÖVE が利用者ごとのフォルダーに置く。インストール先（Program Files など）には書き込めない
   best = tonumber((love.filesystem.read("best.txt"))) or 0
   reset()
 end

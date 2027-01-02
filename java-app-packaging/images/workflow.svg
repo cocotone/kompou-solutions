@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="1000" height="460" role="img" aria-label="アプリを作ってから利用者に届くまで">
 <title>アプリを作ってから利用者に届くまで</title>
-<desc>1. 開発者：アプリを直す（Java のソース） 2. 作成用の PC 1 台：アプリをまとめる（ledger.jar） 3. 作成用の PC 1 台：実行環境を作る（jlink を OS ごとに） 4. 作成用の PC 1 台：インストーラを作る（MSI、pkg、dmg） 5. 開発者：実機で確かめる（Java のない PC で） 6. 利用者：入れて使う（ledger コマンド）</desc>
+<desc>1. 開発者：アプリを直す（Java のソース） 2. 作成用の PC 1 台：アプリをまとめる（ledger.jar） 3. 作成用の PC 1 台：実行環境を作る（jlink を OS ごとに） 4. 作成用の PC 1 台：インストーラーを作る（MSI、pkg、dmg） 5. 開発者：実機で確かめる（Java のない PC で） 6. 利用者：入れて使う（ledger コマンド）</desc>
 <rect width="1000" height="460" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">アプリを作ってから利用者に届くまで</text>
 <path d="M383.2 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
@@ -38,7 +38,7 @@
 <rect x="570" y="209.8" width="116" height="104.1" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
 <rect x="570" y="209.8" width="116" height="3" fill="#1a47b8"/>
 <text x="580" y="233.8" font-family="Orbitron,Eurostile,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a47b8" letter-spacing=".1em">04</text>
-<text x="580" y="255.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">インストーラを</text>
+<text x="580" y="255.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">インストーラーを</text>
 <text x="580" y="276" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">作る</text>
 <text x="580" y="296.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="11.5" font-weight="500" fill="#3a4253">MSI、pkg、dmg</text>
 <rect x="708" y="80" width="116" height="101.8" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>

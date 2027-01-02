@@ -11,7 +11,7 @@
 
 ## 課題
 
-Tauri は Mac からでも、setup.exe 形式のインストーラなら作れます。しかし、企業の一括配布でよく使われる MSI は、Windows でしか作れません。
+Tauri は Mac からでも、setup.exe 形式のインストーラーなら作れます。しかし、企業の一括配布でよく使われる MSI は、Windows でしか作れません。
 
 ## 従来の方法とコスト
 
@@ -21,24 +21,24 @@ Tauri は Mac からでも、setup.exe 形式のインストーラなら作れ�
 | 金額 | TODO（要確認）：Windows 機か VM の費用、CI の月間の利用分数 |
 | 工数 | TODO（要確認）：1 回のリリースで Windows 側の作業にかかる時間 |
 
-## kompou での方法
+## Kompou での方法
 
-アプリのビルドは Tauri に任せ、インストーラを作る部分だけを kompou に置き換えます。Mac 1 台で、Windows 用の MSI と Mac 用の pkg / dmg がそろいます。
+アプリのビルドは Tauri に任せ、インストーラーを作る部分だけを Kompou に置き換えます。Mac 1 台で、Windows 用の MSI と Mac 用の pkg / dmg がそろいます。
 
-![図：企業向けの Windows 版の、これまでとこれから。これまでは、MSI のためだけに、Windows の環境が必要になる。kompou を使うと、アプリの作り方は変えずに、最後の工程だけを置き換える。](./images/before-after.svg)
+![図：企業向けの Windows 版の、これまでとこれから。これまでは、MSI のためだけに、Windows の環境が必要になる。Kompou を使うと、アプリの作り方は変えずに、最後の工程だけを置き換える。](./images/before-after.svg)
 
-![図：アプリを直してから企業に届くまで。開発者が「アプリを直す」 → Mac 1 台が「Windows 版を作る」 → Mac 1 台が「Mac 版を作る」 → Mac 1 台が「インストーラを作る」 → 検証用の Windowsが「動作を確かめる」 → 開発者が「署名して渡す」](./images/workflow.svg)
+![図：アプリを直してから企業に届くまで。開発者が「アプリを直す」 → Mac 1 台が「Windows 版を作る」 → Mac 1 台が「Mac 版を作る」 → Mac 1 台が「インストーラーを作る」 → 検証用の Windowsが「動作を確かめる」 → 開発者が「署名して渡す」](./images/workflow.svg)
 
 ## 効果
 
-| 項目 | 従来 | kompou 導入後 |
+| 項目 | 従来 | Kompou 導入後 |
 | --- | --- | --- |
 | 必要な環境 | Mac + Windows 環境 | Mac だけ |
 | 作れる Windows 版の形式（Mac だけの場合） | setup.exe | setup.exe と MSI |
-| 金額 | 上の表の TODO を調べて記入 | kompou は無料（MIT ライセンス）。TODO（要確認）：導入の作業にかかる費用 |
+| 金額 | 上の表の TODO を調べて記入 | Kompou は無料（MIT ライセンス）。TODO（要確認）：導入の作業にかかる費用 |
 | 工数 | 上の表の TODO を調べて記入 | TODO（要確認）：試作で測る |
 
-setup.exe で足りているなら、kompou を使わずに Tauri の機能だけで済みます。MSI が必要な場合に効果があります。
+setup.exe で足りているなら、Kompou を使わずに Tauri の機能だけで済みます。MSI が必要な場合に効果があります。
 
 ![図：Mac だけで作れる形式](./images/formats.svg)
 
@@ -49,7 +49,7 @@ setup.exe で足りているなら、kompou を使わずに Tauri の機能だ�
 - サンプルと手順：[example/](./example/)
 - 所要時間とサイズ：[ビルド検証の記録](../docs/build-report.md)
 
-作った pkg / dmg の動作対象は、macOS 13 以降です（kompou 1.4.3 の文書による）。
+作った pkg / dmg の動作対象は、macOS 13 以降です（Kompou 1.4.3 の文書による）。
 
 ## 関連資料
 

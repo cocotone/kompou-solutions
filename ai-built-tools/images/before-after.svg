@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 467" width="1000" height="467" role="img" aria-label="AI で作ったツールを渡すときの、これまでとこれから">
 <title>AI で作ったツールを渡すときの、これまでとこれから</title>
-<desc>これまで：ツールができる → 配り方を調べる → ここで止まる。便利なツールが、作った人の PC だけで動いている kompou を使うと：ツールができる → 1 コマンドで作成 → 人が確かめて署名 → みんなが使う。作ったツールが、ほかの人に渡せる形になる</desc>
+<desc>これまで：ツールができる → 配り方を調べる → ここで止まる。便利なツールが、作った人の PC だけで動いている Kompou を使うと：ツールができる → 1 コマンドで作成 → 人が確かめて署名 → みんなが使う。作ったツールが、ほかの人に渡せる形になる</desc>
 <rect width="1000" height="467" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">AI で作ったツールを渡すときの、これまでとこれから</text>
 <path d="M536.2 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
@@ -21,7 +21,7 @@
 <path d="M166 218.3 l9 9 M175 218.3 l-9 9" fill="none" stroke="#a8433f" stroke-width="2" />
 <text x="192" y="226.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#a8433f">便利なツールが、作った人の PC だけで動いている</text>
 <rect x="28" y="265.2" width="944" height="181.2" fill="#14398f"/>
-<text x="97" y="350" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">kompou</text>
+<text x="97" y="350" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Kompou</text>
 <text x="97" y="373.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">を使うと</text>
 <circle cx="253.5" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="238.4" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="14" width="30" height="22"/><path d="M24 7v7M18 23h.01M30 23h.01M18 30h12M5 22v6M43 22v6"/></g></svg>
 <text x="253.5" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">ツールができる</text>

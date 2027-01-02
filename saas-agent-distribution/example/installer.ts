@@ -37,7 +37,7 @@ const agent: { [id: string]: ComponentSpec<string, string> } = mac
           },
         ],
       },
-      // 設定のフォルダ：管理者とエージェントだけが読める
+      // 設定のフォルダー：管理者とエージェントだけが読める
       DataFolder: {
         directory: "DATA",
         feature: "Agent",

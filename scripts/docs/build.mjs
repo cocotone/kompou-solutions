@@ -44,7 +44,7 @@ let current = ''; // いま変換しているファイル（エラーの表示�
 // GitHub の見出しの id と同じ付け方
 const slug = (s) => s.replace(/`/g, '').trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}\p{Pc}\- ]/gu, '').replace(/ /g, '-');
 
-// HTML を作る Markdown と、その README があるフォルダへのリンクは、HTML に向ける
+// HTML を作る Markdown と、その README があるフォルダーへのリンクは、HTML に向ける
 function link(href, dir) {
   if (/^(https?:|#)/.test(href)) return href;
   const [file, hash] = href.split('#');
@@ -86,7 +86,7 @@ function table(rows, dir) {
   const cells = (r) => r.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|'));
   const head = cells(rows[0]);
   const right = cells(rows[1]).map((c) => /^-+:$/.test(c));
-  const cls = head.map((h, i) => [/^(kompou )?導入後$/.test(h) && 'hi', right[i] && 'r'].filter(Boolean).join(' '));
+  const cls = head.map((h, i) => [/^(Kompou )?導入後$/.test(h) && 'hi', right[i] && 'r'].filter(Boolean).join(' '));
   const at = (i) => (cls[i] ? ` class="${cls[i]}"` : '');
   return `<div class="tbl scroll${head.length > 4 ? ' wide' : ''}" tabindex="0"><table>
 <thead><tr>${head.map((h, i) => `<th scope="col"${at(i)}>${inline(h, dir)}</th>`).join('')}</tr></thead>
@@ -149,7 +149,7 @@ function blocks(lines, dir) {
 // ---------- ページ ----------
 
 const EN = {
-  対象: 'Who', 課題: 'Issue', 従来の方法とコスト: 'Before', 'kompou での方法': 'Solution', 効果: 'Benefit',
+  対象: 'Who', 課題: 'Issue', 従来の方法とコスト: 'Before', 'Kompou での方法': 'Solution', 効果: 'Benefit',
   配布先ごとの条件: 'Conditions', 導入前に決めること: 'Decisions', 技術的な検証: 'Evidence', 関連資料: 'Related',
   このサンプルで確かめられること: 'Overview', 必要なもの: 'Requirements', 手順: 'Steps', 確認方法: 'Check',
   配るもの: 'Contents', 中身: 'Contents', 証明書について: 'Certificate', 入れる場所: 'Locations', 流れ: 'Flow',
@@ -157,11 +157,11 @@ const EN = {
   'ほかの GUI ライブラリの結果': 'Libraries', この方法の限界: 'Limits', '実際に公開されている MSI での結果': 'Result',
   'ほかのゲームエンジンで使うには': 'Other Engines',
   ユースケース一覧: 'Use Cases', 読み方: 'Guide', ディレクトリ構成: 'Structure', ユースケースを追加するには: 'Contribute',
-  こんなお客様に: 'For You', お困りごと: 'Issue', 'kompou で解決': 'Solution', 導入前と導入後: 'Before / After',
+  こんなお客様に: 'For You', お困りごと: 'Issue', 'Kompou で解決': 'Solution', 導入前と導入後: 'Before / After',
   期待できる効果: 'Benefit', 検証の状況: 'Evidence', 次のステップ: 'Next Step',
   結論: 'Summary', 環境: 'Environment', 結果: 'Result', 追加で確かめたこと: 'More Checks',
   失敗の原因と切り分け: 'Failures', 未検証の項目: 'Not Yet', 表を更新するには: 'Update',
-  現状の追記: 'Update', 確かめ方: 'Method', 'kompou の実際の仕様': 'Specs', '企画書・スライドとの食い違いと修正案': 'Differences',
+  現状の追記: 'Update', 確かめ方: 'Method', 'Kompou の実際の仕様': 'Specs', '企画書・スライドとの食い違いと修正案': 'Differences',
   ユースケースごとの判断: 'Decisions', 作業計画: 'Plan', 実装して分かったこと: 'Learned', 出典: 'Sources',
   提案の一覧: 'Overview', 'v1.3.0 を公開する': 'Release', 'pkg / dmg の正式対応の条件を決める': 'Support',
   '`cargo kompou` を提供する': 'Cargo', '公式の GitHub Action を提供する': 'CI', 'MDM 向けのプリセットと登録情報の出力': 'MDM',
@@ -175,6 +175,7 @@ const EN = {
 const css = fs.readFileSync(path.join(HERE, 'page.css'), 'utf8');
 const corpSymbol = fs.readFileSync(path.join(HERE, 'assets/cocotone-logo.symbol.svg'), 'utf8').trim();
 const kompouLogo = fs.readFileSync(path.join(HERE, 'assets/kompou-logo.svg'), 'utf8');
+const kompouView = kompouLogo.match(/viewBox="([^"]+)"/)[1];
 const kompouDefs = kompouLogo.match(/<defs>[\s\S]*?<\/defs>/)[0];
 const kompouBody = kompouLogo.replace(/^[\s\S]*?<\/defs>/, '').replace(/<\/svg>\s*$/, '').trim();
 // ロゴの左にある、梱包の箱だけを取り出したもの
@@ -191,8 +192,8 @@ for (const dir of Object.keys(cases)) if (!list.some((c) => c.dir === dir)) prob
 // docs/build-report.md の表から、作った記録を取る
 const report = read('docs/build-report.md');
 const measured = report.match(/計測日：(\S+)/)[1];
-const version = report.match(/^\| kompou \| (\d+\.\d+\.\d+)/m)[1]; // 「環境」の表の kompou の版
-const measuredWith = `kompou ${version}<br>${measured}`;
+const version = report.match(/^\| Kompou \| (\d+\.\d+\.\d+)/m)[1]; // 「環境」の表の Kompou の版
+const measuredWith = `Kompou ${version}<br>${measured}`;
 const packages = [...report.matchAll(/^\| ([a-z0-9-]+) \| (MSI|pkg|dmg) \| (\S+) \| (\S+) \| (\S+) \| ([^|]+) \| `([^`]+)` \| ([^|]+) \|$/gm)]
   .map(([, dir, type, host, result, time, size, file, note]) => ({ dir, type, host, result, time: Number(time), size, file, note }));
 
@@ -204,7 +205,7 @@ const card = (en, title, mark, items) => `<aside class="record" aria-label="${ti
 <dl>${items.map(([k, v, c]) => `<dt>${k}</dt><dd${c ? ` class="${c}"` : ''}>${v}</dd>`).join('')}</dl>
 </aside>`;
 
-// 表紙の絵：配りたいものが箱に入り、インストーラなどになる。中身は cases.mjs の covers
+// 表紙の絵：配りたいものが箱に入り、インストーラーなどになる。中身は cases.mjs の covers
 const SLOTS = { 1: [[260, 34]], 2: [[140, 48], [380, 48]], 3: [[92, 62], [260, 34], [428, 62]], 4: [[74, 62], [196, 34], [324, 34], [446, 62]] };
 function packingArt(dir) { // ユースケース名か、ページの種類
   const { C, icon, text, arrow } = figures;
@@ -212,7 +213,7 @@ function packingArt(dir) { // ユースケース名か、ページの種類
   const { items, outs, badge, aria: said } = covers[dir], at = SLOTS[items.length];
   const label = (x, y, s, o = {}) => text(x, y, s, { size: 13, weight: 700, fill: C.deep, anchor: 'middle', ...o }).svg;
   const xs = outs.length === 1 ? [160] : [44, 276];
-  const aria = said ?? `${items.map(([, s]) => s).join('、')}を kompou に渡すと、${outs.map(([, s, f]) => `${s} ${f}`).join('と、')}ができる`;
+  const aria = said ?? `${items.map(([, s]) => s).join('、')}を Kompou に渡すと、${outs.map(([, s, f]) => `${s} ${f}`).join('と、')}ができる`;
   return `<svg class="art" viewBox="0 0 520 462" role="img" aria-label="${esc(aria)}">
 <circle cx="260" cy="236" r="172" fill="#ffffff" stroke="${C.edge}"/>
 <circle cx="260" cy="236" r="194" fill="none" stroke="${C.pale}" stroke-dasharray="2 10" stroke-linecap="round"/>
@@ -242,9 +243,9 @@ const strip = (en, title, mark, items) => `<aside class="record strip" aria-labe
 function recordFor(dir, kind) {
   if (kind === 'root') {
     return strip('Build Record', '作成の記録', seal(packages), [
-      ['サンプル', `${list.length} 件すべて作成<small>インストーラは計 ${packages.length} 個</small>`],
+      ['サンプル', `${list.length} 件すべて作成<small>インストーラーは計 ${packages.length} 個</small>`],
       ['環境', `Mac 1 台<small>${measuredWith}</small>`],
-      ['kompou の料金', '無料<small>MIT ライセンスのオープンソース</small>'],
+      ['Kompou の料金', '無料<small>MIT ライセンスのオープンソース</small>'],
       ['実機への導入', '未検証<small>Windows と Mac で、これから確かめる</small>', 'yet'],
     ]);
   }
@@ -253,7 +254,7 @@ function recordFor(dir, kind) {
     const n = (t) => packages.filter((p) => p.type === t).length;
     return strip('Build Record', '検証の記録', seal(packages), [
       ['サンプル', `${new Set(packages.map((p) => p.dir)).size} 件`],
-      ['インストーラ', `${packages.length} 個中 ${ok} 個が成功<small>MSI ${n('MSI')}、pkg ${n('pkg')}、dmg ${n('dmg')}</small>`],
+      ['インストーラー', `${packages.length} 個中 ${ok} 個が成功<small>MSI ${n('MSI')}、pkg ${n('pkg')}、dmg ${n('dmg')}</small>`],
       ['環境', `Mac 1 台<small>${measuredWith}</small>`],
       ['実機への導入', '未検証<small>Windows と Mac で、これから確かめる</small>', 'yet'],
     ]);
@@ -261,7 +262,7 @@ function recordFor(dir, kind) {
   if (kind === 'findings') {
     const n = read('docs/findings.md').match(/^\| \d+ \| /gm).length;
     return strip('Research', '調査の記録', '', [
-      ['対象', 'kompou 1.3.0<small>調査時は公開前。1.4.3 での現状を追記</small>'],
+      ['対象', 'Kompou 1.3.0<small>調査時は公開前。1.4.3 での現状を追記</small>'],
       ['修正案', `${n} 件<small>企画書とスライドの記述について</small>`],
       ['ユースケース', '成り立たないものはなし<small>営業資料に書く前に直す前提は複数ある</small>'],
       ['MDM での配布', '未検証<small>公式文書の条件だけを確認</small>', 'yet'],
@@ -277,7 +278,7 @@ function recordFor(dir, kind) {
   }
   if (kind === 'setup') {
     return strip('Requirements', '使うもの', '', [
-      ['kompou', `1.3.0 以降<small>最新版を推奨。検証は ${version}</small>`],
+      ['Kompou', `1.3.0 以降<small>最新版を推奨。検証は ${version}</small>`],
       ['そのほか', 'jq、bash<small>サンプルごとの追加は、各サンプルの手順に記載</small>'],
       ['全部をビルド', `<code>scripts/build-all</code><small>Apple M4 の Mac で<br>${report.match(/全体で (.+?)かかりました/)[1]}</small>`],
     ]);
@@ -335,13 +336,13 @@ function page(file, kind, caseDir) {
   const notice = one ? '' : blocks(intro.filter((l) => l.startsWith('>')), dir);
   const who = src.match(/^- \*\*誰が\*\*：(.+)$/m);
   const kicker = {
-    root: () => 'どの OS からでも、Windows と Mac のインストーラを', report: () => '何を確かめ、何がまだか',
+    root: () => 'どの OS からでも、Windows と Mac のインストーラーを', report: () => '何を確かめ、何がまだか',
     findings: () => '企画書の前提は、実際に成り立つか', proposals: () => '足りない機能と、その直し方', setup: () => 'サンプルを動かすエンジニアの方へ',
     case: () => `対象：${esc(who[1])}`, example: () => `サンプルと手順 ／ ${esc(item.title)}`, sales: () => `営業資料 ／ ${esc(item.title)}`,
   }[kind]();
   const title = h1.replace(/^サンプル：/, '');
   const btn = (href, label, primary) => `<a class="btn${primary ? ' primary' : ''}" href="${href}">${label}</a>`;
-  const btns = kind === 'root' ? [btn('#ユースケース一覧', 'ユースケースを見る', 1), btn('https://cocotone.github.io/kompou/', 'kompou の公式サイト')]
+  const btns = kind === 'root' ? [btn('#ユースケース一覧', 'ユースケースを見る', 1), btn('https://cocotone.github.io/kompou/', 'Kompou の公式サイト')]
     : kind === 'report' ? [btn('#結果', '結果を見る', 1), btn('#未検証の項目', '未検証の項目')]
     : kind === 'findings' ? [btn('#結論', '結論を見る', 1), btn('#2-企画書スライドとの食い違いと修正案', '食い違いと修正案')]
     : kind === 'proposals' ? [btn('#提案の一覧', '提案の一覧を見る', 1), btn('./findings.html', '調査結果')]
@@ -382,10 +383,10 @@ ${i === 0 && notice ? `${notice}\n` : ''}${blocks(s.lines, dir)}
   const cover = kind !== 'example'; // 箱の絵を大きく置くページ。サンプルには、作れるものの表を置く
   const label = { root: 'ソリューション集', case: 'ユースケース', example: 'サンプル', sales: '営業資料', report: '検証の記録', findings: '調査結果', proposals: '提案', setup: '準備' }[kind];
   const desc = esc((one ? intro.find((l) => l.startsWith('> ')).slice(2) : {
-    root: 'kompou で解決できる課題を、ユースケースごとに図と動くサンプルでまとめた資料です。',
-    report: 'kompou のサンプルで、何を確かめ、何が未検証かの記録です。',
-    findings: 'kompou の実際の仕様と、企画書との食い違い、その修正案です。',
-    proposals: 'サンプルを作って分かった、kompou 本体への改善の提案です。',
+    root: 'Kompou で解決できる課題を、ユースケースごとに図と動くサンプルでまとめた資料です。',
+    report: 'Kompou のサンプルで、何を確かめ、何が未検証かの記録です。',
+    findings: 'Kompou の実際の仕様と、企画書との食い違い、その修正案です。',
+    proposals: 'サンプルを作って分かった、Kompou 本体への改善の提案です。',
     setup: 'サンプルを動かす準備と、実機での確認の手順です。',
     example: `${item?.title}：サンプルの手順と確認方法`, sales: `${item?.title}：${item?.gain}`,
   }[kind]).replace(/[`*]/g, ''));
@@ -396,7 +397,7 @@ ${i === 0 && notice ? `${notice}\n` : ''}${blocks(s.lines, dir)}
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(h1.replace(/`/g, ''))} | ${kind === 'root' ? 'COCOTONE' : 'kompou solutions'}</title>
+<title>${esc(h1.replace(/`/g, ''))} | ${kind === 'root' ? 'COCOTONE' : 'Kompou solutions'}</title>
 <meta name="description" content="${desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -405,10 +406,10 @@ ${i === 0 && notice ? `${notice}\n` : ''}${blocks(s.lines, dir)}
 ${css}</style>
 </head>
 <body>
-<svg class="defs" aria-hidden="true">${kompouDefs}${corpSymbol}<symbol id="kompou-logo" viewBox="0 0 635 171">${kompouBody}</symbol><symbol id="kompou-box" viewBox="3 6 42 39">${kompouBox}</symbol></svg>
+<svg class="defs" aria-hidden="true">${kompouDefs}${corpSymbol}<symbol id="kompou-logo" viewBox="${kompouView}">${kompouBody}</symbol><symbol id="kompou-box" viewBox="3 6 42 39">${kompouBox}</symbol></svg>
 <header class="top"><div class="wrap">
 <a class="logo" href="https://www.cocotone.jp/" aria-label="株式会社COCOTONE"><svg viewBox="0 0 182 26" aria-hidden="true"><use href="#cctn-logo"/></svg></a>
-<a class="prod" href="https://cocotone.github.io/kompou/" aria-label="kompou の公式サイト"><svg viewBox="0 0 635 171" aria-hidden="true"><use href="#kompou-logo"/></svg></a><span class="doclabel">${label}</span>
+<a class="prod" href="https://cocotone.github.io/kompou/" aria-label="Kompou の公式サイト"><svg viewBox="${kompouView}" aria-hidden="true"><use href="#kompou-logo"/></svg></a><span class="doclabel">${label}</span>
 <nav aria-label="資料の切り替え">${nav.map(([h, t, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 </div></header>
 <main>
@@ -419,7 +420,7 @@ ${packingCells()}<div class="orbs" aria-hidden="true"><i style="width:760px;heig
 <div>
 ${kind === 'example' ? '<svg class="mark" viewBox="0 0 42 39" aria-hidden="true"><use href="#kompou-box"/></svg>' : ''}<div class="kicker">${kicker}</div>
 ${kind === 'root'
-    ? `<h1 class="brand" aria-label="${esc(title)}"><svg viewBox="0 0 635 171" aria-hidden="true"><use href="#kompou-logo"/></svg><span aria-hidden="true">Solutions</span></h1>`
+    ? `<h1 class="brand" aria-label="${esc(title)}"><svg viewBox="${kompouView}" aria-hidden="true"><use href="#kompou-logo"/></svg><span aria-hidden="true">Solutions</span></h1>`
     : `<h1>${phrases(inline(title, dir))}</h1>`}
 ${introHtml}
 <div class="btns">${btns.join('')}</div>

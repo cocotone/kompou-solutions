@@ -21,7 +21,7 @@ StarGo と StarLua は、左右の矢印キーで動かします。StarTetra の
 ## 必要なもの
 
 - macOS（Linux と Windows でも動く作りだが、未検証）
-- kompou、`jq`（[共通の準備](../../docs/setup.md)）
+- Kompou、`jq`（[共通の準備](../../docs/setup.md)）
 - Go 1.25 以降
 - `curl`、`zip`、`unzip`（macOS には標準で入っている）
 
@@ -36,7 +36,7 @@ C コンパイラや Windows SDK は要りません。初回だけ、Ebitengine 
 1. StarGo と StarTetra を、Windows 用と Mac 用（Intel と Apple シリコン）にビルドする
 2. LÖVE の配布物を取得し、ハッシュを確かめる（[fetch-love.sh](./love/fetch-love.sh)）
 3. StarLua を組み立てる。Windows 用は `love.exe` の後ろにゲームをつなげ、Mac 用は `.app` の中にゲームを置く
-4. kompou で、それぞれ MSI / pkg / dmg にする
+4. Kompou で、それぞれ MSI / pkg / dmg にする
 5. pkg から Mac 版を取り出し、`--selftest` で起動する。**1〜2 秒ずつ、ゲームの画面が 3 回開きます**（音は出ません）
 
 LÖVE の保存先は `.tools/love` です。`LOVE_CACHE_DIR` で変えられます。
@@ -54,7 +54,7 @@ LÖVE の保存先は `.tools/love` です。`LOVE_CACHE_DIR` で変えられま
 | 一時停止 | P、Esc | START |
 | 音の入り切り、全画面 | M、F | なし |
 
-インストーラを作らずに遊ぶには、次のようにします。
+インストーラーを作らずに遊ぶには、次のようにします。
 
 ```sh
 cd tetra3d
@@ -76,14 +76,14 @@ go run .
 ## 組み込むときの注意
 
 - **`upgradeCode` を作り直す**：製品を見分ける番号です。`kompou guid` で最初に 1 回だけ作り、以後は変えません。
-- **記録の保存先**：インストール先には、一般の利用者の権限では書き込めません。このサンプルは、利用者ごとのフォルダに保存します。アンインストールしても、記録は残ります。
+- **記録の保存先**：インストール先には、一般の利用者の権限では書き込めません。このサンプルは、利用者ごとのフォルダーに保存します。アンインストールしても、記録は残ります。
 - **アイコン**：このサンプルでは設定していません。Windows の StarLua には、LÖVE のアイコンが付きます。配布するときは、自分のゲームのものに変えます。
 - **署名の順番**：LÖVE の Windows 版は、ゲームをつなげた**後に**署名します。Mac 版を公証に出すには、中のフレームワークにも署名が必要です。どちらも未検証です。
 - **使用許諾**：エンジンや、中で使われているライブラリの表記を一緒に配ります。このサンプルは、`licenses.txt`（Ebitengine、tetra3d など）と `license.txt`（LÖVE）を入れています。
 
 ## ほかのゲームエンジンで使うには
 
-書き出したフォルダを次の場所に置き、[love/installer.ts](./love/installer.ts) の名前と識別子を変えます。
+書き出したフォルダーを次の場所に置き、[love/installer.ts](./love/installer.ts) の名前と識別子を変えます。
 
 | 置き場所 | 置くもの |
 | --- | --- |

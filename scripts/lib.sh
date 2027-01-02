@@ -4,10 +4,10 @@
 #   begin <ユースケース名>
 #   need cargo "Rust を入れる：https://rustup.rs"     足りなければスキップ（終了コード 77）
 #   step "<説明>" <コマンド...>                        パッケージング以外の工程。時間を記録する
-#   pack <msi|pkg|dmg> <出力ファイル> [kompou の引数...]  ビルドし、成果物を検査して記録する
+#   pack <msi|pkg|dmg> <出力ファイル> [Kompou の引数...]  ビルドし、成果物を検査して記録する
 #
 # 環境変数：
-#   KOMPOU          使う kompou のパス（省略時は自動で探す）
+#   KOMPOU          使う Kompou のパス（省略時は自動で探す）
 #   KOMPOU_RESULTS  結果を追記する TSV（build-all が設定する）
 
 set -euo pipefail
@@ -27,7 +27,7 @@ case "$(uname -s)" in
   *) HOST_OS=Windows ;;
 esac
 
-# pkg / dmg を作れる kompou を探す：KOMPOU → PATH → 参照資料の中の配布物
+# pkg / dmg を作れる Kompou を探す：KOMPOU → PATH → 参照資料の中の配布物
 # 1.3.0 より前の版は MSI しか作れないので、見つけても使わない
 can_build_pkg() { "$1" targets --json 2>/dev/null | jq -e '.targets[] | select(.name == "pkg" and .available)' >/dev/null 2>&1; }
 find_kompou() {
@@ -39,7 +39,7 @@ find_kompou() {
   for c in "$(command -v kompou || true)" "$ROOT"/.ref/kompou-*/bin/kompou; do
     if [ -x "$c" ] && can_build_pkg "$c"; then KOMPOU=$c; export KOMPOU; return 0; fi
   done
-  die "pkg / dmg に対応した kompou（1.3.0 以降）が見つからない。環境変数 KOMPOU にパスを設定する"
+  die "pkg / dmg に対応した Kompou（1.3.0 以降）が見つからない。環境変数 KOMPOU にパスを設定する"
 }
 
 # 経過時間用の時計。PC がスリープしている間は進まない（macOS は CLOCK_UPTIME_RAW、ほかは CLOCK_MONOTONIC）
@@ -125,7 +125,7 @@ pkg_paths() {
   (cd "$tmp/x" && find . -path '*/Payload/*' \( -type f -o -type l \) | sed 's|^\./[^/]*/Payload||' | sort)
   rm -rf "$tmp"
 }
-# pkg の中身を、インストール後と同じフォルダ構成で取り出す（macOS のみ）
+# pkg の中身を、インストール後と同じフォルダー構成で取り出す（macOS のみ）
 extract_pkg() {
   local tmp p; tmp=$(mktemp -d)
   pkgutil --expand-full "$1" "$tmp/x" >/dev/null
@@ -133,7 +133,7 @@ extract_pkg() {
   for p in "$tmp"/x/*/Payload; do ditto "$p" "$2"; done
   rm -rf "$tmp"
 }
-# Go のプログラムを 1 つの OS・CPU 向けにビルドする：go_build <フォルダ> <os> <arch> <出力> [ldflags]
+# Go のプログラムを 1 つの OS・CPU 向けにビルドする：go_build <フォルダー> <os> <arch> <出力> [ldflags]
 go_build() {
   local out; out=$(cd "$(dirname "$4")" && pwd)/$(basename "$4")
   (cd "$1" && CGO_ENABLED=0 GOOS=$2 GOARCH=$3 go build -trimpath -ldflags "-s -w ${5:-}" -o "$out" .)

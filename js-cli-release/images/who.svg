@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 398" width="1000" height="398" role="img" aria-label="誰が作り、誰が助かるか">
 <title>誰が作り、誰が助かるか</title>
-<desc>ツールを作るチーム：JavaScript の開発者は「使い慣れた言語のまま、広く配れる」、社内の窓口は「Node.js の入れ方を案内しなくてよい」。使う人たち：情シスは「MSI や pkg として一括で配れる」、開発者以外の社員は「インストーラを開くだけで使える」</desc>
+<desc>ツールを作るチーム：JavaScript の開発者は「使い慣れた言語のまま、広く配れる」、社内の窓口は「Node.js の入れ方を案内しなくてよい」。使う人たち：情シスは「MSI や pkg として一括で配れる」、開発者以外の社員は「インストーラーを開くだけで使える」</desc>
 <rect width="1000" height="398" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">誰が作り、誰が助かるか</text>
 <path d="M264.2 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
@@ -42,7 +42,7 @@
 <text x="652" y="299.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">ツールで作業する</text>
 <path d="M652 310.4 H960" fill="none" stroke="#d5dcec" stroke-width="1" />
 <path d="M652 324.4 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
-<text x="672" y="329.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">インストーラを開くだけで使える</text>
+<text x="672" y="329.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">インストーラーを開くだけで使える</text>
 <path d="M564 284.8 H582" fill="none" stroke="#5f84e6" stroke-width="1.5" />
 <path d="M564 112 V284.8" fill="none" stroke="#5f84e6" stroke-width="1.5" />
 <path d="M456 89 L538 89" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="544,89 536.8,85.5 536.8,92.5" fill="#3361d8"/>

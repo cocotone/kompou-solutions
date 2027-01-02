@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 319" width="1000" height="319" role="img" aria-label="1 分あたりの料金（GitHub Actions の標準の環境）">
 <title>1 分あたりの料金（GitHub Actions の標準の環境）</title>
-<desc>Linux：$0.006（基準）、Windows：$0.010（約 1.7 倍）、macOS：$0.062（約 10.3 倍）。出典：GitHub「Actions runner pricing」（2026-12-19 に確認）。減らせるのは、インストーラを作るためだけの時間です。プログラムのビルドやテストに使っている時間は残ります。</desc>
+<desc>Linux：$0.006（基準）、Windows：$0.010（約 1.7 倍）、macOS：$0.062（約 10.3 倍）。出典：GitHub「Actions runner pricing」（2026-12-19 に確認）。減らせるのは、インストーラーを作るためだけの時間です。プログラムのビルドやテストに使っている時間は残ります。</desc>
 <rect width="1000" height="319" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">1 分あたりの料金（GitHub Actions の標準の環境）</text>
 <path d="M523.1 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
@@ -20,5 +20,5 @@
 <rect x="228" y="204" width="534" height="32" fill="#c9d6f7"/>
 <text x="774" y="224.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#1b1b1b">$0.062（約 10.3 倍）</text>
 <text x="28" y="276" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#3a4253">出典：GitHub「Actions runner pricing」（2026-12-19 に確認）。減らせるのは、</text>
-<text x="28" y="296.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#3a4253">インストーラを作るためだけの時間です。プログラムのビルドやテストに使っている時間は残ります。</text>
+<text x="28" y="296.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#3a4253">インストーラーを作るためだけの時間です。プログラムのビルドやテストに使っている時間は残ります。</text>
 </svg>

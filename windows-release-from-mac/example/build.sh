@@ -9,7 +9,7 @@ TARGET=x86_64-pc-windows-msvc
 export XWIN_CACHE_DIR="${XWIN_CACHE_DIR:-$ROOT/.tools/xwin-cache}"
 version() { sed -n 's/^version = "\(.*\)"/\1/p' app/Cargo.toml | head -1; }
 
-# cargo は .cargo/config.toml を作業フォルダから探すので、app に移ってから実行する
+# cargo は .cargo/config.toml を作業フォルダーから探すので、app に移ってから実行する
 compile() { (cd app && cargo xwin build --release --target "$TARGET"); }
 step "cargo xwin build（${TARGET}）" compile
 
@@ -20,10 +20,10 @@ MSI=out/greet-$APP_VERSION-x64.msi
 pack msi "$MSI"
 expect_path "$MSI" 'C:\Program Files\Greet CLI\greet.exe'
 
-# 次の版を作り、前の版から正しくアップグレードできる組み合わせかを kompou に検査させる。
+# 次の版を作り、前の版から正しくアップグレードできる組み合わせかを Kompou に検査させる。
 # 版番号だけを変え、中身は同じ exe を使う
 export APP_VERSION=1.1.0
 pack msi "out/greet-$APP_VERSION-x64.msi" --baseline "$MSI"
 
-# インストーラの画面を、インストールせずに SVG で確かめる
+# インストーラーの画面を、インストールせずに SVG で確かめる
 "$KOMPOU" preview "$MSI" -o out/preview

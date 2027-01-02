@@ -46,7 +46,7 @@
 <path d="M564 112 V284.8" fill="none" stroke="#5f84e6" stroke-width="1.5" />
 <path d="M456 89 L538 89" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="544,89 536.8,85.5 536.8,92.5" fill="#3361d8"/>
 <text x="500" y="114.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">Java 込みの</text>
-<text x="500" y="133.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">インストーラ</text>
+<text x="500" y="133.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">インストーラー</text>
 <path d="M28 375.5 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
 <text x="48" y="378.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">得られること</text>
 <rect x="146" y="367.5" width="16" height="14" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>

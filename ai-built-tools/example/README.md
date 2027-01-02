@@ -1,18 +1,18 @@
-# サンプル：AI で作ったツールを 1 コマンドでインストーラにする
+# サンプル：AI で作ったツールを 1 コマンドでインストーラーにする
 
 ## このサンプルで確かめられること
 
-- Rust か Go のフォルダを渡すだけで、ビルドから MSI / pkg / dmg の作成まで進むこと
+- Rust か Go のフォルダーを渡すだけで、ビルドから MSI / pkg / dmg の作成まで進むこと
 - AI エージェントに渡す手順書（[AGENTS.md](./AGENTS.md)）の例
 
-企画書の `cargo kompou` は、まだ存在しません。[to-installer.sh](./to-installer.sh) は、その使い心地をいまの kompou で試すための**試作**です。
+企画書の `cargo kompou` は、まだ存在しません。[to-installer.sh](./to-installer.sh) は、その使い心地をいまの Kompou で試すための**試作**です。
 
 ![図：サンプルの中で起きること](./images/build.svg)
 
 ## 必要なもの
 
 - macOS
-- kompou、`jq`（[共通の準備](../../docs/setup.md)）
+- Kompou、`jq`（[共通の準備](../../docs/setup.md)）
 - Rust のツール：Rust と `cargo-xwin`。Go のツール：Go
 
 ```sh
@@ -33,7 +33,7 @@ cargo install cargo-xwin --locked
 自分のツールで試す：
 
 ```sh
-KOMPOU=/path/to/kompou ./to-installer.sh <ツールのフォルダ> <出力先>
+KOMPOU=/path/to/kompou ./to-installer.sh <ツールのフォルダー> <出力先>
 ```
 
 名前とバージョンのほかに、次の情報が必要です。

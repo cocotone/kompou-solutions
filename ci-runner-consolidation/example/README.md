@@ -13,13 +13,13 @@
 | --- | --- |
 | [app/](./app/) | Go で作った小さな CLI（`relay`） |
 | [makefat.go](./makefat.go) | Intel 用と Apple シリコン用を 1 つにまとめる。`lipo` と違い、macOS 以外でも動く |
-| [workflows/release.yml](./workflows/release.yml) | Ubuntu の 1 ジョブで、ビルドからインストーラ作成まで行う |
+| [workflows/release.yml](./workflows/release.yml) | Ubuntu の 1 ジョブで、ビルドからインストーラー作成まで行う |
 | [workflows/verify-install.yml](./workflows/verify-install.yml) | Windows と macOS の runner で、インストールとアンインストールを確かめる |
 
 ## 必要なもの
 
 - macOS、Linux、Windows（Git Bash）のどれか（実行して確かめたのは macOS だけ）
-- kompou、`jq`（[共通の準備](../../docs/setup.md)）
+- Kompou、`jq`（[共通の準備](../../docs/setup.md)）
 - Go
 
 ## 手順
@@ -32,11 +32,11 @@
 
 GitHub Actions で使う：
 
-1. このフォルダの中身を、自分のリポジトリのルートに置く
+1. このフォルダーの中身を、自分のリポジトリのルートに置く
 2. `workflows/` の 2 つのファイルを `.github/workflows/` に移す
 3. `v1.0.0` のようなタグを打つ
 
-ワークフローは、公開済みの kompou 1.4.3 をダウンロードします。版を変えるときは、`KOMPOU_VERSION` を書き換えます。セキュリティの修正が入った 1.4.0 以降を使ってください。
+ワークフローは、公開済みの Kompou 1.4.3 をダウンロードします。版を変えるときは、`KOMPOU_VERSION` を書き換えます。セキュリティの修正が入った 1.4.0 以降を使ってください。
 
 ## CI の費用を見積もる
 
@@ -55,7 +55,7 @@ GitHub が公開している、標準の runner の 1 分あたりの料金で�
          − Linux のジョブで増える分数 × 0.006
 ```
 
-- なくせるのは、**インストーラを作るためだけのジョブ**です。プログラムのビルドやテストに macOS や Windows を使っているなら、そのジョブは残ります。
+- なくせるのは、**インストーラーを作るためだけのジョブ**です。プログラムのビルドやテストに macOS や Windows を使っているなら、そのジョブは残ります。
 - プランに含まれる無料枠の範囲に収まっている間は、請求額は変わりません。
 
 ## 確認方法

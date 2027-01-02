@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 467" width="1000" height="467" role="img" aria-label="プラグインを届けるときの、これまでとこれから">
 <title>プラグインを届けるときの、これまでとこれから</title>
-<desc>これまで：プラグインを作る → 置き場所を調べる → OS ごとに作る → 利用者が入れる。場所を間違えると、音楽制作ソフトに出てこない kompou を使うと：プラグインを作る → 定義集を選ぶ → 両 OS 分を作る → 利用者が入れる。プリセットも含めて、決まった場所に入る</desc>
+<desc>これまで：プラグインを作る → 置き場所を調べる → OS ごとに作る → 利用者が入れる。場所を間違えると、音楽制作ソフトに出てこない Kompou を使うと：プラグインを作る → 定義集を選ぶ → 両 OS 分を作る → 利用者が入れる。プリセットも含めて、決まった場所に入る</desc>
 <rect width="1000" height="467" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">プラグインを届けるときの、これまでとこれから</text>
 <path d="M482.4 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
@@ -25,7 +25,7 @@
 <path d="M166 218.3 l9 9 M175 218.3 l-9 9" fill="none" stroke="#a8433f" stroke-width="2" />
 <text x="192" y="226.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#a8433f">場所を間違えると、音楽制作ソフトに出てこない</text>
 <rect x="28" y="265.2" width="944" height="181.2" fill="#14398f"/>
-<text x="97" y="350" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">kompou</text>
+<text x="97" y="350" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Kompou</text>
 <text x="97" y="373.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">を使うと</text>
 <circle cx="253.5" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="238.4" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 36V12l20-4v24"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="32" r="5"/></g></svg>
 <text x="253.5" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">プラグインを作る</text>

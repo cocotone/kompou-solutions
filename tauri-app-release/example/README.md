@@ -3,14 +3,14 @@
 ## このサンプルで確かめられること
 
 - Tauri 2 のアプリを、Mac で Windows 向けにビルドできること
-- Tauri 自身の MSI 作成（Windows 専用）の代わりに、kompou で MSI を作れること
+- Tauri 自身の MSI 作成（Windows 専用）の代わりに、Kompou で MSI を作れること
 
 ![図：サンプルの中で起きること](./images/build.svg)
 
 ## 必要なもの
 
 - macOS
-- kompou、`jq`（[共通の準備](../../docs/setup.md)）
+- Kompou、`jq`（[共通の準備](../../docs/setup.md)）
 - Rust、`cargo-xwin`、Tauri の CLI、LLVM（Windows 用のアイコンなどを埋め込む `llvm-rc` を使う）
 
 ```sh
@@ -29,7 +29,7 @@ brew install llvm
 
 1. `cargo tauri build --runner cargo-xwin --no-bundle` で `Memo.exe` を作る
 2. Intel と Apple シリコンの両方で動く `Memo.app` を作る
-3. kompou で MSI / pkg / dmg にする
+3. Kompou で MSI / pkg / dmg にする
 
 ## つまずいた点
 

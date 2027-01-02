@@ -17,12 +17,12 @@ macOS の runner ──── Signboard.app ─┘   （鍵なし）    （鍵�
                                                     プログラム    --payload       全体
 ```
 
-署名が 2 回に分かれるのは、中のプログラムとインストーラ本体の両方に署名が必要だからです。
+署名が 2 回に分かれるのは、中のプログラムとインストーラー本体の両方に署名が必要だからです。
 
 ## 必要なもの
 
 - macOS（Swift のアプリをビルドするため）
-- kompou、`jq`（[共通の準備](../../docs/setup.md)）
+- Kompou、`jq`（[共通の準備](../../docs/setup.md)）
 - Rust と `cargo-xwin`（手元で Windows 版の代わりを作るため）
 - Xcode Command Line Tools
 
@@ -37,13 +37,13 @@ macOS の runner ──── Signboard.app ─┘   （鍵なし）    （鍵�
 3. 本番用の署名の設定（`signing/windows.json`、`signing/macos.json`）を、`--dry-run` で確かめる。鍵は読まれない
 4. pkg を、`stage` → 署名 → `build --payload` の順で作る。ここでは、証明書のいらない**アドホック署名**（`signing/macos-adhoc.json`）を使う
 
-CI で使うときは [workflows/release.yml](./workflows/release.yml) を参考にします。
+CI で使うときは [workflows/release.yml](./workflows/release.yml) を参考にします。作成と署名を別のジョブに分けるときは、**署名するジョブの Kompou も 1.4.0 以降**にしてください。古い版では、受け取ったものによって、作業フォルダーの外のファイルを書き換えられるおそれがありました（[詳細](../../docs/findings.md#セキュリティの修正)）。
 
 ## 確認方法
 
 この Mac で確かめたこと：
 
-- 別のフォルダに渡して署名した `.app` が、pkg に入ったあとも `codesign --verify --deep --strict` に合格する
+- 別のフォルダーに渡して署名した `.app` が、pkg に入ったあとも `codesign --verify --deep --strict` に合格する
 - pkg から取り出したアプリが起動する（インストールはしていない）
 - 本番用の署名の設定が、`--dry-run` でエラーにならない
 - ワークフローが、`actionlint` の指摘なしで通る

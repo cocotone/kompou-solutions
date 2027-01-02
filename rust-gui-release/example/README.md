@@ -3,14 +3,14 @@
 ## このサンプルで確かめられること
 
 - egui で作った画面付きのアプリを、Mac で Windows 向けにもビルドできること
-- Tauri のインストーラ作成機能がなくても、MSI / pkg / dmg を作れること
+- Tauri のインストーラー作成機能がなくても、MSI / pkg / dmg を作れること
 
 ![図：サンプルの中で起きること](./images/build.svg)
 
 ## 必要なもの
 
 - macOS
-- kompou、`jq`（[共通の準備](../../docs/setup.md)）
+- Kompou、`jq`（[共通の準備](../../docs/setup.md)）
 - Rust と `cargo-xwin`
 
 ```sh
@@ -28,7 +28,7 @@ cargo install cargo-xwin --locked
 
 1. `cargo xwin build` で `Palette.exe` を作る
 2. Intel 用と Apple シリコン用をビルドし、1 つにまとめて `Palette.app` を組み立てる
-3. kompou で MSI / pkg / dmg にする
+3. Kompou で MSI / pkg / dmg にする
 
 ## ほかの GUI ライブラリの結果
 
@@ -41,7 +41,7 @@ cargo install cargo-xwin --locked
 | GPUI 0.3 | **リリースビルドは失敗**、デバッグビルドは成功 | 下を参照 |
 | Slint | 未検証 | |
 
-GPUI のリリースビルドは、画面描画用の部品（シェーダー）を `fxc.exe` で作ります。これは Windows でしか動きません。エラーメッセージは、Windows で作った部品のフォルダを `GPUI_SHADERS_DIR` で渡す方法を案内しています。この方法は未検証です。
+GPUI のリリースビルドは、画面描画用の部品（シェーダー）を `fxc.exe` で作ります。これは Windows でしか動きません。エラーメッセージは、Windows で作った部品のフォルダーを `GPUI_SHADERS_DIR` で渡す方法を案内しています。この方法は未検証です。
 
 ## 確認方法
 

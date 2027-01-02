@@ -10,7 +10,7 @@ need llvm-rc "brew install llvm"
 export XWIN_CACHE_DIR="${XWIN_CACHE_DIR:-$ROOT/.tools/xwin-cache}" APP_VERSION=1.0.0
 
 WIN=x86_64-pc-windows-msvc MAC=universal-apple-darwin
-# --no-bundle：Tauri 自身のインストーラ作成（MSI は Windows 専用）を使わない
+# --no-bundle：Tauri 自身のインストーラー作成（MSI は Windows 専用）を使わない
 build_windows() { cargo tauri build --runner cargo-xwin --target $WIN --no-bundle; }
 build_macos() { cargo tauri build --target $MAC --bundles app; }
 collect() {

@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" width="1000" height="290" role="img" aria-label="kompou が引き受けるところ">
-<title>kompou が引き受けるところ</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" width="1000" height="290" role="img" aria-label="Kompou が引き受けるところ">
+<title>Kompou が引き受けるところ</title>
 <desc>配りたいもの → 1 つの定義 → MSI / pkg / dmg → 受け取る人。署名には、お客様の証明書と専用の道具を使います。実際の Windows や Mac での動作確認も必要です。</desc>
 <rect width="1000" height="290" fill="#ffffff"/>
-<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">kompou が引き受けるところ</text>
-<path d="M301.8 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">Kompou が引き受けるところ</text>
+<path d="M303.9 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
 <rect x="28" y="66" width="167" height="173.6" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
 <circle cx="111.5" cy="108" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="98.2" y="94.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7h15l8 8v26H13z"/><path d="M28 7v8h8M19 24h11M19 31h11"/></g></svg>
 <text x="111.5" y="155.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14.5" font-weight="700" fill="#14398f" text-anchor="middle">配りたいもの</text>
@@ -23,7 +23,7 @@
 <text x="629.5" y="179" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#d9e2fa" text-anchor="middle">1 台の PC で両</text>
 <text x="629.5" y="198.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#d9e2fa" text-anchor="middle">OS 分を作る</text>
 <path d="M459 152.8 L535 152.8" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="541,152.8 533.8,149.3 533.8,156.3" fill="#3361d8"/>
-<text x="500" y="122.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="700" fill="#1a47b8" text-anchor="middle">kompou</text>
+<text x="500" y="122.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="700" fill="#1a47b8" text-anchor="middle">Kompou</text>
 <text x="500" y="141.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="700" fill="#1a47b8" text-anchor="middle">が作る</text>
 <rect x="805" y="66" width="167" height="173.6" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
 <circle cx="888.5" cy="108" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="875.2" y="94.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="17" r="6"/><path d="M7 38c0-8 5-12 11-12s11 4 11 12"/><path d="M30 12a6 6 0 0 1 0 11M33 27c5 1 8 5 8 11"/></g></svg>
