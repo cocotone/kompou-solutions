@@ -88,6 +88,7 @@ kompou-solutions/
 ├── README.md                  # この一覧（README.html はブラウザ用で、内容は同じ）
 ├── docs/                      # 調査結果、検証の記録、提案、準備の手順
 ├── scripts/build-all.sh       # 全サンプルをまとめてビルドする
+├── scripts/build-in-tart.sh   # 仮想マシンの中で全部ビルドし、検証の記録を更新する
 ├── scripts/docs/              # 図（SVG）と HTML を作る
 ├── templates/usecase/         # 新しいユースケースを追加するときのひな形
 └── <ユースケース名>/
@@ -103,7 +104,7 @@ kompou-solutions/
 2. `README.md` と `sales/one-pager.md` の `TODO` を埋めます。根拠のない数字は書かず、`TODO（要確認）` と、調べる内容を残します。
 3. `example/` に、動くサンプルと `build.sh` を置きます。`build.sh` は `scripts/lib.sh` の関数を使います。
 4. `scripts/build-all.sh` の一覧と、このファイルの「ユースケース一覧」に 1 行ずつ追加します。
-5. `scripts/build-all.sh --update-report` で、検証の記録を更新します。
+5. `scripts/build-in-tart.sh` で、検証の記録を更新します。
 6. `scripts/docs/cases.mjs` に図の内容を書き、`README.md` に `![説明](./images/who.svg)` の形で入れます。
 7. `node scripts/docs/build.mjs` で、図と HTML を作ります。
 

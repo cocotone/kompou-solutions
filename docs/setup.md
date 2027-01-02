@@ -62,6 +62,23 @@ scripts/build-all.sh --update-report       # 全部ビルドし、docs/build-rep
 - 結果は `out/build-results.md`、詳しい記録は `out/logs/` にできます。
 - Mac を操作せずに長時間動かすときは、電源につないで `caffeinate -s scripts/build-all.sh` とします。スリープすると、そこで止まるためです。
 
+### 仮想マシンの中でビルドする
+
+Apple シリコンの Mac と [Tart](https://tart.run) があれば、道具をこの Mac に入れずに、全部をビルドできます。
+
+```sh
+scripts/build-in-tart.sh                       # 全部ビルドし、検証の記録と HTML を更新する
+scripts/build-in-tart.sh java-app-packaging    # 指定したものだけ。文書は更新しない
+scripts/build-in-tart.sh --rebuild             # 道具を入れた仮想マシンを作り直してから、全部ビルドする
+```
+
+- 初回は、Go、Rust、JDK などを入れた仮想マシン `kompou-solutions-build` を作ります。2 回目からは、その複製でビルドし、終わると複製を消します。
+- 検証の記録は、**全件が成功したときだけ**更新します。失敗かスキップが 1 つでもあれば、文書は変わりません。
+- 手元の変更も、コミットしていないものを含めてビルドします。この Mac に戻すのは、結果の表とログ（`out/tart/`）だけです。
+- Kompou は、毎回、公開中の最新版になります。ほかの道具を新しくするときは `--rebuild` を付けます。
+- macOS の仮想マシンは、同時に 2 つまでしか動きません。ほかに動いているものがあれば、止めてから実行します。
+- 仮想マシンが要らなくなったら、`tart delete kompou-solutions-build` で消せます。
+
 エディターで `installer.ts` の型を確かめるには、`kompou init . --types-only` で `msi.d.ts` を作ります。
 
 ## 実機での確認
