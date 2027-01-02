@@ -64,7 +64,7 @@ scripts/build-all.sh --update-report       # 全部ビルドし、docs/build-rep
 
 ### 仮想マシンの中でビルドする
 
-Apple シリコンの Mac と [Tart](https://tart.run) があれば、道具をこの Mac に入れずに、全部をビルドできます。
+Apple シリコンの Mac と [Tart](https://tart.run) があれば、Go、Rust、JDK などをこの Mac に入れずに、全部をビルドできます。この Mac に要るのは、Tart、Node.js、`jq` です。
 
 ```sh
 scripts/build-in-tart.sh                       # 全部ビルドし、検証の記録と HTML を更新する
@@ -72,7 +72,9 @@ scripts/build-in-tart.sh java-app-packaging    # 指定したものだけ。文�
 scripts/build-in-tart.sh --rebuild             # 道具を入れた仮想マシンを作り直してから、全部ビルドする
 ```
 
-- 初回は、Go、Rust、JDK などを入れた仮想マシン `kompou-solutions-build` を作ります。2 回目からは、その複製でビルドし、終わると複製を消します。
+- 初回は、道具を入れた仮想マシン `kompou-solutions-build` を作ります。元のイメージが手元にある状態で、ビルドも含めて約 12 分かかりました（イメージは数十 GB）。2 回目からは、その複製でビルドし、終わると複製を消します。
+- 道具、ライブラリ、Windows SDK は、この Mac の一時フォルダーに取得して渡します。仮想マシンのネットワークは切っておくので、中では何もダウンロードしません。
+- 依存するライブラリが変わると、仮想マシンを自動で作り直します。
 - 検証の記録は、**全件が成功したときだけ**更新します。失敗かスキップが 1 つでもあれば、文書は変わりません。
 - 手元の変更も、コミットしていないものを含めてビルドします。この Mac に戻すのは、結果の表とログ（`out/tart/`）だけです。
 - Kompou は、毎回、公開中の最新版になります。ほかの道具を新しくするときは `--rebuild` を付けます。

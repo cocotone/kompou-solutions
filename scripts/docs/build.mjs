@@ -281,7 +281,7 @@ function recordFor(dir, kind) {
     return strip('Requirements', '使うもの', '', [
       ['Kompou', `1.3.0 以降<small>最新版を推奨。検証は ${version}</small>`],
       ['そのほか', 'jq、bash<small>サンプルごとの追加は、各サンプルの手順に記載</small>'],
-      ['全部をビルド', `<code>scripts/build-all.sh</code><small>Apple M4 の Mac で<br>${report.match(/全体で (.+?)かかりました/)[1]}</small>`],
+      ['全部をビルド', `<code>scripts/build-all.sh</code><small>Apple M4 の Mac の仮想マシンで<br>${report.match(/全体で (.+?)かかりました/)[1]}</small>`],
     ]);
   }
   const rows = packages.filter((p) => p.dir === dir);
