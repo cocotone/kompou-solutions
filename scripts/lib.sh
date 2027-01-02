@@ -8,7 +8,7 @@
 #
 # 環境変数：
 #   KOMPOU          使う Kompou のパス（省略時は自動で探す）
-#   KOMPOU_RESULTS  結果を追記する TSV（build-all が設定する）
+#   KOMPOU_RESULTS  結果を追記する TSV（build-all.sh が設定する）
 
 set -euo pipefail
 

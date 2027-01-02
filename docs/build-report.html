@@ -378,7 +378,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>03</b>Result</div><h2><span>結果</span></h2></div>
 <div class="body">
-<p><code class="nb">scripts/build-all</code> の出力です。15 件の全体で 3 分 46 秒かかりました。</p>
+<p><code class="nb">scripts/build-all.sh</code> の出力です。15 件の全体で 3 分 46 秒かかりました。</p>
 <p class="label">数値の見方</p>
 <ul><li>1 回だけ計測した値です。サンプルの生成物を消してから始めました。</li><li>ライブラリや Windows SDK のダウンロードは、含まれていません。先に 1 回通しでビルドし、ダウンロードを済ませてから計測しました。Go は、前のビルドの結果を一部使い回しています。</li><li>game-release だけは、3D シューティング（StarTetra）を加えたあとに、単独で測り直した値です。全体の 3 分 46 秒には、StarTetra の分は含まれていません。</li><li>「結果」の成功は、作成できて、備考の検査にも合格したことを示します。</li><li>所要時間が「-」のものは、まとめて作る工程の中で作ったため、個別の時間がありません。下の「パッケージング以外の工程」に合計があります。</li></ul>
 <h3 id="パッケージング">パッケージング</h3>
@@ -516,7 +516,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <tr><td>Mac で <code class="nb">--validate</code> が失敗する（<code class="nb">KOMPOU5003</code>）</td><td data-l="原因">Kompou 側の制約。ICE 検証は Windows の機能を使う</td><td data-l="対応">Windows で検証する。<a href="./proposals.html#10-macos--linux-でも-ice-に相当する検査をする">提案 10</a></td></tr>
 <tr><td>ファイアウォールのポート番号が <code class="nb">inspect</code> に出ない</td><td data-l="原因">Kompou 側の制約</td><td data-l="対応">処理の名前で気づけるところまでを検査。<a href="./proposals.html#6-inspect-と-diff-で危険な設定の中身まで表示する">提案 6</a></td></tr>
 <tr><td>Tauri の Windows 版がリンクで失敗</td><td data-l="原因">サンプル側の問題。<code class="nb">+crt-static</code> の指定が Tauri の設定とぶつかった</td><td data-l="対応">指定を外した</td></tr>
-<tr><td>egui の Windows 版が <code class="nb">File exists</code> で失敗</td><td data-l="原因">手順の問題。<code class="nb">cargo-xwin</code> を 2 つ同時に動かした</td><td data-l="対応">1 つずつ動かす。<code class="nb">build-all</code> は順番に実行する</td></tr>
+<tr><td>egui の Windows 版が <code class="nb">File exists</code> で失敗</td><td data-l="原因">手順の問題。<code class="nb">cargo-xwin</code> を 2 つ同時に動かした</td><td data-l="対応">1 つずつ動かす。<code class="nb">build-all.sh</code> は順番に実行する</td></tr>
 <tr><td>Java の Windows 用の実行環境が作れない</td><td data-l="原因">JDK の配布物に jmods が含まれていない</td><td data-l="対応">別に配布されている jmods を使う</td></tr>
 <tr><td>最初の計測で、数秒の処理に約 300 秒かかった</td><td data-l="原因">計測の問題。Mac がスリープしていた</td><td data-l="対応">スリープ中は進まない時計に変え、スリープを防いで測り直した</td></tr>
 </tbody></table></div>
@@ -546,7 +546,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>07</b>Update</div><h2><span>表を更新するには</span></h2></div>
 <div class="body">
-<pre class="term" tabindex="0"><code>caffeinate -s scripts/build-all --update-report</code></pre>
+<pre class="term" tabindex="0"><code>caffeinate -s scripts/build-all.sh --update-report</code></pre>
 <p>更新されるのは「結果」の表だけです。環境や結論は手で直してください。そのあと <code>node scripts/docs/build.mjs</code> で、この文書の HTML と各ページの「作成の記録」を作り直します。</p>
 </div>
 </div>

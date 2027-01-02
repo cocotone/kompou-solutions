@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # 全サンプルを順にビルドし、結果を表にまとめる。
 #
-#   scripts/build-all                     全部
-#   scripts/build-all <ユースケース>...     指定したものだけ
-#   scripts/build-all --update-report     全部ビルドし、docs/build-report.md の表も更新する
+#   scripts/build-all.sh                  全部
+#   scripts/build-all.sh <ユースケース>...  指定したものだけ
+#   scripts/build-all.sh --update-report  全部ビルドし、docs/build-report.md の表も更新する
 #
 # 1 つ失敗しても残りを続ける。必要なツールがないサンプルはスキップとして記録する。
 # 終了コード：失敗が 1 つでもあれば 1、なければ 0（スキップは失敗に数えない）
 #
 # macOS で長時間動かすときは、スリープで止まらないよう電源につないで実行する：
-#   caffeinate -s scripts/build-all
+#   caffeinate -s scripts/build-all.sh
 set -uo pipefail
 cd "$(dirname "$0")/.."
 

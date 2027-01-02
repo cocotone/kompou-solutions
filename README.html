@@ -516,7 +516,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <pre class="term" tabindex="0"><code>kompou-solutions/
 ├── README.md                  # この一覧（README.html はブラウザ用で、内容は同じ）
 ├── docs/                      # 調査結果、検証の記録、提案、準備の手順
-├── scripts/build-all          # 全サンプルをまとめてビルドする
+├── scripts/build-all.sh       # 全サンプルをまとめてビルドする
 ├── scripts/docs/              # 図（SVG）と HTML を作る
 ├── templates/usecase/         # 新しいユースケースを追加するときのひな形
 └── &lt;ユースケース名&gt;/
@@ -531,7 +531,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>04</b>Contribute</div><h2><span>ユースケースを</span><span>追加するには</span></h2></div>
 <div class="body">
-<ol><li><code class="nb">templates/usecase/</code> をコピーし、ユースケース名のディレクトリを作ります（英小文字とハイフン）。</li><li><code class="nb">README.md</code> と <code class="nb">sales/one-pager.md</code> の <code class="nb">TODO</code> を埋めます。根拠のない数字は書かず、<span class="todo in">要確認</span> と、調べる内容を残します。</li><li><code class="nb">example/</code> に、動くサンプルと <code class="nb">build.sh</code> を置きます。<code class="nb">build.sh</code> は <code class="nb">scripts/lib.sh</code> の関数を使います。</li><li><code class="nb">scripts/build-all</code> の一覧と、このファイルの「ユースケース一覧」に 1 行ずつ追加します。</li><li><code>scripts/build-all --update-report</code> で、検証の記録を更新します。</li><li><code class="nb">scripts/docs/cases.mjs</code> に図の内容を書き、<code class="nb">README.md</code> に <code class="nb">![説明](./images/who.svg)</code> の形で入れます。</li><li><code>node scripts/docs/build.mjs</code> で、図と HTML を作ります。</li></ol>
+<ol><li><code class="nb">templates/usecase/</code> をコピーし、ユースケース名のディレクトリを作ります（英小文字とハイフン）。</li><li><code class="nb">README.md</code> と <code class="nb">sales/one-pager.md</code> の <code class="nb">TODO</code> を埋めます。根拠のない数字は書かず、<span class="todo in">要確認</span> と、調べる内容を残します。</li><li><code class="nb">example/</code> に、動くサンプルと <code class="nb">build.sh</code> を置きます。<code class="nb">build.sh</code> は <code class="nb">scripts/lib.sh</code> の関数を使います。</li><li><code class="nb">scripts/build-all.sh</code> の一覧と、このファイルの「ユースケース一覧」に 1 行ずつ追加します。</li><li><code>scripts/build-all.sh --update-report</code> で、検証の記録を更新します。</li><li><code class="nb">scripts/docs/cases.mjs</code> に図の内容を書き、<code class="nb">README.md</code> に <code class="nb">![説明](./images/who.svg)</code> の形で入れます。</li><li><code>node scripts/docs/build.mjs</code> で、図と HTML を作ります。</li></ol>
 <p>図と HTML は自動で作るファイルなので、直接編集しません。<code class="nb">README.md</code>、営業資料、<code class="nb">docs/</code> の文書、<code class="nb">cases.mjs</code> を直したら、7 をやり直します。</p>
 </div>
 </div>

@@ -20,7 +20,7 @@
 
 ## 結果
 
-`scripts/build-all` の出力です。15 件の全体で 3 分 46 秒かかりました。
+`scripts/build-all.sh` の出力です。15 件の全体で 3 分 46 秒かかりました。
 
 **数値の見方**
 
@@ -158,7 +158,7 @@ GUI ライブラリを、Mac から Windows 向けにビルドした結果です
 | Mac で `--validate` が失敗する（`KOMPOU5003`） | Kompou 側の制約。ICE 検証は Windows の機能を使う | Windows で検証する。[提案 10](./proposals.md#10-macos--linux-でも-ice-に相当する検査をする) |
 | ファイアウォールのポート番号が `inspect` に出ない | Kompou 側の制約 | 処理の名前で気づけるところまでを検査。[提案 6](./proposals.md#6-inspect-と-diff-で危険な設定の中身まで表示する) |
 | Tauri の Windows 版がリンクで失敗 | サンプル側の問題。`+crt-static` の指定が Tauri の設定とぶつかった | 指定を外した |
-| egui の Windows 版が `File exists` で失敗 | 手順の問題。`cargo-xwin` を 2 つ同時に動かした | 1 つずつ動かす。`build-all` は順番に実行する |
+| egui の Windows 版が `File exists` で失敗 | 手順の問題。`cargo-xwin` を 2 つ同時に動かした | 1 つずつ動かす。`build-all.sh` は順番に実行する |
 | Java の Windows 用の実行環境が作れない | JDK の配布物に jmods が含まれていない | 別に配布されている jmods を使う |
 | 最初の計測で、数秒の処理に約 300 秒かかった | 計測の問題。Mac がスリープしていた | スリープ中は進まない時計に変え、スリープを防いで測り直した |
 
@@ -178,7 +178,7 @@ GUI ライブラリを、Mac から Windows 向けにビルドした結果です
 ## 表を更新するには
 
 ```sh
-caffeinate -s scripts/build-all --update-report
+caffeinate -s scripts/build-all.sh --update-report
 ```
 
 更新されるのは「結果」の表だけです。環境や結論は手で直してください。そのあと `node scripts/docs/build.mjs` で、この文書の HTML と各ページの「作成の記録」を作り直します。

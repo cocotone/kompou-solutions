@@ -32,7 +32,7 @@
 
 **現状（2026-12-29、Kompou 1.4.3）**
 
-v1.3.0 は 2026-12-20 に、macOS、Windows、Linux 向けに公開されました。最新は 2026-12-27 公開の v1.4.3 です。公開版の 1.4.3 で、`kompou targets` に pkg と dmg が出ることと、`scripts/build-all` が通ることを、macOS で確かめました。Windows と Linux では動かしていません。
+v1.3.0 は 2026-12-20 に、macOS、Windows、Linux 向けに公開されました。最新は 2026-12-27 公開の v1.4.3 です。公開版の 1.4.3 で、`kompou targets` に pkg と dmg が出ることと、`scripts/build-all.sh` が通ることを、macOS で確かめました。Windows と Linux では動かしていません。
 
 **背景**
 
@@ -46,7 +46,7 @@ v1.3.0 を、macOS、Windows、Linux 向けに公開する。
 
 - [ ] 公式の `install.sh` で 1.3.0 が入る
 - [ ] macOS、Windows、Linux の各ホストで `kompou targets` に pkg と dmg が使えると表示される
-- [ ] 公開版を使って、このリポジトリの `scripts/build-all` が通る
+- [ ] 公開版を使って、このリポジトリの `scripts/build-all.sh` が通る
 
 ## 2. pkg / dmg の正式対応の条件を決める
 

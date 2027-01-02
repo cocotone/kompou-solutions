@@ -52,15 +52,15 @@ macOS と Linux では標準の bash で動きます。Windows では Git Bash �
 ## 全部をまとめてビルドする
 
 ```sh
-scripts/build-all                          # 全部
-scripts/build-all java-app-packaging       # 指定したものだけ
-scripts/build-all --update-report          # 全部ビルドし、docs/build-report.md の表も更新する
+scripts/build-all.sh                       # 全部
+scripts/build-all.sh java-app-packaging    # 指定したものだけ
+scripts/build-all.sh --update-report       # 全部ビルドし、docs/build-report.md の表も更新する
 ```
 
 - 1 つ失敗しても残りを続けます。失敗が 1 つでもあれば、終了コードは 0 以外になります。
 - 必要なツールがないサンプルは「スキップ」になり、入れ方が表示されます。
 - 結果は `out/build-results.md`、詳しい記録は `out/logs/` にできます。
-- Mac を操作せずに長時間動かすときは、電源につないで `caffeinate -s scripts/build-all` とします。スリープすると、そこで止まるためです。
+- Mac を操作せずに長時間動かすときは、電源につないで `caffeinate -s scripts/build-all.sh` とします。スリープすると、そこで止まるためです。
 
 エディターで `installer.ts` の型を確かめるには、`kompou init . --types-only` で `msi.d.ts` を作ります。
 

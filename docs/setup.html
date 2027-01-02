@@ -347,7 +347,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </svg>
 </div>
 <aside class="record strip" aria-label="使うもの"><div><div class="en">Requirements</div><div class="title">使うもの</div></div>
-<dl><div><dt>Kompou</dt><dd>1.3.0 以降<small>最新版を推奨。検証は 1.4.3</small></dd></div><div><dt>そのほか</dt><dd>jq、bash<small>サンプルごとの追加は、各サンプルの手順に記載</small></dd></div><div><dt>全部をビルド</dt><dd><code>scripts/build-all</code><small>Apple M4 の Mac で<br>3 分 46 秒</small></dd></div></dl></aside>
+<dl><div><dt>Kompou</dt><dd>1.3.0 以降<small>最新版を推奨。検証は 1.4.3</small></dd></div><div><dt>そのほか</dt><dd>jq、bash<small>サンプルごとの追加は、各サンプルの手順に記載</small></dd></div><div><dt>全部をビルド</dt><dd><code>scripts/build-all.sh</code><small>Apple M4 の Mac で<br>3 分 46 秒</small></dd></div></dl></aside>
 <nav class="chips" aria-label="この資料の内容"><a href="#共通の準備"><b>01</b>共通の準備</a><a href="#全部をまとめてビルドする"><b>02</b>全部をまとめてビルドする</a><a href="#実機での確認"><b>03</b>実機での確認</a></nav>
 </div>
 </div>
@@ -383,10 +383,10 @@ winget install --id COCOTONE.Kompou</code></pre>
 <div class="wrap">
 <div class="head2"><div class="num"><b>02</b>Build All</div><h2><span>全部をまとめてビルドする</span></h2></div>
 <div class="body">
-<pre class="term" tabindex="0"><code>scripts/build-all                          # 全部
-scripts/build-all java-app-packaging       # 指定したものだけ
-scripts/build-all --update-report          # 全部ビルドし、docs/build-report.md の表も更新する</code></pre>
-<ul><li>1 つ失敗しても残りを続けます。失敗が 1 つでもあれば、終了コードは 0 以外になります。</li><li>必要なツールがないサンプルは「スキップ」になり、入れ方が表示されます。</li><li>結果は <code class="nb">out/build-results.md</code>、詳しい記録は <code class="nb">out/logs/</code> にできます。</li><li>Mac を操作せずに長時間動かすときは、電源につないで <code>caffeinate -s scripts/build-all</code> とします。スリープすると、そこで止まるためです。</li></ul>
+<pre class="term" tabindex="0"><code>scripts/build-all.sh                       # 全部
+scripts/build-all.sh java-app-packaging    # 指定したものだけ
+scripts/build-all.sh --update-report       # 全部ビルドし、docs/build-report.md の表も更新する</code></pre>
+<ul><li>1 つ失敗しても残りを続けます。失敗が 1 つでもあれば、終了コードは 0 以外になります。</li><li>必要なツールがないサンプルは「スキップ」になり、入れ方が表示されます。</li><li>結果は <code class="nb">out/build-results.md</code>、詳しい記録は <code class="nb">out/logs/</code> にできます。</li><li>Mac を操作せずに長時間動かすときは、電源につないで <code>caffeinate -s scripts/build-all.sh</code> とします。スリープすると、そこで止まるためです。</li></ul>
 <p>エディターで <code class="nb">installer.ts</code> の型を確かめるには、<code>kompou init . --types-only</code> で <code class="nb">msi.d.ts</code> を作ります。</p>
 </div>
 </div>
