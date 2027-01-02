@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 497" width="1000" height="497" role="img" aria-label="誰が作り、誰が助かるか">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 517" width="1000" height="517" role="img" aria-label="誰が作り、誰が助かるか">
 <title>誰が作り、誰が助かるか</title>
-<desc>アプリの提供元：他社のメーカーは「手を加えずに、そのまま使ってもらえる」。情シス：パッケージの担当者は「普段の PC のまま、両 OS 分を作れる」、MDM の担当者は「登録に使う値が、書き出されて手元にある」。社内の各部署：Windows の社員は「会社の設定が入った状態で届く」、Mac の社員は「同じ内容を、同じ版で受け取れる」</desc>
-<rect width="1000" height="497" fill="#ffffff"/>
+<desc>アプリの提供元：他社のメーカーは「手を加えずに、そのまま使ってもらえる」。情シス：パッケージの担当者は「Windows だけ、Mac だけで、両 OS 分を作れる」、MDM の担当者は「登録に使う値が、書き出されて手元にある」。社内の各部署：Windows の社員は「会社の設定が入った状態で届く」、Mac の社員は「同じ内容を、同じ版で受け取れる」</desc>
+<rect width="1000" height="517" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">誰が作り、誰が助かるか</text>
 <path d="M264.2 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
 <rect x="28" y="66" width="258.7" height="46" fill="#14398f"/>
@@ -19,29 +19,30 @@
 <path d="M40 112 V168" fill="none" stroke="#5f84e6" stroke-width="1.5" />
 <rect x="370.7" y="66" width="258.7" height="46" fill="#14398f"/>
 <text x="500" y="94.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">情シス</text>
-<rect x="400.7" y="130" width="228.7" height="140.3" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
-<rect x="400.7" y="130" width="4" height="140.3" fill="#1a47b8"/>
+<rect x="400.7" y="130" width="228.7" height="160.5" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<rect x="400.7" y="130" width="4" height="160.5" fill="#1a47b8"/>
 <circle cx="438.7" cy="168" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="425.3" y="154.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="7"/><path d="M10 40c0-9 6-14 14-14s14 5 14 14"/></g></svg>
 <text x="470.7" y="160.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">パッケージの担当者</text>
 <text x="470.7" y="182.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">アプリと会社の設定を</text>
 <text x="470.7" y="202.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">1 つにまとめる</text>
 <path d="M470.7 213 H617.3" fill="none" stroke="#d5dcec" stroke-width="1" />
 <path d="M470.7 227 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
-<text x="490.7" y="232" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">普段の PC のまま、</text>
-<text x="490.7" y="252.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">両 OS 分を作れる</text>
+<text x="490.7" y="232" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">Windows だけ、</text>
+<text x="490.7" y="252.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">Mac だけで、両</text>
+<text x="490.7" y="272.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">OS 分を作れる</text>
 <path d="M382.7 168 H400.7" fill="none" stroke="#5f84e6" stroke-width="1.5" />
-<rect x="400.7" y="286.3" width="228.7" height="160.5" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
-<circle cx="438.7" cy="324.3" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="425.3" y="311" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 35a8 8 0 0 1 0-16 11 11 0 0 1 21 3 7 7 0 0 1-1 13z"/></g></svg>
-<text x="470.7" y="316.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">MDM の担当者</text>
-<text x="470.7" y="339.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">テスト端末で</text>
-<text x="470.7" y="358.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">確かめて配る</text>
-<path d="M470.7 369.3 H617.3" fill="none" stroke="#d5dcec" stroke-width="1" />
-<path d="M470.7 383.3 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
-<text x="490.7" y="388.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">登録に使う値が、</text>
-<text x="490.7" y="408.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">書き出されて</text>
-<text x="490.7" y="428.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">手元にある</text>
-<path d="M382.7 324.3 H400.7" fill="none" stroke="#5f84e6" stroke-width="1.5" />
-<path d="M382.7 112 V324.3" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<rect x="400.7" y="306.5" width="228.7" height="160.5" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<circle cx="438.7" cy="344.5" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="425.3" y="331.1" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 35a8 8 0 0 1 0-16 11 11 0 0 1 21 3 7 7 0 0 1-1 13z"/></g></svg>
+<text x="470.7" y="336.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">MDM の担当者</text>
+<text x="470.7" y="359.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">テスト端末で</text>
+<text x="470.7" y="378.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">確かめて配る</text>
+<path d="M470.7 389.5 H617.3" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M470.7 403.5 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="490.7" y="408.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">登録に使う値が、</text>
+<text x="490.7" y="428.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">書き出されて</text>
+<text x="490.7" y="448.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">手元にある</text>
+<path d="M382.7 344.5 H400.7" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<path d="M382.7 112 V344.5" fill="none" stroke="#5f84e6" stroke-width="1.5" />
 <rect x="713.3" y="66" width="258.7" height="46" fill="#14398f"/>
 <text x="842.7" y="94.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">社内の各部署</text>
 <rect x="743.3" y="130" width="228.7" height="120.9" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
@@ -69,8 +70,8 @@
 <path d="M637.3 89 L699.3 89" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="705.3,89 698.1,85.5 698.1,92.5" fill="#3361d8"/>
 <text x="671.3" y="114.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">MDM で</text>
 <text x="671.3" y="133.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">配る</text>
-<path d="M28 474.8 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
-<text x="48" y="477.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">得られること</text>
-<rect x="146" y="466.8" width="16" height="14" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
-<text x="170" y="477.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">特に恩恵が大きい人</text>
+<path d="M28 494.9 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="48" y="497.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">得られること</text>
+<rect x="146" y="486.9" width="16" height="14" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<text x="170" y="497.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">特に恩恵が大きい人</text>
 </svg>

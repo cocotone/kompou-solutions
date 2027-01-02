@@ -348,7 +348,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </div>
 <aside class="record strip" aria-label="検証の記録"><div><div class="en">Build Record</div><div class="title">検証の記録</div></div>
 <dl><div><dt>サンプル</dt><dd>15 件</dd></div><div><dt>インストーラー</dt><dd>55 個中 55 個が成功<small>MSI 24、pkg 17、dmg 14</small></dd></div><div><dt>環境</dt><dd>Mac 1 台<small>Kompou 1.4.3<br>2026-12-29</small></dd></div><div><dt>実機への導入</dt><dd class="yet">未検証<small>Windows と Mac で、これから確かめる</small></dd></div></dl><div class="seal"><b>作成<br>成功</b><small>BUILD OK</small></div></aside>
-<nav class="chips" aria-label="この資料の内容"><a href="#結論"><b>01</b>結論</a><a href="#環境"><b>02</b>環境</a><a href="#結果"><b>03</b>結果</a><a href="#追加で確かめたこと"><b>04</b>追加で確かめたこと</a><a href="#失敗の原因と切り分け"><b>05</b>失敗の原因と切り分け</a><a href="#未検証の項目"><b>06</b>未検証の項目</a><a href="#表を更新するには"><b>07</b>表を更新するには</a></nav>
+<nav class="chips" aria-label="この資料の内容"><a href="#結論"><b>01</b>結論</a><a href="#環境"><b>02</b>環境</a><a href="#結果"><b>03</b>結果</a><a href="#追加で確かめたこと"><b>04</b>追加で確かめたこと</a><a href="#失敗の原因と切り分け"><b>05</b>失敗の原因と切り分け</a><a href="#公式で確認されていること"><b>06</b>公式で確認されていること</a><a href="#未検証の項目"><b>07</b>未検証の項目</a><a href="#表を更新するには"><b>08</b>表を更新するには</a></nav>
 </div>
 </div>
 <section id="結論" class="band">
@@ -523,16 +523,33 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </div>
 </div>
 </section>
-<section id="未検証の項目">
+<section id="公式で確認されていること">
 <div class="wrap">
-<div class="head2"><div class="num"><b>06</b>Not Yet</div><h2><span>未検証の項目</span></h2></div>
+<div class="head2"><div class="num"><b>06</b>Official Tests</div><h2><span>公式で確認されていること</span></h2></div>
+<div class="body">
+<p>Kompou の開発元が、自分たちの CI などで確かめた内容です（2027-01-02 に確認）。<strong>このリポジトリでは、どれも試していません。</strong></p>
+<div class="tbl scroll" tabindex="0"><table>
+<thead><tr><th scope="col">内容</th><th scope="col">公式での確認</th><th scope="col">出典</th></tr></thead>
+<tbody>
+<tr><td>Windows で、MSI と pkg の両方を作る</td><td data-l="公式での確認">成功（2027-01-02）。winget で入れた公開版 1.4.3 で、<code class="nb">kompou init</code> のひな形から作成</td><td data-l="出典"><a href="https://github.com/cocotone/kompou/actions/runs/53273770515">CI の実行記録</a></td></tr>
+<tr><td>Linux（x64、Arm64）で、MSI と pkg の両方を作る</td><td data-l="公式での確認">成功（2027-01-02）。Homebrew で入れた公開版 1.4.3 で、同じひな形から作成</td><td data-l="出典">同上</td></tr>
+<tr><td>どの OS で作っても、同じ pkg / dmg になる</td><td data-l="公式での確認">Windows、macOS、Linux で作ったものを比べる試験があり、2026-12-20 に合格</td><td data-l="出典"><a href="https://github.com/cocotone/kompou/blob/v1.4.3/docs/macos.md#what-has-passed">公式の文書</a></td></tr>
+<tr><td>Windows と Linux から、Mac 用の署名と公証をする</td><td data-l="公式での確認">2026-12-20 に成功。rcodesign で署名し、Apple の公証を受けたものを Mac に入れ、Gatekeeper（macOS の安全確認）に通った</td><td data-l="出典">同上</td></tr>
+</tbody></table></div>
+<p>CI の実行記録で確かめられるのは、小さなひな形での作成までです。大きなアプリや、このリポジトリのサンプルで同じ結果になるかは、別に確かめる必要があります。</p>
+</div>
+</div>
+</section>
+<section id="未検証の項目" class="band">
+<div class="wrap">
+<div class="head2"><div class="num"><b>07</b>Not Yet</div><h2><span>未検証の項目</span></h2></div>
 <div class="body">
 <div class="tbl scroll" tabindex="0"><table>
 <thead><tr><th scope="col">項目</th><th scope="col">必要なもの</th><th scope="col">手順</th></tr></thead>
 <tbody>
 <tr><td>Windows でのインストール、アップグレード、アンインストール、ICE 検証</td><td data-l="必要なもの">Windows の検証機か VM。付属の <code class="nb">extras/sandbox-e2e</code> も使える</td><td data-l="手順"><a href="./setup.html#実機での確認">実機での確認</a></td></tr>
 <tr><td>macOS での pkg のインストールとアンインストール</td><td data-l="必要なもの">検証用の Mac か VM。付属の <code class="nb">extras/tart-e2e</code> も使える</td><td data-l="手順">同上</td></tr>
-<tr><td>Windows、Linux 上での作成（特に「Windows で pkg を作る」）</td><td data-l="必要なもの">各 OS と、その OS 用の Kompou 1.4.3</td><td data-l="手順">各 <code class="nb">example/README.md</code></td></tr>
+<tr><td>このリポジトリのサンプルを、Windows、Linux で作ること（特に「Windows で pkg を作る」）</td><td data-l="必要なもの">各 OS と、その OS 用の Kompou 1.4.3</td><td data-l="手順">各 <code class="nb">example/README.md</code></td></tr>
 <tr><td>GitHub Actions での実行</td><td data-l="必要なもの">GitHub のリポジトリ</td><td data-l="手順"><a href="../ci-runner-consolidation/example/README.html">ci-runner-consolidation</a></td></tr>
 <tr><td>本物の証明書での署名と、Apple の公証</td><td data-l="必要なもの">コード署名証明書、Developer ID、jsign、rcodesign</td><td data-l="手順"><a href="../split-build-and-packaging/example/README.html">split-build-and-packaging</a></td></tr>
 <tr><td>Intune、Jamf Pro、Configuration Manager での配布</td><td data-l="必要なもの">各 MDM のテスト環境</td><td data-l="手順"><a href="../it-admin-mdm-packaging/example/README.html">it-admin-mdm-packaging</a></td></tr>
@@ -542,9 +559,9 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </div>
 </div>
 </section>
-<section id="表を更新するには" class="band">
+<section id="表を更新するには">
 <div class="wrap">
-<div class="head2"><div class="num"><b>07</b>Update</div><h2><span>表を更新するには</span></h2></div>
+<div class="head2"><div class="num"><b>08</b>Update</div><h2><span>表を更新するには</span></h2></div>
 <div class="body">
 <pre class="term" tabindex="0"><code>caffeinate -s scripts/build-all.sh --update-report</code></pre>
 <p>更新されるのは「結果」の表だけです。環境や結論は手で直してください。そのあと <code>node scripts/docs/build.mjs</code> で、この文書の HTML と各ページの「作成の記録」を作り直します。</p>

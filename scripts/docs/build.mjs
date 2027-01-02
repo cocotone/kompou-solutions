@@ -156,6 +156,7 @@ const EN = {
   'CI の費用を見積もる': 'Cost', 組み込むときの注意: 'Notes', 'StarTetra の遊び方と作り': 'StarTetra', 起動のしかた: 'Launch', つまずいた点: 'Pitfalls',
   'ほかの GUI ライブラリの結果': 'Libraries', この方法の限界: 'Limits', '実際に公開されている MSI での結果': 'Result',
   'ほかのゲームエンジンで使うには': 'Other Engines',
+  'Windows からも、Mac からも': 'Both Ways', 公式で確認されていること: 'Official Tests',
   ユースケース一覧: 'Use Cases', 読み方: 'Guide', ディレクトリ構成: 'Structure', ユースケースを追加するには: 'Contribute',
   こんなお客様に: 'For You', お困りごと: 'Issue', 'Kompou で解決': 'Solution', 導入前と導入後: 'Before / After',
   期待できる効果: 'Benefit', 検証の状況: 'Evidence', 次のステップ: 'Next Step',
@@ -336,7 +337,7 @@ function page(file, kind, caseDir) {
   const notice = one ? '' : blocks(intro.filter((l) => l.startsWith('>')), dir);
   const who = src.match(/^- \*\*誰が\*\*：(.+)$/m);
   const kicker = {
-    root: () => 'どの OS からでも、Windows と Mac のインストーラーを', report: () => '何を確かめ、何がまだか',
+    root: () => '実機も VM もなしで、Windows 用と Mac 用のインストーラーを', report: () => '何を確かめ、何がまだか',
     findings: () => '企画書の前提は、実際に成り立つか', proposals: () => '足りない機能と、その直し方', setup: () => 'サンプルを動かすエンジニアの方へ',
     case: () => `対象：${esc(who[1])}`, example: () => `サンプルと手順 ／ ${esc(item.title)}`, sales: () => `営業資料 ／ ${esc(item.title)}`,
   }[kind]();
@@ -383,7 +384,7 @@ ${i === 0 && notice ? `${notice}\n` : ''}${blocks(s.lines, dir)}
   const cover = kind !== 'example'; // 箱の絵を大きく置くページ。サンプルには、作れるものの表を置く
   const label = { root: 'ソリューション集', case: 'ユースケース', example: 'サンプル', sales: '営業資料', report: '検証の記録', findings: '調査結果', proposals: '提案', setup: '準備' }[kind];
   const desc = esc((one ? intro.find((l) => l.startsWith('> ')).slice(2) : {
-    root: 'Kompou で解決できる課題を、ユースケースごとに図と動くサンプルでまとめた資料です。',
+    root: 'Windows だけで Mac 用を、Mac だけで Windows 用を。Kompou で解決できる課題を、ユースケースごとに図と動くサンプルでまとめた資料です。',
     report: 'Kompou のサンプルで、何を確かめ、何が未検証かの記録です。',
     findings: 'Kompou の実際の仕様と、企画書との食い違い、その修正案です。',
     proposals: 'サンプルを作って分かった、Kompou 本体への改善の提案です。',

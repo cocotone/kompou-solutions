@@ -25,6 +25,9 @@ TODO：いま何に困っているか。
 
 TODO：何がどう変わるか。
 
+- **作る PC**：TODO（例：Mac 1 台）
+- **いらなくなるもの**：TODO（例：Windows 機や VM）。動作確認やビルドに使う分が残るなら、それも書く
+
 TODO：図 `images/before-after.svg`（これまでとこれから）と `images/workflow.svg`（担当ごとの流れ）を入れる。
 
 ## 効果

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 397" width="1000" height="397" role="img" aria-label="どの PC からでも、Windows 用と Mac 用の両方を作れる">
+<title>どの PC からでも、Windows 用と Mac 用の両方を作れる</title>
+<desc>Windows だけ（Mac の実機も VM もいらない）、Mac だけ（Windows の実機も VM もいらない）、Linux だけ（CI など）（どちらの実機も VM もいらない）のどれからでも、Windows 用の MSIと、Mac 用の pkg / dmgの両方を作れる。いらなくなるのは、インストーラーを作るための実機と VM です。配る前の動作確認には、配る先の OS の実機か VM、CI を使います。</desc>
+<rect width="1000" height="397" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">どの PC からでも、Windows 用と Mac 用の両方を作れる</text>
+<path d="M560.4 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="330" height="84" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="28" y="66" width="4" height="84" fill="#1a47b8"/>
+<circle cx="72" cy="108" r="24" fill="#ffffff" stroke="#c9d6f7"/><svg x="58.1" y="94.1" width="27.8" height="27.8" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="32" height="22"/><path d="M24 9v22M8 20h32M17 39h14M24 31v8"/></g></svg>
+<text x="108" y="100.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="16" font-weight="700" fill="#14398f">Windows だけ</text>
+<path d="M108 122.3 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="128" y="126.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">Mac の実機も VM もいらない</text>
+<path d="M358 108 H388 V206" fill="none" stroke="#3361d8" stroke-width="1.6" />
+<rect x="28" y="164" width="330" height="84" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="28" y="164" width="4" height="84" fill="#1a47b8"/>
+<circle cx="72" cy="206" r="24" fill="#ffffff" stroke="#c9d6f7"/><svg x="58.1" y="192.1" width="27.8" height="27.8" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="11" width="28" height="19"/><path d="M5 36h38"/></g></svg>
+<text x="108" y="198.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="16" font-weight="700" fill="#14398f">Mac だけ</text>
+<path d="M108 220.3 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="128" y="224.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">Windows の実機も VM もいらない</text>
+<path d="M358 206 H388 V206" fill="none" stroke="#3361d8" stroke-width="1.6" />
+<rect x="28" y="262" width="330" height="84" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="28" y="262" width="4" height="84" fill="#1a47b8"/>
+<circle cx="72" cy="304" r="24" fill="#ffffff" stroke="#c9d6f7"/><svg x="58.1" y="290.1" width="27.8" height="27.8" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="32" height="12"/><rect x="8" y="27" width="32" height="12"/><path d="M14 15h.01M14 33h.01M20 15h13M20 33h13"/></g></svg>
+<text x="108" y="296.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="16" font-weight="700" fill="#14398f">Linux だけ（CI など）</text>
+<path d="M108 318.3 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="128" y="322.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">どちらの実機も VM もいらない</text>
+<path d="M358 304 H388 V206" fill="none" stroke="#3361d8" stroke-width="1.6" />
+<path d="M388 206 L420 206" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="426,206 418.8,202.5 418.8,209.5" fill="#3361d8"/>
+<rect x="430" y="66" width="190" height="280" fill="#14398f"/>
+<circle cx="525" cy="172" r="31" fill="#ffffff" stroke="#c9d6f7"/><svg x="507" y="154" width="36" height="36" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
+<text x="525" y="232.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">Kompou</text>
+<text x="525" y="259.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#d9e2fa" text-anchor="middle">定義は 1 つ</text>
+<path d="M620 206 H656" fill="none" stroke="#3361d8" stroke-width="1.6" />
+<rect x="736" y="66" width="236" height="133" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<rect x="736" y="66" width="236" height="3" fill="#1a47b8"/>
+<circle cx="782" cy="132.5" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="766.9" y="117.4" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="32" height="22"/><path d="M24 9v22M8 20h32M17 39h14M24 31v8"/></g></svg>
+<text x="822" y="119.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#3a4253">Windows 用</text>
+<text x="822" y="149.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="20" font-weight="700" fill="#1a47b8">MSI</text>
+<path d="M656 206 L656 132.5 L726 132.5" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="732,132.5 724.8,129 724.8,136" fill="#3361d8"/>
+<rect x="736" y="213" width="236" height="133" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<rect x="736" y="213" width="236" height="3" fill="#1a47b8"/>
+<circle cx="782" cy="279.5" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="766.9" y="264.4" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="11" width="28" height="19"/><path d="M5 36h38"/></g></svg>
+<text x="822" y="266.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#3a4253">Mac 用</text>
+<text x="822" y="296.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="20" font-weight="700" fill="#1a47b8">pkg / dmg</text>
+<path d="M656 206 L656 279.5 L726 279.5" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="732,279.5 724.8,276 724.8,283" fill="#3361d8"/>
+<text x="28" y="376" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#3a4253">いらなくなるのは、インストーラーを作るための実機と VM です。配る前の動作確認には、配る先の OS の実機か VM、CI を使います。</text>
+</svg>

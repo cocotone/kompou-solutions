@@ -451,6 +451,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="body">
 <p>ビルドはこれまでどおり各 OS で行い、出来上がったプログラムを 1 か所に集めます。MSI と pkg の作成はそこでまとめて行います。署名だけを、鍵を持つ専用の作業に切り離せます。</p>
 <p>Kompou 自身は署名をしません。署名用の道具（jsign、rcodesign など）を、正しい順番で呼び出します。</p>
+<ul><li><strong>作る PC</strong>：1 か所。Windows、Mac、Linux のどれでもよい</li><li><strong>いらなくなるもの</strong>：インストーラーを作るための、OS ごとの環境（プログラムのビルドに使う分は残ります）</li></ul>
 <figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：署名の鍵の、これまでとこれから。これまでは、鍵が複数の環境にあり、確かめる場所も漏れる危険も増える。Kompou を使うと、鍵に触れる人と環境を、1 か所に絞れる。">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 467" width="1000" height="467" role="img" aria-label="署名の鍵の、これまでとこれから">
 <title>署名の鍵の、これまでとこれから</title>

@@ -31,7 +31,7 @@ winget install --id COCOTONE.Kompou
 - デスクトップアプリの `kompou-gui` は、Windows と macOS では一緒に入ります。Linux では、[リリースページ](https://github.com/cocotone/kompou/releases)の deb、rpm、または名前に `-gui` が付くファイルを使います。
 - CI では、スクリプトで版を固定します。書き方は [CI のサンプル](../ci-runner-consolidation/example/workflows/release.yml)にあります。
 
-このリポジトリでは、macOS で Homebrew から入れた 1.4.3 の動作を確かめました。Windows と Linux への導入は未検証です。
+このリポジトリでは、macOS で Homebrew から入れた 1.4.3 の動作を確かめました。Windows と Linux への導入は、このリポジトリでは未検証です（[公式の CI では成功しています](./build-report.md#公式で確認されていること)）。
 
 PATH にない場所の Kompou を使うときは、環境変数で渡します。
 

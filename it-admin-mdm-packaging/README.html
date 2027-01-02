@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MDM で配布するパッケージを作る | Kompou solutions</title>
-<meta name="description" content="普段使っている OS のまま、Windows 向けの MSI も macOS 向けの pkg も作れる。">
+<meta name="description" content="Mac がなくても Mac 用の pkg を、Windows がなくても Windows 用の MSI を、普段の PC だけで作れる。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=Noto+Sans+JP:wght@500;700;900&amp;family=Orbitron:wght@500;600;700&amp;display=swap" rel="stylesheet">
@@ -332,7 +332,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div>
 <div class="kicker">対象：IT 管理者（情シス）</div>
 <h1><span>MDM で配布するパッケージを作る</span></h1>
-<p class="lead">普段使っている OS のまま、Windows 向けの MSI も macOS 向けの pkg も作れる。</p>
+<p class="lead">Mac がなくても Mac 用の pkg を、Windows がなくても Windows 用の MSI を、普段の PC だけで作れる。</p>
 <div class="btns"><a class="btn primary" href="#kompou-での方法">解決のしかたを見る</a><a class="btn" href="./example/README.html">サンプルと手順</a></div>
 </div>
 <svg class="art" viewBox="0 0 520 462" role="img" aria-label="他社のアプリ、会社の設定を Kompou に渡すと、Windows 用 MSIと、Mac 用 pkg / dmgができる">
@@ -357,10 +357,10 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="body">
 <ul><li><strong>誰が</strong>：IT 管理者（情シス）</li><li><strong>どんな状況で</strong>：MDM（Intune、Jamf など）や Configuration Manager で、社員の PC にアプリや設定を配布している</li></ul>
 <figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：誰が作り、誰が助かるか。特に恩恵が大きいのは、パッケージの担当者。">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 497" width="1000" height="497" role="img" aria-label="誰が作り、誰が助かるか">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 517" width="1000" height="517" role="img" aria-label="誰が作り、誰が助かるか">
 <title>誰が作り、誰が助かるか</title>
-<desc>アプリの提供元：他社のメーカーは「手を加えずに、そのまま使ってもらえる」。情シス：パッケージの担当者は「普段の PC のまま、両 OS 分を作れる」、MDM の担当者は「登録に使う値が、書き出されて手元にある」。社内の各部署：Windows の社員は「会社の設定が入った状態で届く」、Mac の社員は「同じ内容を、同じ版で受け取れる」</desc>
-<rect width="1000" height="497" fill="#ffffff"/>
+<desc>アプリの提供元：他社のメーカーは「手を加えずに、そのまま使ってもらえる」。情シス：パッケージの担当者は「Windows だけ、Mac だけで、両 OS 分を作れる」、MDM の担当者は「登録に使う値が、書き出されて手元にある」。社内の各部署：Windows の社員は「会社の設定が入った状態で届く」、Mac の社員は「同じ内容を、同じ版で受け取れる」</desc>
+<rect width="1000" height="517" fill="#ffffff"/>
 <text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">誰が作り、誰が助かるか</text>
 <path d="M264.2 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
 <rect x="28" y="66" width="258.7" height="46" fill="#14398f"/>
@@ -378,29 +378,30 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <path d="M40 112 V168" fill="none" stroke="#5f84e6" stroke-width="1.5" />
 <rect x="370.7" y="66" width="258.7" height="46" fill="#14398f"/>
 <text x="500" y="94.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">情シス</text>
-<rect x="400.7" y="130" width="228.7" height="140.3" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
-<rect x="400.7" y="130" width="4" height="140.3" fill="#1a47b8"/>
+<rect x="400.7" y="130" width="228.7" height="160.5" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<rect x="400.7" y="130" width="4" height="160.5" fill="#1a47b8"/>
 <circle cx="438.7" cy="168" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="425.3" y="154.7" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="7"/><path d="M10 40c0-9 6-14 14-14s14 5 14 14"/></g></svg>
 <text x="470.7" y="160.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">パッケージの担当者</text>
 <text x="470.7" y="182.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">アプリと会社の設定を</text>
 <text x="470.7" y="202.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">1 つにまとめる</text>
 <path d="M470.7 213 H617.3" fill="none" stroke="#d5dcec" stroke-width="1" />
 <path d="M470.7 227 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
-<text x="490.7" y="232" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">普段の PC のまま、</text>
-<text x="490.7" y="252.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">両 OS 分を作れる</text>
+<text x="490.7" y="232" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">Windows だけ、</text>
+<text x="490.7" y="252.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">Mac だけで、両</text>
+<text x="490.7" y="272.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#14398f">OS 分を作れる</text>
 <path d="M382.7 168 H400.7" fill="none" stroke="#5f84e6" stroke-width="1.5" />
-<rect x="400.7" y="286.3" width="228.7" height="160.5" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
-<circle cx="438.7" cy="324.3" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="425.3" y="311" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 35a8 8 0 0 1 0-16 11 11 0 0 1 21 3 7 7 0 0 1-1 13z"/></g></svg>
-<text x="470.7" y="316.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">MDM の担当者</text>
-<text x="470.7" y="339.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">テスト端末で</text>
-<text x="470.7" y="358.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">確かめて配る</text>
-<path d="M470.7 369.3 H617.3" fill="none" stroke="#d5dcec" stroke-width="1" />
-<path d="M470.7 383.3 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
-<text x="490.7" y="388.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">登録に使う値が、</text>
-<text x="490.7" y="408.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">書き出されて</text>
-<text x="490.7" y="428.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">手元にある</text>
-<path d="M382.7 324.3 H400.7" fill="none" stroke="#5f84e6" stroke-width="1.5" />
-<path d="M382.7 112 V324.3" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<rect x="400.7" y="306.5" width="228.7" height="160.5" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<circle cx="438.7" cy="344.5" r="23" fill="#ffffff" stroke="#c9d6f7"/><svg x="425.3" y="331.1" width="26.7" height="26.7" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 35a8 8 0 0 1 0-16 11 11 0 0 1 21 3 7 7 0 0 1-1 13z"/></g></svg>
+<text x="470.7" y="336.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#14398f">MDM の担当者</text>
+<text x="470.7" y="359.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">テスト端末で</text>
+<text x="470.7" y="378.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">確かめて配る</text>
+<path d="M470.7 389.5 H617.3" fill="none" stroke="#d5dcec" stroke-width="1" />
+<path d="M470.7 403.5 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="490.7" y="408.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">登録に使う値が、</text>
+<text x="490.7" y="428.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">書き出されて</text>
+<text x="490.7" y="448.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">手元にある</text>
+<path d="M382.7 344.5 H400.7" fill="none" stroke="#5f84e6" stroke-width="1.5" />
+<path d="M382.7 112 V344.5" fill="none" stroke="#5f84e6" stroke-width="1.5" />
 <rect x="713.3" y="66" width="258.7" height="46" fill="#14398f"/>
 <text x="842.7" y="94.2" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">社内の各部署</text>
 <rect x="743.3" y="130" width="228.7" height="120.9" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
@@ -428,10 +429,10 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <path d="M637.3 89 L699.3 89" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="705.3,89 698.1,85.5 698.1,92.5" fill="#3361d8"/>
 <text x="671.3" y="114.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">MDM で</text>
 <text x="671.3" y="133.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="700" fill="#1a47b8" text-anchor="middle">配る</text>
-<path d="M28 474.8 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
-<text x="48" y="477.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">得られること</text>
-<rect x="146" y="466.8" width="16" height="14" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
-<text x="170" y="477.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">特に恩恵が大きい人</text>
+<path d="M28 494.9 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="48" y="497.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">得られること</text>
+<rect x="146" y="486.9" width="16" height="14" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<text x="170" y="497.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">特に恩恵が大きい人</text>
 </svg>
 </div></figure>
 </div>
@@ -441,7 +442,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>02</b>Issue</div><h2><span>課題</span></h2></div>
 <div class="body">
-<p>MDM でアプリを配るときは、MSI や pkg がよく使われます。しかし、Mac 中心の情シスには MSI を作る手段が少なく、Windows 中心の情シスには pkg を作る手段がほとんどありません。</p>
+<p>MDM でアプリを配るときは、MSI や pkg がよく使われます。しかし、Windows 中心の情シスには pkg を作る手段がほとんどなく、数台の Mac のために、作成用の Mac を用意することになります。逆に、Mac 中心の情シスには MSI を作る手段が少なくなっています。</p>
 </div>
 </div>
 </section>
@@ -463,45 +464,46 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>04</b>Solution</div><h2><span>Kompou での方法</span></h2></div>
 <div class="body">
-<p>他社が作ったアプリと自社の設定ファイルを、普段の OS のまま MSI や pkg に包みます。MDM の登録画面に入れる値（製品コードやコマンド）も書き出せます。</p>
+<p>他社が作ったアプリと自社の設定ファイルを、普段の OS のまま MSI や pkg に包みます。<strong>Windows の PC だけで、Mac 用の pkg まで作れます。</strong>MDM の登録画面に入れる値（製品コードやコマンド）も書き出せます。</p>
 <p>コマンドを使わずに、付属のデスクトップアプリ（<code class="nb">kompou-gui</code>、画面は英語）で定義を書いて作ることもできます（Kompou 1.4.3 の文書による。署名はコマンドで行います）。</p>
-<figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：パッケージ作りの、これまでとこれから。これまでは、パッケージを作るためだけに、環境の用意や委託の手間がかかる。Kompou を使うと、普段の PC 1 台で、両 OS 分を社内で作れる。">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 467" width="1000" height="467" role="img" aria-label="パッケージ作りの、これまでとこれから">
-<title>パッケージ作りの、これまでとこれから</title>
-<desc>これまで：アプリを受け取る → 別の OS の端末を用意 → パッケージを作る → MDM に登録。パッケージを作るためだけに、環境の用意や委託の手間がかかる Kompou を使うと：アプリを受け取る → 会社の設定を添える → 普段の PC で作る → MDM に登録。普段の PC 1 台で、両 OS 分を社内で作れる</desc>
+<ul><li><strong>作る PC</strong>：普段の PC 1 台。Windows、Mac、Linux のどれでもよい</li><li><strong>いらなくなるもの</strong>：パッケージを作るための、別の OS の端末や VM（配る前の動作確認には使います）</li></ul>
+<figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：Windows 中心の情シスが、Mac 用の pkg を作るとき。これまでは、パッケージを作るためだけに、Mac の用意や委託の手間がかかる。Kompou を使うと、Mac を用意せずに、普段の Windows 1 台で両 OS 分を作れる。">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 467" width="1000" height="467" role="img" aria-label="Windows 中心の情シスが、Mac 用の pkg を作るとき">
+<title>Windows 中心の情シスが、Mac 用の pkg を作るとき</title>
+<desc>これまで：Mac 用アプリを受け取る → Mac を用意する → pkg を作る → MDM に登録。パッケージを作るためだけに、Mac の用意や委託の手間がかかる Kompou を使うと：Mac 用アプリを受け取る → 会社の設定を添える → Windows のまま作る → MDM に登録。Mac を用意せずに、普段の Windows 1 台で両 OS 分を作れる</desc>
 <rect width="1000" height="467" fill="#ffffff"/>
-<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">パッケージ作りの、これまでとこれから</text>
-<path d="M403.1 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">Windows 中心の情シスが、Mac 用の pkg を作るとき</text>
+<path d="M521 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
 <rect x="28" y="66" width="944" height="181.2" fill="#f3f5fb" stroke="#d5dcec" stroke-width="1"/>
 <text x="97" y="160.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#3a4253" text-anchor="middle">これまで</text>
-<circle cx="253.5" cy="112" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="238.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
-<text x="253.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f" text-anchor="middle">アプリを受け取る</text>
+<circle cx="253.5" cy="112" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="238.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="32" height="22"/><path d="M24 9v22M8 20h32M17 39h14M24 31v8"/></g></svg>
+<text x="253.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f" text-anchor="middle">Mac 用アプリを受け取る</text>
 <circle cx="458.5" cy="112" r="26" fill="#f6e6e5" stroke="#e0b9b7"/><svg x="443.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#a8433f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M14 14l20 20"/></g></svg>
-<text x="458.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#a8433f" text-anchor="middle">別の OS の端末を用意</text>
-<text x="458.5" y="182.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#a8433f" text-anchor="middle">端末か VM、または外部委託</text>
+<text x="458.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#a8433f" text-anchor="middle">Mac を用意する</text>
+<text x="458.5" y="182.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#a8433f" text-anchor="middle">または、外部に頼む</text>
 <path d="M289.5 112 L416.5 112" fill="none" stroke="#5f84e6" stroke-width="1.6" /><polygon points="422.5,112 415.3,108.5 415.3,115.5" fill="#5f84e6"/>
 <circle cx="663.5" cy="112" r="26" fill="#f6e6e5" stroke="#e0b9b7"/><svg x="648.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#a8433f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
-<text x="663.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#a8433f" text-anchor="middle">パッケージを作る</text>
-<text x="663.5" y="182.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#a8433f" text-anchor="middle">OS ごとに別の道具</text>
+<text x="663.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#a8433f" text-anchor="middle">pkg を作る</text>
+<text x="663.5" y="182.7" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#a8433f" text-anchor="middle">Mac 用の道具を覚える</text>
 <path d="M494.5 112 L621.5 112" fill="none" stroke="#5f84e6" stroke-width="1.6" /><polygon points="627.5,112 620.3,108.5 620.3,115.5" fill="#5f84e6"/>
 <circle cx="868.5" cy="112" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="853.4" y="96.9" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 35a8 8 0 0 1 0-16 11 11 0 0 1 21 3 7 7 0 0 1-1 13z"/></g></svg>
 <text x="868.5" y="161.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#14398f" text-anchor="middle">MDM に登録</text>
 <path d="M699.5 112 L826.5 112" fill="none" stroke="#5f84e6" stroke-width="1.6" /><polygon points="832.5,112 825.3,108.5 825.3,115.5" fill="#5f84e6"/>
 <path d="M166 202.3 H956" fill="none" stroke="#d5dcec" stroke-width="1" />
 <path d="M166 218.3 l9 9 M175 218.3 l-9 9" fill="none" stroke="#a8433f" stroke-width="2" />
-<text x="192" y="226.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#a8433f">パッケージを作るためだけに、環境の用意や委託の手間がかかる</text>
+<text x="192" y="226.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#a8433f">パッケージを作るためだけに、Mac の用意や委託の手間がかかる</text>
 <rect x="28" y="265.2" width="944" height="181.2" fill="#14398f"/>
 <text x="97" y="350" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Kompou</text>
 <text x="97" y="373.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">を使うと</text>
-<circle cx="253.5" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="238.4" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
-<text x="253.5" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">アプリを受け取る</text>
+<circle cx="253.5" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="238.4" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="32" height="22"/><path d="M24 9v22M8 20h32M17 39h14M24 31v8"/></g></svg>
+<text x="253.5" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Mac 用アプリを受け取る</text>
 <circle cx="458.5" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="443.4" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="6"/><path d="M24 8v7M24 33v7M8 24h7M33 24h7M13 13l5 5M30 30l5 5M35 13l-5 5M18 30l-5 5"/></g></svg>
 <text x="458.5" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">会社の設定を添える</text>
 <text x="458.5" y="381.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#d9e2fa" text-anchor="middle">設定ファイルを置く</text>
 <path d="M289.5 311.2 L416.5 311.2" fill="none" stroke="#9db5f2" stroke-width="1.6" /><polygon points="422.5,311.2 415.3,307.7 415.3,314.7" fill="#9db5f2"/>
-<circle cx="663.5" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="648.4" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="11" width="28" height="19"/><path d="M5 36h38"/></g></svg>
-<text x="663.5" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">普段の PC で作る</text>
-<text x="663.5" y="381.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#d9e2fa" text-anchor="middle">MSI と pkg を 1 つの定義から</text>
+<circle cx="663.5" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="648.4" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
+<text x="663.5" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Windows のまま作る</text>
+<text x="663.5" y="381.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#d9e2fa" text-anchor="middle">pkg も MSI も 1 つの定義から</text>
 <path d="M494.5 311.2 L621.5 311.2" fill="none" stroke="#9db5f2" stroke-width="1.6" /><polygon points="627.5,311.2 620.3,307.7 620.3,314.7" fill="#9db5f2"/>
 <circle cx="868.5" cy="311.2" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="853.4" y="296.1" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 35a8 8 0 0 1 0-16 11 11 0 0 1 21 3 7 7 0 0 1-1 13z"/></g></svg>
 <text x="868.5" y="360.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">MDM に登録</text>
@@ -509,7 +511,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <path d="M699.5 311.2 L826.5 311.2" fill="none" stroke="#9db5f2" stroke-width="1.6" /><polygon points="832.5,311.2 825.3,307.7 825.3,314.7" fill="#9db5f2"/>
 <path d="M166 401.5 H956" fill="none" stroke="#4a66ad" stroke-width="1" />
 <path d="M166 422.5 l4 4.5 l7.5 -9" fill="none" stroke="#9db5f2" stroke-width="2" />
-<text x="192" y="426.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">普段の PC 1 台で、両 OS 分を社内で作れる</text>
+<text x="192" y="426.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">Mac を用意せずに、普段の Windows 1 台で両 OS 分を作れる</text>
 </svg>
 </div></figure>
 <figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：依頼を受けてから配るまで。パッケージの担当者が「使用許諾を確かめる」 → パッケージの担当者が「アプリと設定を置く」 → 普段の PCが「パッケージを作る」 → 普段の PCが「登録値を書き出す」 → MDM の担当者が「テスト端末に配る」 → MDM の担当者が「全社に配る」">
@@ -657,7 +659,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>07</b>Evidence</div><h2><span>技術的な検証</span></h2></div>
 <div class="body">
-<p>ダミーのアプリと設定を、Mac だけで MSI / pkg / dmg にできました。作成はそれぞれ 1 秒かかりませんでした。Windows 上で pkg を作ることは未検証です。</p>
+<p>ダミーのアプリと設定を、Mac だけで MSI / pkg / dmg にできました。作成はそれぞれ 1 秒かかりませんでした。Windows で pkg を作れることは、公式の CI で確認されています（<a href="../docs/build-report.html#公式で確認されていること">詳細</a>）。このサンプルを Windows で動かすことは未検証です。</p>
+<p>Windows で Mac 用のアプリ（<code class="nb">.app</code>）を扱うときは、中のシンボリックリンクに注意してください。展開やコピーの方法によっては普通のファイルに変わり、アプリの署名が無効になります。その場合は、リンクを保てる方法で展開するか、Mac か Linux で作ります（Kompou 1.4.3 の文書による）。</p>
 <ul><li>サンプルと手順：<a href="./example/README.html">example/</a></li><li>所要時間とサイズ：<a href="../docs/build-report.html">ビルド検証の記録</a></li><li>条件の詳細と出典：<a href="../docs/findings.html#mdm-の条件">調査結果</a></li></ul>
 <p>作った pkg / dmg の動作対象は、macOS 13 以降です（Kompou 1.4.3 の文書による）。</p>
 </div>
@@ -667,13 +670,13 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="head2"><div class="num"><b>08</b>Related</div><h2><span>関連資料</span></h2></div>
 <div class="body">
-<ul><li>営業資料：<a href="./sales/one-pager.html">MDM で配布するパッケージを、普段の PC のまま作る</a></li><li>届いた MSI を配る前に調べる：<a href="../msi-inspection/README.html">届いた MSI を、入れる前に調べる</a></li></ul>
+<ul><li>営業資料：<a href="./sales/one-pager.html">MDM で配布するパッケージを、普段の PC のまま作る</a></li><li>逆向きの例（Mac だけで Windows 用を作る）：<a href="../windows-release-from-mac/README.html">Mac 中心のチームが Windows 版を出す</a></li><li>届いた MSI を配る前に調べる：<a href="../msi-inspection/README.html">届いた MSI を、入れる前に調べる</a></li></ul>
 </div>
 </div>
 </section>
 <section class="more-sec band"><div class="wrap">
 <div class="head2"><div class="num">More</div><h2>ほかのユースケース</h2></div>
-<div class="more"><a href="../ai-built-tools/README.html"><div class="k">PREV</div><b>AI で作ったツールを配れる形にする</b><span>ツールのフォルダーを渡すだけで、インストーラーまで作れる</span></a><a href="../internal-tools-and-configs/README.html"><div class="k">NEXT</div><b>社内ツールや設定を配る</b><span>VPN 設定や社内ツールを、1 つの定義から両 OS 向けに配れる</span></a><a href="../README.html"><div class="k">ALL</div><b>すべてのユースケース</b><span>15 件の一覧に戻る</span></a></div>
+<div class="more"><a href="../ai-built-tools/README.html"><div class="k">PREV</div><b>AI で作ったツールを配れる形にする</b><span>ツールのフォルダーを渡すだけで、インストーラーまで作れる</span></a><a href="../internal-tools-and-configs/README.html"><div class="k">NEXT</div><b>社内ツールや設定を配る</b><span>Mac がなくても、VPN 設定や社内ツールを両 OS 向けに配れる</span></a><a href="../README.html"><div class="k">ALL</div><b>すべてのユースケース</b><span>15 件の一覧に戻る</span></a></div>
 </div></section>
 </main>
 <footer><div class="wrap">

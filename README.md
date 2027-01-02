@@ -1,7 +1,28 @@
 # Kompou solutions
 
-Kompou は、**どの OS からでも Windows（MSI）と macOS（pkg / dmg）のネイティブインストーラーを作れる**ツールです。何をどこに入れるかを TypeScript の定義に書き、コードと同じように管理します（Installer as Code）。
-このリポジトリは、Kompou で解決できる課題をユースケースごとにまとめたものです。Kompou は無料で使えます（MIT ライセンスのオープンソース）。
+**Windows だけで Mac 用を、Mac だけで Windows 用を。** 相手の OS の実機も VM もなしで、インストーラーを作れます。
+
+Kompou は、Windows（MSI）と macOS（pkg / dmg）のネイティブインストーラーを、どの OS からでも作れるツールです。何をどこに入れるかを TypeScript の定義に書き、コードと同じように管理します（Installer as Code）。無料で使えます（MIT ライセンスのオープンソース）。
+このリポジトリは、Kompou で解決できる課題をユースケースごとにまとめたものです。
+
+## Windows からも、Mac からも
+
+![図：どの PC からでも、Windows 用と Mac 用の両方を作れる。Windows だけなら Mac が、Mac だけなら Windows が、Linux だけならどちらもいらない](./images/both-ways.svg)
+
+| 作る PC | 作れるもの | いらなくなるもの | 代表的なユースケース |
+| --- | --- | --- | --- |
+| Windows だけ | Mac 用の pkg / dmg と、Windows 用の MSI | Mac の実機や VM | [MDM で配布するパッケージを作る](./it-admin-mdm-packaging/)、[社内ツールや設定を配る](./internal-tools-and-configs/) |
+| Mac だけ | Windows 用の MSI と、Mac 用の pkg / dmg | Windows の実機や VM | [Mac 中心のチームが Windows 版を出す](./windows-release-from-mac/)、[Tauri アプリを Mac だけで MSI 付きリリース](./tauri-app-release/) |
+| Linux だけ | 両方 | 両方の実機や VM | [CI の runner をまとめる](./ci-runner-consolidation/) |
+
+**公式で確認されていること：** 公開版の 1.4.3 で、Windows、Mac、Linux のそれぞれから MSI と pkg の両方を作れています。Mac 用の署名と Apple の公証も、Windows と Linux から通っています（[詳細と出典](./docs/build-report.md#公式で確認されていること)）。
+
+**実機などが必要なところ：**
+
+- 配る前の動作確認。配る先の OS の実機か VM、CI を使います。
+- アプリ本体のビルド。Go のように別の OS 用も作りやすい言語と、Tauri の Mac 版のように Mac が必要なものがあります。設定ファイルや、受け取ったビルド済みのアプリを配るだけなら、ビルドは要りません。
+
+## ユースケース一覧
 
 > **いまの状況（2027-01-02）**
 >
@@ -11,10 +32,8 @@ Kompou は、**どの OS からでも Windows（MSI）と macOS（pkg / dmg）�
 > - コマンドのほかに、デスクトップアプリ（`kompou-gui`、画面は英語）でも MSI / pkg / dmg を作れます。
 > - setup.exe（前提のソフトをまとめて入れる形式）、パッチ、MSIX、Linux 用のパッケージ（deb / rpm）は作れません。
 > - 試験扱いで残っているのは、Mac 用の署名ツールの選択肢の 1 つ（quill）だけです。サンプルでは使っていません。
-> - サンプルは、すべて Mac 1 台で作成できることを確かめました。**Windows や Mac の実機へのインストールは、まだ確かめていません。**
+> - サンプルは、すべて Mac 1 台で作成できることを確かめました。**サンプルを Windows や Linux で作ることと、実機へのインストールは、まだ確かめていません。**
 > - 金額や工数の `TODO（要確認）` は、根拠のある数字がないものです。何を調べれば埋まるかを書いてあります。
-
-## ユースケース一覧
 
 ![図：Kompou が引き受けるところ。配りたいものを 1 つの定義にまとめると、1 台の PC で両 OS のインストーラーができる](./images/overview.svg)
 
@@ -24,8 +43,8 @@ Kompou は、**どの OS からでも Windows（MSI）と macOS（pkg / dmg）�
 
 | ユースケース | どんな困りごとが解決するか |
 | --- | --- |
-| [MDM で配布するパッケージを作る](./it-admin-mdm-packaging/) | 普段と違う OS 向けのインストーラーを、端末を用意せずに作れる |
-| [社内ツールや設定を配る](./internal-tools-and-configs/) | VPN 設定や社内ツールを、1 つの定義から両 OS 向けに配れる |
+| [MDM で配布するパッケージを作る](./it-admin-mdm-packaging/) | Windows だけで Mac 用の pkg を、Mac だけで Windows 用の MSI を作れる |
+| [社内ツールや設定を配る](./internal-tools-and-configs/) | Mac がなくても、VPN 設定や社内ツールを両 OS 向けに配れる |
 | [届いた MSI を、入れる前に調べる](./msi-inspection/) | 他社のインストーラーが何をするかを、入れずに一覧にできる |
 
 ### ソフトウェアを提供する企業向け

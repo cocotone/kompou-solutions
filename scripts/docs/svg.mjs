@@ -368,3 +368,30 @@ export function nest(title, { cols, join, note }) {
   let y = TOP + H + 14; if (note) { const t = text(M, y, note, { w: W - 2 * M, size: 13 }); out.push(t.svg); y += t.h + 8; }
   return doc(title, cols.map((c) => `${c.title}：${c.items.map((i) => i[0]).join('、')}`).join('。') + '。' + (note || ''), y + 6, out);
 }
+
+// どの PC からでも両方：左の PC のどれからでも、中央を通って右のすべてができる
+export function hub(title, { hosts, center, outs, note }) {
+  const out = [head(title)], lw = 330, rw = 236, cw = 190, lx = M, cx = M + lw + 72, rx = W - M - rw, rowH = 84, gap = 14;
+  const H = hosts.length * rowH + (hosts.length - 1) * gap, mid = TOP + H / 2;
+  // 左右から中央の箱へ、幹を 1 本にまとめてつなぐ
+  const lm = lx + lw + 30, rm = cx + cw + 36;
+  hosts.forEach(([ic, name, gain], i) => {
+    const y = TOP + i * (rowH + gap), c = y + rowH / 2;
+    const a = text(0, 0, name, { w: lw - 92, size: 16 }), b = text(0, 0, gain, { w: lw - 112, size: 13 }), top = c - (a.h + b.h + 4) / 2;
+    out.push(rect(lx, y, lw, rowH, '#ffffff', C.edge), rect(lx, y, 4, rowH, C.blue), icon(ic, lx + 44, c, 48),
+      text(lx + 80, top, name, { w: lw - 92, size: 16, weight: 700, fill: C.deep }).svg, tick(lx + 80, top + a.h + 14), text(lx + 100, top + a.h + 4, gain, { w: lw - 112, size: 13, weight: 700, fill: C.text }).svg,
+      path(`M${lx + lw} ${r(c)} H${lm} V${r(mid)}`, C.mid, 1.6));
+  });
+  out.push(arrow([[lm, mid], [cx - 4, mid]]));
+  const [ci, ct, cd] = center, a = text(cx + cw / 2, mid + 6, ct, { w: cw - 20, size: 19, weight: 700, fill: '#ffffff', anchor: 'middle' });
+  out.push(rect(cx, TOP, cw, H, C.deep), icon(ci, cx + cw / 2, mid - 34, 62), a.svg, text(cx + cw / 2, mid + 10 + a.h, cd, { w: cw - 24, size: 13, fill: C.onDeep, anchor: 'middle' }).svg);
+  const oh = (H - gap * (outs.length - 1)) / outs.length;
+  out.push(path(`M${cx + cw} ${r(mid)} H${rm}`, C.mid, 1.6));
+  outs.forEach(([ic, name, file], i) => {
+    const y = TOP + i * (oh + gap), c = y + oh / 2;
+    out.push(rect(rx, y, rw, oh, C.wash, C.soft), rect(rx, y, rw, 3, C.blue), icon(ic, rx + 46, c, 52), text(rx + 86, c - 27, name, { size: 13, weight: 700 }).svg, text(rx + 86, c - 5, file, { size: 20, weight: 700, fill: C.blue }).svg,
+      arrow([[rm, mid], [rm, c], [rx - 4, c]]));
+  });
+  let y = TOP + H + 16; if (note) { const t = text(M, y, note, { w: W - 2 * M, size: 13 }); out.push(t.svg); y += t.h + 8; }
+  return doc(title, `${hosts.map((h) => `${h[1]}（${h[2]}）`).join('、')}のどれからでも、${outs.map((o) => `${o[1]}の ${o[2]}`).join('と、')}の両方を作れる。${note || ''}`, y + 6, out);
+}

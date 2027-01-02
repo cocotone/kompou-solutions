@@ -419,6 +419,7 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </tbody></table></div>
 <ul><li>MSI は x64、x86、ARM64 向けに作れます（文書）。</li><li>同じ定義とファイルから作った pkg / dmg は、どのホスト OS でもバイト単位で同じになると説明されています（文書）。この Mac では、2 回作ったもの、Apple シリコン版と Intel 版の Kompou で作ったものが、それぞれ一致しました（<a href="./build-report.html">build-report.html</a>）。ほかの OS との一致は未検証です。</li><li>Kompou は主に Windows 向けのツールで、macOS と Linux は「二次的なプラットフォーム」と位置づけられています（文書）。</li></ul>
 <p><strong>追記（2026-12-29）：</strong> 表の「実験的」は調査時点の扱いです。いまは、どのホスト OS の pkg / dmg も互換性の約束の対象です（文書）。</p>
+<p><strong>追記（2027-01-02）：</strong> 公開版の 1.4.3 で、Windows と Linux から MSI と pkg の両方を作れることが、公式の CI で確認されています。Windows と Linux からの Mac 用の署名と公証も、公式の文書に成功の記録があります（<a href="./build-report.html#公式で確認されていること">build-report.md</a>）。</p>
 <p>macOS / Linux で MSI を作るときの制限は次のとおりです。1.4.3 でも変わっていません。</p>
 <div class="tbl scroll" tabindex="0"><table>
 <thead><tr><th scope="col">制限</th><th scope="col">影響</th></tr></thead>

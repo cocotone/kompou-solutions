@@ -10,10 +10,10 @@
 <text x="100" y="122.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">ソフトを選び、配る人</text>
 <rect x="44" y="138" width="266.7" height="59.5" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
 <text x="58" y="162.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#14398f">MDM で配布するパッケージを作る</text>
-<text x="58" y="181.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">普段の PC で両 OS 分</text>
+<text x="58" y="181.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">Mac なしで pkg を作れる</text>
 <rect x="44" y="205.5" width="266.7" height="59.5" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
 <text x="58" y="230.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#14398f">社内ツールや設定を配る</text>
-<text x="58" y="249.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">直すのは 1 か所</text>
+<text x="58" y="249.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">Windows だけで Mac 用も</text>
 <rect x="44" y="273.1" width="266.7" height="59.5" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
 <text x="58" y="297.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#14398f">届いた MSI を、入れる前に調べる</text>
 <text x="58" y="316.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">前の版との違いも分かる</text>

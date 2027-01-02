@@ -27,6 +27,9 @@ Mac で MSI を作れる道具はほかにもあります（msitools の `wixl`�
 
 Mac でプログラムをビルドし、そのまま Mac で MSI にします。Rust なら `cargo-xwin` と組み合わせて、ビルドから MSI 作成まで Mac だけで完結します。前の版から正しく更新できるかも、作るときに検査します。
 
+- **作る PC**：Mac 1 台
+- **いらなくなるもの**：Windows 機や VM、CI の Windows 環境（配る前の動作確認には使います）
+
 ![図：Windows 版を出すときの、これまでとこれから。これまでは、インストーラーを作る工程だけが、Windows に縛られている。Kompou を使うと、ビルドから MSI の作成まで、Mac だけで終わる。](./images/before-after.svg)
 
 ![図：コードを直してから公開するまで。開発者が「コードを直す」 → Mac 1 台が「Windows 用にビルド」 → Mac 1 台が「MSI を作る」 → Mac 1 台が「前の版と比べる」 → 検証用の Windowsが「動作を確かめる」 → 開発者が「署名して公開する」](./images/workflow.svg)
@@ -52,5 +55,6 @@ Rust のサンプルを、Mac だけで MSI にできました。MSI の作成�
 
 ## 関連資料
 
+- 逆向きの例（Windows だけで Mac 用を作る）：[MDM で配布するパッケージを作る](../it-admin-mdm-packaging/)
 - 営業資料：[Mac だけで、Windows 版をインストーラー付きでリリース](./sales/one-pager.md)
 - Tauri のアプリの場合：[Tauri アプリを Mac だけで MSI 付きリリース](../tauri-app-release/)

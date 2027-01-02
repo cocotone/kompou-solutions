@@ -13,6 +13,9 @@ TODO：お客様の言葉で 2〜3 文。
 
 TODO：導入後の姿を 2〜3 文。
 
+- **作る PC**：TODO
+- **いらなくなるもの**：TODO
+
 TODO：図 `../images/before-after.svg` を入れる。
 
 ## 導入前と導入後

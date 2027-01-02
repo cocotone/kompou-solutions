@@ -162,13 +162,26 @@ GUI ライブラリを、Mac から Windows 向けにビルドした結果です
 | Java の Windows 用の実行環境が作れない | JDK の配布物に jmods が含まれていない | 別に配布されている jmods を使う |
 | 最初の計測で、数秒の処理に約 300 秒かかった | 計測の問題。Mac がスリープしていた | スリープ中は進まない時計に変え、スリープを防いで測り直した |
 
+## 公式で確認されていること
+
+Kompou の開発元が、自分たちの CI などで確かめた内容です（2027-01-02 に確認）。**このリポジトリでは、どれも試していません。**
+
+| 内容 | 公式での確認 | 出典 |
+| --- | --- | --- |
+| Windows で、MSI と pkg の両方を作る | 成功（2027-01-02）。winget で入れた公開版 1.4.3 で、`kompou init` のひな形から作成 | [CI の実行記録](https://github.com/cocotone/kompou/actions/runs/53273770515) |
+| Linux（x64、Arm64）で、MSI と pkg の両方を作る | 成功（2027-01-02）。Homebrew で入れた公開版 1.4.3 で、同じひな形から作成 | 同上 |
+| どの OS で作っても、同じ pkg / dmg になる | Windows、macOS、Linux で作ったものを比べる試験があり、2026-12-20 に合格 | [公式の文書](https://github.com/cocotone/kompou/blob/v1.4.3/docs/macos.md#what-has-passed) |
+| Windows と Linux から、Mac 用の署名と公証をする | 2026-12-20 に成功。rcodesign で署名し、Apple の公証を受けたものを Mac に入れ、Gatekeeper（macOS の安全確認）に通った | 同上 |
+
+CI の実行記録で確かめられるのは、小さなひな形での作成までです。大きなアプリや、このリポジトリのサンプルで同じ結果になるかは、別に確かめる必要があります。
+
 ## 未検証の項目
 
 | 項目 | 必要なもの | 手順 |
 | --- | --- | --- |
 | Windows でのインストール、アップグレード、アンインストール、ICE 検証 | Windows の検証機か VM。付属の `extras/sandbox-e2e` も使える | [実機での確認](./setup.md#実機での確認) |
 | macOS での pkg のインストールとアンインストール | 検証用の Mac か VM。付属の `extras/tart-e2e` も使える | 同上 |
-| Windows、Linux 上での作成（特に「Windows で pkg を作る」） | 各 OS と、その OS 用の Kompou 1.4.3 | 各 `example/README.md` |
+| このリポジトリのサンプルを、Windows、Linux で作ること（特に「Windows で pkg を作る」） | 各 OS と、その OS 用の Kompou 1.4.3 | 各 `example/README.md` |
 | GitHub Actions での実行 | GitHub のリポジトリ | [ci-runner-consolidation](../ci-runner-consolidation/example/) |
 | 本物の証明書での署名と、Apple の公証 | コード署名証明書、Developer ID、jsign、rcodesign | [split-build-and-packaging](../split-build-and-packaging/example/) |
 | Intune、Jamf Pro、Configuration Manager での配布 | 各 MDM のテスト環境 | [it-admin-mdm-packaging](../it-admin-mdm-packaging/example/) |

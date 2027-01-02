@@ -368,7 +368,7 @@ irm https://raw.githubusercontent.com/cocotone/kompou/main/install.ps1 | iex
 # または winget
 winget install --id COCOTONE.Kompou</code></pre>
 <ul><li>更新は、スクリプトなら同じ行をもう一度実行します。Homebrew は <code>brew upgrade --cask kompou</code>、winget は <code>winget upgrade --id COCOTONE.Kompou</code> です。</li><li>winget は、版ごとに審査があるため、新しい版が届くまでに時間がかかることがあります。</li><li>デスクトップアプリの <code class="nb">kompou-gui</code> は、Windows と macOS では一緒に入ります。Linux では、<a href="https://github.com/cocotone/kompou/releases">リリースページ</a>の deb、rpm、または名前に <code class="nb">-gui</code> が付くファイルを使います。</li><li>CI では、スクリプトで版を固定します。書き方は <a href="../ci-runner-consolidation/example/workflows/release.yml">CI のサンプル</a>にあります。</li></ul>
-<p>このリポジトリでは、macOS で Homebrew から入れた 1.4.3 の動作を確かめました。Windows と Linux への導入は未検証です。</p>
+<p>このリポジトリでは、macOS で Homebrew から入れた 1.4.3 の動作を確かめました。Windows と Linux への導入は、このリポジトリでは未検証です（<a href="./build-report.html#公式で確認されていること">公式の CI では成功しています</a>）。</p>
 <p>PATH にない場所の Kompou を使うときは、環境変数で渡します。</p>
 <pre class="term" tabindex="0"><code>export KOMPOU=/path/to/kompou/bin/kompou</code></pre>
 <p><code class="nb">build.sh</code> は、<code class="nb">KOMPOU</code>、PATH、<code class="nb">.ref/</code> の順に探し、pkg を作れない古い版は使いません。</p>

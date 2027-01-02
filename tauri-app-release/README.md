@@ -25,6 +25,9 @@ Tauri は Mac からでも、setup.exe 形式のインストーラーなら作�
 
 アプリのビルドは Tauri に任せ、インストーラーを作る部分だけを Kompou に置き換えます。Mac 1 台で、Windows 用の MSI と Mac 用の pkg / dmg がそろいます。
 
+- **作る PC**：Mac 1 台
+- **いらなくなるもの**：MSI を作るための Windows 機や VM、CI の Windows 環境（配る前の動作確認には使います）
+
 ![図：企業向けの Windows 版の、これまでとこれから。これまでは、MSI のためだけに、Windows の環境が必要になる。Kompou を使うと、アプリの作り方は変えずに、最後の工程だけを置き換える。](./images/before-after.svg)
 
 ![図：アプリを直してから企業に届くまで。開発者が「アプリを直す」 → Mac 1 台が「Windows 版を作る」 → Mac 1 台が「Mac 版を作る」 → Mac 1 台が「インストーラーを作る」 → 検証用の Windowsが「動作を確かめる」 → 開発者が「署名して渡す」](./images/workflow.svg)

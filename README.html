@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kompou solutions | COCOTONE</title>
-<meta name="description" content="Kompou で解決できる課題を、ユースケースごとに図と動くサンプルでまとめた資料です。">
+<meta name="description" content="Windows だけで Mac 用を、Mac だけで Windows 用を。Kompou で解決できる課題を、ユースケースごとに図と動くサンプルでまとめた資料です。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=Noto+Sans+JP:wght@500;700;900&amp;family=Orbitron:wght@500;600;700&amp;display=swap" rel="stylesheet">
@@ -330,9 +330,10 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="wrap">
 <div class="cols">
 <div>
-<div class="kicker">どの OS からでも、Windows と Mac のインストーラーを</div>
+<div class="kicker">実機も VM もなしで、Windows 用と Mac 用のインストーラーを</div>
 <h1 class="brand" aria-label="Kompou solutions"><svg viewBox="0 0 635 173" aria-hidden="true"><use href="#kompou-logo"/></svg><span aria-hidden="true">Solutions</span></h1>
-<p class="lead">Kompou は、<strong>どの OS からでも Windows（MSI）と macOS（pkg / dmg）のネイティブインストーラーを作れる</strong>ツールです。何をどこに入れるかを TypeScript の定義に書き、コードと同じように管理します（Installer as Code）。このリポジトリは、Kompou で解決できる課題をユースケースごとにまとめたものです。Kompou は無料で使えます（MIT ライセンスのオープンソース）。</p>
+<p class="lead"><strong>Windows だけで Mac 用を、Mac だけで Windows 用を。</strong> 相手の OS の実機も VM もなしで、インストーラーを作れます。</p>
+<p class="lead">Kompou は、Windows（MSI）と macOS（pkg / dmg）のネイティブインストーラーを、どの OS からでも作れるツールです。何をどこに入れるかを TypeScript の定義に書き、コードと同じように管理します（Installer as Code）。無料で使えます（MIT ライセンスのオープンソース）。このリポジトリは、Kompou で解決できる課題をユースケースごとにまとめたものです。</p>
 <div class="btns"><a class="btn primary" href="#ユースケース一覧">ユースケースを見る</a><a class="btn" href="https://cocotone.github.io/kompou/">Kompou の公式サイト</a></div>
 </div>
 <svg class="art" viewBox="0 0 520 462" role="img" aria-label="アプリ、設定、フォント、証明書を Kompou に渡すと、Windows 用 MSIと、Mac 用 pkg / dmgができる">
@@ -348,15 +349,81 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </div>
 <aside class="record strip" aria-label="作成の記録"><div><div class="en">Build Record</div><div class="title">作成の記録</div></div>
 <dl><div><dt>サンプル</dt><dd>15 件すべて作成<small>インストーラーは計 55 個</small></dd></div><div><dt>環境</dt><dd>Mac 1 台<small>Kompou 1.4.3<br>2026-12-29</small></dd></div><div><dt>Kompou の料金</dt><dd>無料<small>MIT ライセンスのオープンソース</small></dd></div><div><dt>実機への導入</dt><dd class="yet">未検証<small>Windows と Mac で、これから確かめる</small></dd></div></dl><div class="seal"><b>作成<br>成功</b><small>BUILD OK</small></div></aside>
-<nav class="chips" aria-label="この資料の内容"><a href="#ユースケース一覧"><b>01</b>ユースケース一覧</a><a href="#読み方"><b>02</b>読み方</a><a href="#ディレクトリ構成"><b>03</b>ディレクトリ構成</a><a href="#ユースケースを追加するには"><b>04</b>ユースケースを追加するには</a></nav>
+<nav class="chips" aria-label="この資料の内容"><a href="#windows-からもmac-からも"><b>01</b>Windows からも、Mac からも</a><a href="#ユースケース一覧"><b>02</b>ユースケース一覧</a><a href="#読み方"><b>03</b>読み方</a><a href="#ディレクトリ構成"><b>04</b>ディレクトリ構成</a><a href="#ユースケースを追加するには"><b>05</b>ユースケースを追加するには</a></nav>
 </div>
 </div>
-<section id="ユースケース一覧" class="band">
+<section id="windows-からもmac-からも" class="band">
 <div class="wrap">
-<div class="head2"><div class="num"><b>01</b>Use Cases</div><h2><span>ユースケース一覧</span></h2></div>
+<div class="head2"><div class="num"><b>01</b>Both Ways</div><h2><span>Windows からも、</span><span>Mac からも</span></h2></div>
+<div class="body">
+<figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：どの PC からでも、Windows 用と Mac 用の両方を作れる。Windows だけなら Mac が、Mac だけなら Windows が、Linux だけならどちらもいらない">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 397" width="1000" height="397" role="img" aria-label="どの PC からでも、Windows 用と Mac 用の両方を作れる">
+<title>どの PC からでも、Windows 用と Mac 用の両方を作れる</title>
+<desc>Windows だけ（Mac の実機も VM もいらない）、Mac だけ（Windows の実機も VM もいらない）、Linux だけ（CI など）（どちらの実機も VM もいらない）のどれからでも、Windows 用の MSIと、Mac 用の pkg / dmgの両方を作れる。いらなくなるのは、インストーラーを作るための実機と VM です。配る前の動作確認には、配る先の OS の実機か VM、CI を使います。</desc>
+<rect width="1000" height="397" fill="#ffffff"/>
+<text x="28" y="41.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="18" font-weight="700" fill="#1a47b8" letter-spacing=".04em">どの PC からでも、Windows 用と Mac 用の両方を作れる</text>
+<path d="M560.4 37 H972" fill="none" stroke="#5f84e6" stroke-width="1" />
+<rect x="28" y="66" width="330" height="84" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="28" y="66" width="4" height="84" fill="#1a47b8"/>
+<circle cx="72" cy="108" r="24" fill="#ffffff" stroke="#c9d6f7"/><svg x="58.1" y="94.1" width="27.8" height="27.8" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="32" height="22"/><path d="M24 9v22M8 20h32M17 39h14M24 31v8"/></g></svg>
+<text x="108" y="100.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="16" font-weight="700" fill="#14398f">Windows だけ</text>
+<path d="M108 122.3 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="128" y="126.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">Mac の実機も VM もいらない</text>
+<path d="M358 108 H388 V206" fill="none" stroke="#3361d8" stroke-width="1.6" />
+<rect x="28" y="164" width="330" height="84" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="28" y="164" width="4" height="84" fill="#1a47b8"/>
+<circle cx="72" cy="206" r="24" fill="#ffffff" stroke="#c9d6f7"/><svg x="58.1" y="192.1" width="27.8" height="27.8" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="11" width="28" height="19"/><path d="M5 36h38"/></g></svg>
+<text x="108" y="198.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="16" font-weight="700" fill="#14398f">Mac だけ</text>
+<path d="M108 220.3 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="128" y="224.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">Windows の実機も VM もいらない</text>
+<path d="M358 206 H388 V206" fill="none" stroke="#3361d8" stroke-width="1.6" />
+<rect x="28" y="262" width="330" height="84" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
+<rect x="28" y="262" width="4" height="84" fill="#1a47b8"/>
+<circle cx="72" cy="304" r="24" fill="#ffffff" stroke="#c9d6f7"/><svg x="58.1" y="290.1" width="27.8" height="27.8" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="32" height="12"/><rect x="8" y="27" width="32" height="12"/><path d="M14 15h.01M14 33h.01M20 15h13M20 33h13"/></g></svg>
+<text x="108" y="296.8" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="16" font-weight="700" fill="#14398f">Linux だけ（CI など）</text>
+<path d="M108 318.3 l4 4.5 l7.5 -9" fill="none" stroke="#1a47b8" stroke-width="2" />
+<text x="128" y="322.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">どちらの実機も VM もいらない</text>
+<path d="M358 304 H388 V206" fill="none" stroke="#3361d8" stroke-width="1.6" />
+<path d="M388 206 L420 206" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="426,206 418.8,202.5 418.8,209.5" fill="#3361d8"/>
+<rect x="430" y="66" width="190" height="280" fill="#14398f"/>
+<circle cx="525" cy="172" r="31" fill="#ffffff" stroke="#c9d6f7"/><svg x="507" y="154" width="36" height="36" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8l16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/></g></svg>
+<text x="525" y="232.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">Kompou</text>
+<text x="525" y="259.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#d9e2fa" text-anchor="middle">定義は 1 つ</text>
+<path d="M620 206 H656" fill="none" stroke="#3361d8" stroke-width="1.6" />
+<rect x="736" y="66" width="236" height="133" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<rect x="736" y="66" width="236" height="3" fill="#1a47b8"/>
+<circle cx="782" cy="132.5" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="766.9" y="117.4" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="32" height="22"/><path d="M24 9v22M8 20h32M17 39h14M24 31v8"/></g></svg>
+<text x="822" y="119.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#3a4253">Windows 用</text>
+<text x="822" y="149.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="20" font-weight="700" fill="#1a47b8">MSI</text>
+<path d="M656 206 L656 132.5 L726 132.5" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="732,132.5 724.8,129 724.8,136" fill="#3361d8"/>
+<rect x="736" y="213" width="236" height="133" fill="#e8eefd" stroke="#5f84e6" stroke-width="1"/>
+<rect x="736" y="213" width="236" height="3" fill="#1a47b8"/>
+<circle cx="782" cy="279.5" r="26" fill="#ffffff" stroke="#c9d6f7"/><svg x="766.9" y="264.4" width="30.2" height="30.2" viewBox="0 0 48 48"><g fill="none" stroke="#1a47b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="11" width="28" height="19"/><path d="M5 36h38"/></g></svg>
+<text x="822" y="266.5" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="700" fill="#3a4253">Mac 用</text>
+<text x="822" y="296.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="20" font-weight="700" fill="#1a47b8">pkg / dmg</text>
+<path d="M656 206 L656 279.5 L726 279.5" fill="none" stroke="#3361d8" stroke-width="1.6" /><polygon points="732,279.5 724.8,276 724.8,283" fill="#3361d8"/>
+<text x="28" y="376" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13" font-weight="500" fill="#3a4253">いらなくなるのは、インストーラーを作るための実機と VM です。配る前の動作確認には、配る先の OS の実機か VM、CI を使います。</text>
+</svg>
+</div></figure>
+<div class="tbl scroll" tabindex="0"><table>
+<thead><tr><th scope="col">作る PC</th><th scope="col">作れるもの</th><th scope="col">いらなくなるもの</th><th scope="col">代表的なユースケース</th></tr></thead>
+<tbody>
+<tr><td>Windows だけ</td><td data-l="作れるもの">Mac 用の pkg / dmg と、Windows 用の MSI</td><td data-l="いらなくなるもの">Mac の実機や VM</td><td data-l="代表的なユースケース"><a href="./it-admin-mdm-packaging/README.html">MDM で配布するパッケージを作る</a>、<a href="./internal-tools-and-configs/README.html">社内ツールや設定を配る</a></td></tr>
+<tr><td>Mac だけ</td><td data-l="作れるもの">Windows 用の MSI と、Mac 用の pkg / dmg</td><td data-l="いらなくなるもの">Windows の実機や VM</td><td data-l="代表的なユースケース"><a href="./windows-release-from-mac/README.html">Mac 中心のチームが Windows 版を出す</a>、<a href="./tauri-app-release/README.html">Tauri アプリを Mac だけで MSI 付きリリース</a></td></tr>
+<tr><td>Linux だけ</td><td data-l="作れるもの">両方</td><td data-l="いらなくなるもの">両方の実機や VM</td><td data-l="代表的なユースケース"><a href="./ci-runner-consolidation/README.html">CI の runner をまとめる</a></td></tr>
+</tbody></table></div>
+<p><strong>公式で確認されていること：</strong> 公開版の 1.4.3 で、Windows、Mac、Linux のそれぞれから MSI と pkg の両方を作れています。Mac 用の署名と Apple の公証も、Windows と Linux から通っています（<a href="./docs/build-report.html#公式で確認されていること">詳細と出典</a>）。</p>
+<p class="label">実機などが必要なところ：</p>
+<ul><li>配る前の動作確認。配る先の OS の実機か VM、CI を使います。</li><li>アプリ本体のビルド。Go のように別の OS 用も作りやすい言語と、Tauri の Mac 版のように Mac が必要なものがあります。設定ファイルや、受け取ったビルド済みのアプリを配るだけなら、ビルドは要りません。</li></ul>
+</div>
+</div>
+</section>
+<section id="ユースケース一覧">
+<div class="wrap">
+<div class="head2"><div class="num"><b>02</b>Use Cases</div><h2><span>ユースケース一覧</span></h2></div>
 <div class="body">
 <div class="notice"><p class="label">いまの状況（2027-01-02）</p>
-<ul><li>公開中の最新版は Kompou 1.4.3（2026-12-27 公開）です。Windows 向け（MSI）と Mac 向け（pkg / dmg）の両方を作れます。</li><li>Mac 向けの機能は、1.3.0 から互換性の約束の対象です。作った pkg の動作対象は macOS 13 以降です。</li><li>公式のスクリプトのほか、Windows では winget、macOS と Linux では Homebrew でも入れられます（<a href="./docs/setup.html#共通の準備">準備の手順</a>）。</li><li>コマンドのほかに、デスクトップアプリ（<code class="nb">kompou-gui</code>、画面は英語）でも MSI / pkg / dmg を作れます。</li><li>setup.exe（前提のソフトをまとめて入れる形式）、パッチ、MSIX、Linux 用のパッケージ（deb / rpm）は作れません。</li><li>試験扱いで残っているのは、Mac 用の署名ツールの選択肢の 1 つ（quill）だけです。サンプルでは使っていません。</li><li>サンプルは、すべて Mac 1 台で作成できることを確かめました。<strong>Windows や Mac の実機へのインストールは、まだ確かめていません。</strong></li><li>金額や工数の <span class="todo in">要確認</span> は、根拠のある数字がないものです。何を調べれば埋まるかを書いてあります。</li></ul></div>
+<ul><li>公開中の最新版は Kompou 1.4.3（2026-12-27 公開）です。Windows 向け（MSI）と Mac 向け（pkg / dmg）の両方を作れます。</li><li>Mac 向けの機能は、1.3.0 から互換性の約束の対象です。作った pkg の動作対象は macOS 13 以降です。</li><li>公式のスクリプトのほか、Windows では winget、macOS と Linux では Homebrew でも入れられます（<a href="./docs/setup.html#共通の準備">準備の手順</a>）。</li><li>コマンドのほかに、デスクトップアプリ（<code class="nb">kompou-gui</code>、画面は英語）でも MSI / pkg / dmg を作れます。</li><li>setup.exe（前提のソフトをまとめて入れる形式）、パッチ、MSIX、Linux 用のパッケージ（deb / rpm）は作れません。</li><li>試験扱いで残っているのは、Mac 用の署名ツールの選択肢の 1 つ（quill）だけです。サンプルでは使っていません。</li><li>サンプルは、すべて Mac 1 台で作成できることを確かめました。<strong>サンプルを Windows や Linux で作ることと、実機へのインストールは、まだ確かめていません。</strong></li><li>金額や工数の <span class="todo in">要確認</span> は、根拠のある数字がないものです。何を調べれば埋まるかを書いてあります。</li></ul></div>
 <figure class="fig"><p class="hint">図は横にスクロールできます</p><div class="scroll" tabindex="0" role="group" aria-label="図：Kompou が引き受けるところ。配りたいものを 1 つの定義にまとめると、1 台の PC で両 OS のインストーラーができる">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" width="1000" height="290" role="img" aria-label="Kompou が引き受けるところ">
 <title>Kompou が引き受けるところ</title>
@@ -407,10 +474,10 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <text x="100" y="122.3" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12.5" font-weight="500" fill="#3a4253">ソフトを選び、配る人</text>
 <rect x="44" y="138" width="266.7" height="59.5" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
 <text x="58" y="162.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#14398f">MDM で配布するパッケージを作る</text>
-<text x="58" y="181.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">普段の PC で両 OS 分</text>
+<text x="58" y="181.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">Mac なしで pkg を作れる</text>
 <rect x="44" y="205.5" width="266.7" height="59.5" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
 <text x="58" y="230.1" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#14398f">社内ツールや設定を配る</text>
-<text x="58" y="249.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">直すのは 1 か所</text>
+<text x="58" y="249.4" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">Windows だけで Mac 用も</text>
 <rect x="44" y="273.1" width="266.7" height="59.5" fill="#ffffff" stroke="#c9d2e6" stroke-width="1"/>
 <text x="58" y="297.6" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="13.5" font-weight="700" fill="#14398f">届いた MSI を、入れる前に調べる</text>
 <text x="58" y="316.9" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif" font-size="12" font-weight="500" fill="#3a4253">前の版との違いも分かる</text>
@@ -464,8 +531,8 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 <div class="tbl scroll" tabindex="0"><table>
 <thead><tr><th scope="col">ユースケース</th><th scope="col">どんな困りごとが解決するか</th></tr></thead>
 <tbody>
-<tr><td><a href="./it-admin-mdm-packaging/README.html">MDM で配布するパッケージを作る</a></td><td data-l="どんな困りごとが解決するか">普段と違う OS 向けのインストーラーを、端末を用意せずに作れる</td></tr>
-<tr><td><a href="./internal-tools-and-configs/README.html">社内ツールや設定を配る</a></td><td data-l="どんな困りごとが解決するか">VPN 設定や社内ツールを、1 つの定義から両 OS 向けに配れる</td></tr>
+<tr><td><a href="./it-admin-mdm-packaging/README.html">MDM で配布するパッケージを作る</a></td><td data-l="どんな困りごとが解決するか">Windows だけで Mac 用の pkg を、Mac だけで Windows 用の MSI を作れる</td></tr>
+<tr><td><a href="./internal-tools-and-configs/README.html">社内ツールや設定を配る</a></td><td data-l="どんな困りごとが解決するか">Mac がなくても、VPN 設定や社内ツールを両 OS 向けに配れる</td></tr>
 <tr><td><a href="./msi-inspection/README.html">届いた MSI を、入れる前に調べる</a></td><td data-l="どんな困りごとが解決するか">他社のインストーラーが何をするかを、入れずに一覧にできる</td></tr>
 </tbody></table></div>
 <h3 id="ソフトウェアを提供する企業向け">ソフトウェアを提供する企業向け</h3>
@@ -493,9 +560,9 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </div>
 </div>
 </section>
-<section id="読み方">
+<section id="読み方" class="band">
 <div class="wrap">
-<div class="head2"><div class="num"><b>02</b>Guide</div><h2><span>読み方</span></h2></div>
+<div class="head2"><div class="num"><b>03</b>Guide</div><h2><span>読み方</span></h2></div>
 <div class="body">
 <ul><li><strong>導入を検討している方（営業・調達・管理職）</strong>：各ユースケースの <code class="nb">README.md</code> だけ読めば、課題・効果・コストの違いが分かります。お客様向けの資料は <code class="nb">sales/</code> にあります。ブラウザで読むときは、各 Markdown の隣にある、同じ名前の HTML を開いてください（内容は同じです）。</li><li><strong>技術的に検証したい方（エンジニア）</strong>：各ユースケースの <code class="nb">example/</code> に、実際にビルドできるサンプルがあります。先に <a href="./docs/setup.html">docs/setup.html</a> を読んでください。</li></ul>
 <div class="tbl scroll" tabindex="0"><table>
@@ -509,9 +576,9 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </div>
 </div>
 </section>
-<section id="ディレクトリ構成" class="band">
+<section id="ディレクトリ構成">
 <div class="wrap">
-<div class="head2"><div class="num"><b>03</b>Structure</div><h2><span>ディレクトリ構成</span></h2></div>
+<div class="head2"><div class="num"><b>04</b>Structure</div><h2><span>ディレクトリ構成</span></h2></div>
 <div class="body">
 <pre class="term" tabindex="0"><code>kompou-solutions/
 ├── README.md                  # この一覧（README.html はブラウザ用で、内容は同じ）
@@ -527,9 +594,9 @@ footer .corp small{font-family:var(--tech);font-size:10.5px;letter-spacing:.14em
 </div>
 </div>
 </section>
-<section id="ユースケースを追加するには">
+<section id="ユースケースを追加するには" class="band">
 <div class="wrap">
-<div class="head2"><div class="num"><b>04</b>Contribute</div><h2><span>ユースケースを</span><span>追加するには</span></h2></div>
+<div class="head2"><div class="num"><b>05</b>Contribute</div><h2><span>ユースケースを</span><span>追加するには</span></h2></div>
 <div class="body">
 <ol><li><code class="nb">templates/usecase/</code> をコピーし、ユースケース名のディレクトリを作ります（英小文字とハイフン）。</li><li><code class="nb">README.md</code> と <code class="nb">sales/one-pager.md</code> の <code class="nb">TODO</code> を埋めます。根拠のない数字は書かず、<span class="todo in">要確認</span> と、調べる内容を残します。</li><li><code class="nb">example/</code> に、動くサンプルと <code class="nb">build.sh</code> を置きます。<code class="nb">build.sh</code> は <code class="nb">scripts/lib.sh</code> の関数を使います。</li><li><code class="nb">scripts/build-all.sh</code> の一覧と、このファイルの「ユースケース一覧」に 1 行ずつ追加します。</li><li><code>scripts/build-all.sh --update-report</code> で、検証の記録を更新します。</li><li><code class="nb">scripts/docs/cases.mjs</code> に図の内容を書き、<code class="nb">README.md</code> に <code class="nb">![説明](./images/who.svg)</code> の形で入れます。</li><li><code>node scripts/docs/build.mjs</code> で、図と HTML を作ります。</li></ol>
 <p>図と HTML は自動で作るファイルなので、直接編集しません。<code class="nb">README.md</code>、営業資料、<code class="nb">docs/</code> の文書、<code class="nb">cases.mjs</code> を直したら、7 をやり直します。</p>
